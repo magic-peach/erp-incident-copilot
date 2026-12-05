@@ -23,6 +23,8 @@ from app.models import (
 
 # Folders whose tables a fix may change. IDocs and logs are history, not configuration.
 WRITABLE_FOLDERS = {"config", "auth", "master"}
+# Records of what happened (change documents, transports) are never changed by a fix.
+READ_ONLY_TABLES = {"CDHDR", "E070"}
 
 
 class ChangeSetError(ValueError):
@@ -60,7 +62,7 @@ class _Simulator:
                 t = self.ls.load_table(name)
             except KeyError:
                 raise ChangeSetError([f"unknown table {name}"]) from None
-            if t.folder not in WRITABLE_FOLDERS:
+            if t.folder not in WRITABLE_FOLDERS or t.name in READ_ONLY_TABLES:
                 raise ChangeSetError([f"table {name} is not changeable by a fix"])
             self.plan.tables[name] = copy.deepcopy(t)
         return self.plan.tables[name]

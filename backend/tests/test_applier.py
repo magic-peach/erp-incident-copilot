@@ -67,6 +67,7 @@ def test_plan_insert_update_auth_produce_diffs_and_inverse() -> None:
         (InsertRow(table="T001K", key={"BWKEY": "9"}, values={"NOPE": "1"}), "no field"),
         (InsertRow(table="EDIDC", key={"DOCNUM": "1"}, values={}), "not changeable"),
         (InsertRow(table="ZZZ", key={"A": "1"}, values={}), "unknown table"),
+        (InsertRow(table="CDHDR", key={"CHANGENR": "1"}, values={}), "not changeable"),
         (
             UpdateRow(table="USR02", key={"BNAME": "BATCH_MM"}, field="UFLAG", old="0", new="1"),
             "not '0'",

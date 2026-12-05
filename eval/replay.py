@@ -135,9 +135,11 @@ def score(
     )
 
 
-async def replay(provider_name: str, runs: int) -> tuple[list[Score], list[Investigation], str]:
+async def replay(
+    provider_name: str, runs: int, only: set[str] | None = None, dump: Path | None = None
+) -> tuple[list[Score], list[Investigation], str]:
     settings = replace(load_settings(), llm_provider=provider_name)
-    tickets = load_tickets(settings.tickets_dir)
+    tickets = {k: v for k, v in load_tickets(settings.tickets_dir).items() if not only or k in only}
     truth = json.loads((settings.data_dir / "ground_truth.json").read_text())["tickets"]
     tools = ToolBox(settings.landscape_source)
     scores: list[Score] = []
@@ -150,6 +152,9 @@ async def replay(provider_name: str, runs: int) -> tuple[list[Score], list[Inves
                 inv = await Investigator(tools, provider).investigate(ticket)
                 elapsed = time.perf_counter() - start
                 investigations.append(inv)
+                if dump:
+                    with dump.open("a") as f:
+                        f.write(json.dumps({"run": run, **inv.model_dump()}) + "\n")
                 s = score(inv, truth[ticket.id], tools, run, elapsed)
                 scores.append(s)
                 mark = "PASS" if s.passed else "FAIL"
@@ -307,12 +312,18 @@ def main() -> None:
     parser.add_argument("--provider", default="mock", choices=["mock", "router", "direct"])
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--out", type=Path, default=REPO / "eval" / "report.md")
+    parser.add_argument("--tickets", nargs="*", help="only these ticket IDs (default: all)")
+    parser.add_argument("--dump", type=Path, help="append every investigation as JSON lines here")
     args = parser.parse_args()
-    scores, invs, provider = asyncio.run(replay(args.provider, args.runs))
+    if args.dump and args.dump.exists():
+        args.dump.unlink()
+    scores, invs, provider = asyncio.run(
+        replay(args.provider, args.runs, set(args.tickets or []), args.dump)
+    )
     truth = json.loads((REPO / "data" / "ground_truth.json").read_text())["tickets"]
     args.out.write_text(render(scores, invs, provider, args.runs, truth))
     passed = sum(s.passed for s in scores)
-    print(f"\n{passed}/{len(scores)} passed. Report written to {args.out.relative_to(REPO)}")
+    print(f"\n{passed}/{len(scores)} passed. Report written to {args.out}")
 
 
 if __name__ == "__main__":

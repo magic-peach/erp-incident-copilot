@@ -1,0 +1,32 @@
+# Runs the API with the mock provider and the console. To use real models,
+# set LLM_PROVIDER=direct and an API key in .env (the router binary is not in
+# the image; run the backend on the host with `make backend` to use the router).
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      DIRECT_API: ${DIRECT_API:-anthropic}
+      DIRECT_MODEL: ${DIRECT_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - runtime:/app/runtime
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  runtime:

@@ -1,0 +1,147 @@
+# ERP Incident Copilot
+
+[![CI](https://github.com/magic-peach/erp-incident-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/magic-peach/erp-incident-copilot/actions/workflows/ci.yml)
+
+An AI agent for SAP-style L1/L2 support tickets. It reads a ticket, investigates the system with
+read-only tools (job logs, short dumps, config tables, SU53 checks, IDoc status, master data),
+names the root cause with every claim tied to a cited record, and proposes a minimal structured
+fix with a confidence score. Nothing changes until a consultant approves the fix in the console.
+The fix is then applied with a stored diff and a one-click rollback. A replay evaluation scores
+the agent against ground truth for all 25 tickets.
+
+> [!IMPORTANT]
+> **All data is synthetic.** The company, users, vendors, materials, tickets, config tables and
+> logs were made up for this demo (see [data/README.md](data/README.md)). This project does not
+> connect to SAP or any real system. Table and transaction names follow SAP conventions only so
+> the tickets read realistically.
+
+![Screenshot of the ticket detail page](docs/screenshot.png)
+<!-- TODO: add docs/screenshot.png (ticket detail with cited root cause and diff) -->
+
+![Demo: investigate, open evidence, approve, roll back](docs/demo.gif)
+<!-- TODO: add docs/demo.gif -->
+
+## What it does
+
+- **Investigates instead of pattern-matching.** Five tickets describe a misleading symptom (a
+  "memory problem" that is really a locked batch user, a "closed period" that is really a
+  deleted account-determination entry). The agent has a budget of 8 tool calls to find the
+  real cause.
+- **Cites everything.** Each sentence of the root cause cites a record ID such as
+  `config:T001K/BWKEY=1100#absent` or `log:SM37/ZFI_PERIOD_CLOSE/2026-11-28#L3`. A diagnosis
+  that cites something no tool returned is rejected and retried, and a second failure escalates.
+  In the console each citation is a chip that opens the exact log line or table row.
+- **Proposes small, structured fixes.** Fixes are `insert_row`, `update_row` or `add_auth_value`
+  operations, never code. They are dry-run first, so you approve an actual row diff.
+- **Knows when to stop.** Below 0.6 confidence, or when the evidence isn't there, it escalates
+  with a handover note for an L2 consultant.
+- **Applies safely.** Fixes are applied only after approval, and only to a working copy of the
+  landscape. The diff and rollback plan are stored first, and every action goes to an
+  append-only audit log.
+
+## Quickstart
+
+Requirements: Python 3.11+, Node 20+, make.
+
+```bash
+make setup   # venv + backend deps, npm ci
+make dev     # API on :8000, console on http://localhost:3000
+make eval    # replay all 25 tickets, writes eval/report.md
+make test    # backend tests
+```
+
+The default provider is the deterministic `mock`, so all of this works without API keys.
+`make reset` throws away applied fixes, proposals and the audit log.
+
+With Docker: `docker compose up --build` (mock or direct provider; see the note in
+`docker-compose.yml`).
+
+## Plugging in the MCP inference router
+
+Model calls go through [mcp-inference-router](https://github.com/magic-peach/mcp-inference-router),
+an MCP server that routes each completion to the best backend (OpenAI, Anthropic, Groq or a local
+Ollama model) with failover, circuit breaking and a cost budget. The agent spawns it over stdio
+with the official `mcp` Python SDK and calls its `route_completion` tool.
+
+```bash
+# 1. Build the router
+git clone https://github.com/magic-peach/mcp-inference-router
+cd mcp-inference-router && cargo build --release
+
+# 2. Point the copilot at it (in .env, or exported)
+LLM_PROVIDER=router
+ROUTER_BIN=/path/to/mcp-inference-router/target/release/mcp-inference-router
+ROUTER_CONFIG=/path/to/router.toml   # absolute path
+GROQ_API_KEY=...                     # whichever keys your router config uses
+
+# 3. Run
+make dev            # or: make eval PROVIDER=router
+```
+
+For a key-free local run, use [`config/router.ollama.toml`](config/router.ollama.toml) (one
+Ollama backend, `llama3.1:8b`). The router's API keys are passed through to its process; nothing
+else from your environment is.
+
+Without the router binary, `LLM_PROVIDER=router` falls back to `DirectProvider` if
+`ANTHROPIC_API_KEY` (or `OPENAI_API_KEY` with `DIRECT_API=openai`) is set. Set
+`LLM_PROVIDER=direct` to use it explicitly. See [.env.example](.env.example) for every setting.
+
+## Evaluation
+
+`eval/replay.py` runs the agent over every ticket and compares the result with
+`data/ground_truth.json`, which only the eval reads. Latest results:
+
+EVAL_RESULTS_PLACEHOLDER
+
+## How it's built
+
+| Part | Where |
+|---|---|
+| Read-only tools with evidence IDs | [`backend/app/agent/tools.py`](backend/app/agent/tools.py) |
+| Agent loop (8-call budget) | [`backend/app/agent/investigator.py`](backend/app/agent/investigator.py) |
+| Diagnosis + citation enforcement | [`backend/app/agent/reasoner.py`](backend/app/agent/reasoner.py) |
+| Providers: router (MCP), direct, mock | [`backend/app/agent/providers.py`](backend/app/agent/providers.py) |
+| Change-set dry run, diff, rollback plan | [`backend/app/fixes/planner.py`](backend/app/fixes/planner.py) |
+| Approval-gated apply and rollback | [`backend/app/fixes/applier.py`](backend/app/fixes/applier.py) |
+| Store, audit log, fix library | [`backend/app/store.py`](backend/app/store.py) |
+| API | [`backend/app/main.py`](backend/app/main.py) |
+| Console | [`frontend/`](frontend/) (Next.js App Router, TypeScript, Tailwind) |
+| Replay evaluation | [`eval/replay.py`](eval/replay.py) |
+
+Design decisions and a diagram are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Limitations
+
+- **The landscape is a small, hand-built snapshot.** About 30 simplified tables and a few days of
+  logs from one system. Real SAP systems have tens of thousands of tables, and the hard part of
+  L2 work is often knowing which one to look at.
+- **25 tickets is a small eval.** Treat the numbers as a smoke test of the design, not as
+  evidence of accuracy on real tickets. The mock provider is a rule set written by the same
+  person as the dataset, so its score shows that the pipeline works, not that a model is good.
+- **Fixes are table edits.** Real fixes often go through customizing transactions, transports
+  and change approval, not direct row writes. Some fixes here (removing a payment block,
+  unlocking a technical user) are business decisions that need more context than an agent has.
+- **No performance, code or business-process data.** Tickets about slowness or wrong report
+  output can only be escalated.
+- **Single user, no auth.** The console's "actor" field is free text.
+
+## What production would need
+
+- **Real system access:** read-only RFC/OData access (or a replicated read store) for job logs,
+  dumps, change documents, authorization traces and IDoc monitoring, scoped per system and
+  client.
+- **Real ticket history:** past tickets with their resolutions, both to evaluate against and to
+  seed the similar-fix lookup.
+- **Change management:** fixes created as transport requests or customizing change records,
+  routed through the customer's change-approval workflow (CAB, four-eyes) and imported through
+  the landscape (DEV → QAS → PRD) instead of written directly.
+- **Identity and segregation of duties:** real approver identities, approval rules per change
+  type, and the agent's own technical user with display-only authorizations.
+- **Operational guardrails:** PII handling for logs and master data, data residency, rate
+  limits against production systems, and monitoring of agent accuracy over time.
+
+## Roadmap
+
+Planned next steps are in [docs/PROPOSAL.md](docs/PROPOSAL.md). The store already keeps approved
+fixes in a queryable library (`fix_library`), which the console uses for "similar approved
+fixes" and which a context graph would build on.

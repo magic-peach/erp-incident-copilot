@@ -16,6 +16,8 @@ def test_parse_date_range() -> None:
     assert str(parse_date_range("2026-11-28")[0]) == "2026-11-28"
     start, end = parse_date_range("2026-11-29..2026-11-25")
     assert (str(start), str(end)) == ("2026-11-25", "2026-11-29")
+    # Models sometimes copy the bracket notation from a signature.
+    assert str(parse_date_range("2026-11-01[..2026-11-30]")[1]) == "2026-11-30"
 
 
 def test_get_job_log_returns_lines_and_step(tools: ToolBox) -> None:

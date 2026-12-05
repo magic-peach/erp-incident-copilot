@@ -34,6 +34,7 @@ MASTER_OBJECTS: dict[str, tuple[str, str, str, list[str]]] = {
 
 def parse_date_range(value: str) -> tuple[date, date]:
     """Parse ``YYYY-MM-DD`` or ``YYYY-MM-DD..YYYY-MM-DD`` into an inclusive range."""
+    value = value.strip().strip("[]{}()'\" ").replace("[", "").replace("]", "")
     start_s, _, end_s = value.partition("..")
     start = date.fromisoformat(start_s.strip())
     end = date.fromisoformat(end_s.strip()) if end_s else start
@@ -98,7 +99,7 @@ TOOL_SPECS: list[ToolSpec] = [
     ),
     ToolSpec(
         "get_short_dumps",
-        "get_short_dumps(date_range: 'YYYY-MM-DD[..YYYY-MM-DD]', program: str | None)",
+        "get_short_dumps(date_range: 'YYYY-MM-DD' or 'YYYY-MM-DD..YYYY-MM-DD', program: str | None)",
         "ST22 ABAP short dumps in a date range, optionally for one program.",
     ),
     ToolSpec(
@@ -125,7 +126,7 @@ TOOL_SPECS: list[ToolSpec] = [
     ),
     ToolSpec(
         "search_logs",
-        "search_logs(query: str, date_range: 'YYYY-MM-DD[..YYYY-MM-DD]')",
+        "search_logs(query: str, date_range: 'YYYY-MM-DD' or 'YYYY-MM-DD..YYYY-MM-DD')",
         "Case-insensitive search (all words must match) across SM37 job logs, SM21 system log, ST22 dumps and IDoc status texts.",
     ),
 ]
