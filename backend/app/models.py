@@ -182,6 +182,10 @@ class DecisionRequest(BaseModel):
     actor: str = "consultant"
 
 
+class RollbackRequest(BaseModel):
+    actor: str = "consultant"
+
+
 class RowDiff(BaseModel):
     """Before/after state of one row touched by a change set."""
 

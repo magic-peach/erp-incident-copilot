@@ -1,0 +1,208 @@
+"""FastAPI app: ticket queue, investigation, approval, apply/rollback and the audit log."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.agent.investigator import Investigator
+from app.agent.providers import Provider, ProviderError, make_provider
+from app.agent.tools import ToolBox
+from app.config import Settings, load_settings
+from app.fixes.applier import Applier, ApplyError
+from app.fixes.planner import ChangeSetError, plan_change_set
+from app.landscape import parse_object_key, reset_runtime_copy
+from app.models import DecisionRequest, Investigation, RollbackRequest, Ticket, ToolResult
+from app.store import Store
+
+ProviderFactory = Callable[[Settings], Provider]
+
+
+def load_tickets(folder: Path) -> dict[str, Ticket]:
+    """All tickets in ``folder``, keyed by ID."""
+    tickets = (Ticket.model_validate_json(p.read_text()) for p in sorted(folder.glob("*.json")))
+    return {t.id: t for t in tickets}
+
+
+def create_app(
+    settings: Settings | None = None, provider_factory: ProviderFactory = make_provider
+) -> FastAPI:
+    """Build the API. Tests pass their own settings and provider factory."""
+    settings = settings or load_settings()
+    if not settings.landscape_runtime.exists():
+        reset_runtime_copy(settings.landscape_source, settings.landscape_runtime)
+    store = Store(settings.db_path)
+    tickets = load_tickets(settings.tickets_dir)
+    tools = ToolBox(settings.landscape_runtime)
+    applier = Applier(settings.landscape_runtime, protected_root=settings.landscape_source)
+
+    app = FastAPI(
+        title="ERP Incident Copilot",
+        version="0.1.0",
+        description="Demo agent for SAP-style tickets. All data is synthetic.",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_origins),
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    def get_ticket(ticket_id: str) -> Ticket:
+        if ticket_id not in tickets:
+            raise HTTPException(404, f"ticket {ticket_id} not found")
+        return tickets[ticket_id]
+
+    def get_proposal(proposal_id: int) -> dict[str, Any]:
+        proposal = store.get_proposal(proposal_id)
+        if proposal is None:
+            raise HTTPException(404, f"proposal {proposal_id} not found")
+        return proposal
+
+    @app.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok", "provider": settings.llm_provider}
+
+    @app.get("/tickets")
+    def list_tickets() -> list[dict[str, Any]]:
+        latest = store.latest_proposals()
+        return [{**t.model_dump(), "proposal": latest.get(t.id)} for t in tickets.values()]
+
+    @app.get("/tickets/{ticket_id}")
+    def ticket_detail(ticket_id: str) -> dict[str, Any]:
+        ticket = get_ticket(ticket_id)
+        return {**ticket.model_dump(), "proposal_ids": store.proposal_ids_for(ticket_id)}
+
+    @app.post("/tickets/{ticket_id}/investigate")
+    async def investigate(ticket_id: str) -> dict[str, Any]:
+        ticket = get_ticket(ticket_id)
+        store.audit(
+            "agent", "investigate.start", ticket_id=ticket_id, provider=settings.llm_provider
+        )
+
+        def on_tool_call(result: ToolResult) -> None:
+            store.audit(
+                "agent",
+                "tool_call",
+                ticket_id=ticket_id,
+                tool=result.tool,
+                args=result.args,
+                records=[r.id for r in result.records],
+                note=result.note,
+            )
+
+        try:
+            async with provider_factory(settings) as provider:
+                inv = await Investigator(tools, provider, on_tool_call=on_tool_call).investigate(
+                    ticket
+                )
+        except ProviderError as exc:
+            store.audit("agent", "investigate.failed", ticket_id=ticket_id, error=str(exc))
+            raise HTTPException(503, f"model provider unavailable: {exc}") from exc
+
+        plan, plan_error = None, None
+        fix = inv.diagnosis.proposed_fix
+        if fix is not None and not inv.diagnosis.escalate:
+            try:
+                p = plan_change_set(fix.change_set, tools.ls)
+                plan = {
+                    "diffs": [d.model_dump() for d in p.diffs],
+                    "rollback": [op.model_dump() for op in p.rollback],
+                }
+            except ChangeSetError as exc:
+                plan_error = str(exc)
+        proposal_id = store.add_proposal(inv, plan, plan_error)
+        d = inv.diagnosis
+        store.audit(
+            "agent",
+            "investigate.done",
+            ticket_id=ticket_id,
+            proposal_id=proposal_id,
+            category=d.root_cause_category,
+            object=d.root_cause_object,
+            confidence=d.confidence,
+            escalate=d.escalate,
+            llm_backends=sorted({c.backend for c in inv.llm_calls}),
+        )
+        return get_proposal(proposal_id)
+
+    @app.get("/proposals/{proposal_id}")
+    def proposal_detail(proposal_id: int) -> dict[str, Any]:
+        return get_proposal(proposal_id)
+
+    @app.post("/proposals/{proposal_id}/decision")
+    def decide(proposal_id: int, body: DecisionRequest) -> dict[str, Any]:
+        proposal = get_proposal(proposal_id)
+        if proposal["status"] == "escalated":
+            raise HTTPException(409, "escalated proposals go to a human consultant, not approval")
+        if proposal["status"] != "proposed":
+            raise HTTPException(409, f"proposal is already {proposal['status']}")
+        ticket_id = proposal["ticket_id"]
+        store.add_decision(proposal_id, body.decision, body.comment, body.actor)
+        store.audit(
+            body.actor,
+            f"decision.{body.decision}",
+            ticket_id=ticket_id,
+            proposal_id=proposal_id,
+            comment=body.comment,
+        )
+        if body.decision == "reject":
+            store.set_status(proposal_id, "rejected")
+            return get_proposal(proposal_id)
+        store.set_status(proposal_id, "approved")
+        try:
+            diff = applier.apply_proposal(store, proposal_id, body.actor)
+        except ApplyError as exc:
+            store.set_status(proposal_id, "apply_failed")
+            store.audit(
+                "system",
+                "apply.failed",
+                ticket_id=ticket_id,
+                proposal_id=proposal_id,
+                error=str(exc),
+            )
+            raise HTTPException(409, f"approved, but the fix could not be applied: {exc}") from exc
+        store.set_status(proposal_id, "applied")
+        store.audit("system", "apply", ticket_id=ticket_id, proposal_id=proposal_id, diff=diff)
+        inv = Investigation.model_validate(proposal["investigation"])
+        store.record_approved_fix(
+            proposal_id,
+            inv,
+            summary=f"{inv.diagnosis.root_cause} Approved by {body.actor}: {body.comment}".strip(),
+        )
+        return get_proposal(proposal_id)
+
+    @app.post("/proposals/{proposal_id}/rollback")
+    def rollback(proposal_id: int, body: RollbackRequest | None = None) -> dict[str, Any]:
+        actor = (body or RollbackRequest()).actor
+        proposal = get_proposal(proposal_id)
+        try:
+            diff = applier.rollback_proposal(store, proposal_id)
+        except ApplyError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        store.mark_rolled_back(proposal_id, actor)
+        store.set_status(proposal_id, "rolled_back")
+        store.audit(
+            actor, "rollback", ticket_id=proposal["ticket_id"], proposal_id=proposal_id, diff=diff
+        )
+        return get_proposal(proposal_id)
+
+    @app.get("/proposals/{proposal_id}/similar")
+    def similar(proposal_id: int) -> list[dict[str, Any]]:
+        """Approved fixes from other tickets with the same category and table."""
+        d = get_proposal(proposal_id)["investigation"]["diagnosis"]
+        obj = d.get("root_cause_object")
+        table = parse_object_key(obj)[0] if obj else None
+        return store.similar_fixes(
+            d["root_cause_category"], table, exclude_ticket=get_proposal(proposal_id)["ticket_id"]
+        )
+
+    @app.get("/audit")
+    def audit(limit: int = 500) -> list[dict[str, Any]]:
+        return store.audit_entries(limit)
+
+    return app
