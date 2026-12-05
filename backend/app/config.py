@@ -22,6 +22,7 @@ class Settings:
     direct_api: str
     direct_model: str
     max_tokens: int
+    timeout_s: float
     cors_origins: tuple[str, ...]
 
     @property
@@ -56,6 +57,7 @@ def load_settings() -> Settings:
         direct_api=env("DIRECT_API", "anthropic"),
         direct_model=env("DIRECT_MODEL", ""),
         max_tokens=int(env("LLM_MAX_TOKENS", "1500")),
+        timeout_s=float(env("LLM_TIMEOUT_S", "300")),
         cors_origins=tuple(
             o.strip() for o in env("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()
         ),

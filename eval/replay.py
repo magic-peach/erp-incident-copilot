@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "backend"))
 
 from app.agent.investigator import Investigator  # noqa: E402
-from app.agent.providers import make_provider  # noqa: E402
+from app.agent.providers import ProviderError, make_provider  # noqa: E402
 from app.agent.reasoner import normalize_object  # noqa: E402
 from app.agent.tools import ToolBox  # noqa: E402
 from app.config import load_settings  # noqa: E402
@@ -135,6 +135,28 @@ def score(
     )
 
 
+def provider_failure(ticket_id: str, gt: dict[str, Any], run: int, error: str) -> Score:
+    """A ticket whose investigation was aborted by a provider error counts as a failure."""
+    return Score(
+        ticket_id=ticket_id,
+        run=run,
+        passed=False,
+        reason=f"provider error: {error[:90]}",
+        failure_kind="provider error",
+        category_ok=False,
+        object_ok=None if gt["should_escalate"] else False,
+        escalated=False,
+        should_escalate=bool(gt["should_escalate"]),
+        confidence=0.0,
+        cited=0,
+        cited_existing=0,
+        cited_relevant=0,
+        relevance_counted=False,
+        tool_calls=0,
+        seconds=0.0,
+    )
+
+
 async def replay(
     provider_name: str, runs: int, only: set[str] | None = None, dump: Path | None = None
 ) -> tuple[list[Score], list[Investigation], str]:
@@ -149,7 +171,13 @@ async def replay(
         for run in range(1, runs + 1):
             for ticket in tickets.values():
                 start = time.perf_counter()
-                inv = await Investigator(tools, provider).investigate(ticket)
+                try:
+                    inv = await Investigator(tools, provider).investigate(ticket)
+                except ProviderError as exc:
+                    s = provider_failure(ticket.id, truth[ticket.id], run, str(exc))
+                    scores.append(s)
+                    print(f"run {run} {ticket.id} FAIL {s.reason}", flush=True)
+                    continue
                 elapsed = time.perf_counter() - start
                 investigations.append(inv)
                 if dump:
@@ -289,7 +317,7 @@ def render(
     else:
         latencies = [c.latency_ms for c in calls]
         out += [
-            f"- Calls: {len(calls)} ({len(calls) / len(invs):.1f} per ticket)",
+            f"- Calls: {len(calls)} ({len(calls) / max(len(invs), 1):.1f} per investigated ticket)",
             f"- Latency p50 / p95: {_quantile(latencies, 0.5):.0f} ms / {_quantile(latencies, 0.95):.0f} ms",
             f"- Failovers (router): {sum(c.failovers for c in calls)}",
             f"- Cache hits (router): {sum(c.cached for c in calls)}",

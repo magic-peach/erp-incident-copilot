@@ -280,6 +280,22 @@ def test_direct_provider_request_shapes(api: str, monkeypatch: pytest.MonkeyPatc
     assert seen["body"]["model"] == "m-1"  # type: ignore[index]
 
 
+def test_direct_provider_wraps_http_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "a-key")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("slow", request=request)
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+
+    async def go() -> None:
+        async with DirectProvider(load_settings(), client=client) as p:
+            await p.complete(Prompt("plan", "hello"))
+
+    with pytest.raises(ProviderError, match="anthropic call failed"):
+        _run(go())
+
+
 def test_router_provider_over_stdio(tmp_path: Path) -> None:
     """Spawn a fake MCP router over stdio and check the outcome is mapped."""
     script = tmp_path / "router"

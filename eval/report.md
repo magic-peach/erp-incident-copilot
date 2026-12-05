@@ -1,6 +1,6 @@
 # Replay evaluation report
 
-Generated 2026-12-05 11:47 UTC by `eval/replay.py` at commit `a76af44`. Provider: **mock**, runs: **1**, tickets per run: **25**. All data is synthetic.
+Generated 2026-12-05 12:39 UTC by `eval/replay.py` at commit `3092980`. Provider: **mock**, runs: **1**, tickets per run: **25**. All data is synthetic.
 
 > The mock provider is a hand-written rule set (`backend/app/agent/heuristics.py`) by the same author as the dataset. It sees only the ticket and tool results, never the ground truth, but its score shows that the pipeline works end to end. It is **not** a measure of how well a language model does.
 
@@ -66,7 +66,7 @@ Tickets below 0.6 are always escalated, so a pass there means a correct escalati
 
 ## Model calls
 
-- Calls: 96 (3.8 per ticket)
+- Calls: 96 (3.8 per investigated ticket)
 - Latency p50 / p95: 0 ms / 0 ms
 - Failovers (router): 0
 - Cache hits (router): 0

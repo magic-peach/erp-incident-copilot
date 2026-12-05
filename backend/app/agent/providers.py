@@ -122,15 +122,20 @@ class RouterProvider(Provider):
     async def complete(self, prompt: Prompt) -> Completion:
         if self._client is None:
             raise ProviderError("RouterProvider used outside 'async with'")
-        result = await self._client.call_tool(
-            "route_completion",
-            {
-                "prompt": prompt.text,
-                "task_type": self._settings.router_task_type,
-                "max_tokens": self._settings.max_tokens,
-            },
-            read_timeout_seconds=300,
-        )
+        from mcp import MCPError
+
+        try:
+            result = await self._client.call_tool(
+                "route_completion",
+                {
+                    "prompt": prompt.text,
+                    "task_type": self._settings.router_task_type,
+                    "max_tokens": self._settings.max_tokens,
+                },
+                read_timeout_seconds=self._settings.timeout_s,
+            )
+        except MCPError as exc:
+            raise ProviderError(f"router call failed: {exc}") from exc
         texts = [c.text for c in result.content if getattr(c, "type", "") == "text"]
         if result.is_error:
             raise ProviderError(f"router error: {' '.join(texts)}")
@@ -169,7 +174,7 @@ class DirectProvider(Provider):
         self._key = key
         self._model = settings.direct_model or self.DEFAULT_MODELS[self._api]
         self._max_tokens = settings.max_tokens
-        self._http = client or httpx.AsyncClient(timeout=120)
+        self._http = client or httpx.AsyncClient(timeout=settings.timeout_s)
 
     async def __aexit__(
         self,
@@ -180,6 +185,12 @@ class DirectProvider(Provider):
         await self._http.aclose()
 
     async def complete(self, prompt: Prompt) -> Completion:
+        try:
+            return await self._complete(prompt)
+        except (httpx.HTTPError, KeyError, IndexError) as exc:
+            raise ProviderError(f"{self._api} call failed: {exc}") from exc
+
+    async def _complete(self, prompt: Prompt) -> Completion:
         start = time.perf_counter()
         if self._api == "anthropic":
             resp = await self._http.post(
