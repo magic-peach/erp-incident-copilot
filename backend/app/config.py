@@ -27,6 +27,7 @@ class Settings:
     timeout_s: float
     temperature: float
     seed: int | None
+    rate_limit_retries: int
     diagnose_attempts: int
     fix_attempts: int
     evidence_top_k: int
@@ -69,6 +70,7 @@ def load_settings() -> Settings:
         timeout_s=float(env("LLM_TIMEOUT_S", "300")),
         temperature=float(env("LLM_TEMPERATURE", "0")),
         seed=int(seed) if (seed := env("LLM_SEED", "")) else None,
+        rate_limit_retries=int(env("LLM_RATE_LIMIT_RETRIES", "5")),
         diagnose_attempts=int(env("DIAGNOSE_ATTEMPTS", "2")),
         fix_attempts=int(env("FIX_ATTEMPTS", "3")),
         evidence_top_k=int(env("EVIDENCE_TOP_K", "40")),

@@ -472,3 +472,31 @@ def test_router_provider_over_stdio(tmp_path: Path) -> None:
         "task_type": "chat",
         "max_tokens": 321,
     }
+
+
+def test_direct_provider_waits_out_rate_limits(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.agent import providers
+
+    waits: list[float] = []
+
+    async def no_sleep(s: float) -> None:
+        waits.append(s)
+
+    monkeypatch.setattr(providers.asyncio, "sleep", no_sleep)
+    calls = iter(
+        [
+            httpx.Response(429, headers={"x-ratelimit-reset-tokens": "1m2.5s"}),
+            httpx.Response(429, headers={"retry-after": "3"}),
+            httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]}),
+        ]
+    )
+    c = _complete(_direct("openai", lambda r: next(calls), monkeypatch))
+    assert c.text == "{}" and waits == [62.5, 3.0]
+
+
+def test_rate_limit_wait_parses_durations_and_caps() -> None:
+    from app.agent.providers import rate_limit_wait
+
+    assert rate_limit_wait(httpx.Headers({"x-ratelimit-reset-tokens": "450ms"}), 0) == 0.5
+    assert rate_limit_wait(httpx.Headers({"retry-after": "9999"}), 0) == 120.0
+    assert rate_limit_wait(httpx.Headers({}), 2) == 8.0

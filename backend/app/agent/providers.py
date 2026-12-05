@@ -7,8 +7,10 @@ text sent to a real model plus a structured ``context`` that only the
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
+import re
 import time
 from collections.abc import Callable
 from contextlib import AsyncExitStack
@@ -185,6 +187,34 @@ class RouterProvider(Provider):
 # --------------------------------------------------------------------------- direct
 
 
+_DURATION = re.compile(
+    r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m(?!s))?(?:(\d+(?:\.\d+)?)s)?(?:(\d+)ms)?$"
+)
+MAX_RATE_LIMIT_WAIT_S = 120.0
+
+
+def _seconds(value: str) -> float | None:
+    """'12', '26.7s', '1m2.5s', '450ms' -> seconds."""
+    value = value.strip()
+    try:
+        return float(value)
+    except ValueError:
+        pass
+    m = _DURATION.match(value)
+    if not m or not any(m.groups()):
+        return None
+    h, mi, sec, ms = (float(g) if g else 0.0 for g in m.groups())
+    return h * 3600 + mi * 60 + sec + ms / 1000
+
+
+def rate_limit_wait(headers: httpx.Headers, attempt: int) -> float:
+    """How long to wait after a 429: the server's hint, else exponential backoff; capped."""
+    for name in ("retry-after", "x-ratelimit-reset-tokens", "x-ratelimit-reset-requests"):
+        if name in headers and (secs := _seconds(headers[name])) is not None:
+            return min(max(secs, 0.5), MAX_RATE_LIMIT_WAIT_S)
+    return min(2.0 * float(2**attempt), MAX_RATE_LIMIT_WAIT_S)
+
+
 class DirectProvider(Provider):
     """Calls a model API directly, with the reply schema enforced where the API allows it.
 
@@ -238,6 +268,7 @@ class DirectProvider(Provider):
         self._temperature = settings.temperature
         self._seed = settings.seed
         self._http = client or httpx.AsyncClient(timeout=settings.timeout_s)
+        self._rate_limit_retries = settings.rate_limit_retries
 
     async def __aexit__(
         self,
@@ -246,6 +277,15 @@ class DirectProvider(Provider):
         tb: TracebackType | None,
     ) -> None:
         await self._http.aclose()
+
+    async def _post(self, url: str, **kw: Any) -> httpx.Response:
+        """POST, waiting out HTTP 429 as the API asks (Retry-After or the reset headers)."""
+        for attempt in range(self._rate_limit_retries + 1):
+            resp = await self._http.post(url, **kw)
+            if resp.status_code != 429 or attempt == self._rate_limit_retries:
+                return resp
+            await asyncio.sleep(rate_limit_wait(resp.headers, attempt))
+        return resp
 
     async def complete(self, prompt: Prompt) -> Completion:
         start = time.perf_counter()
@@ -292,7 +332,7 @@ class DirectProvider(Provider):
                 {"name": "reply", "description": "Your answer.", "input_schema": prompt.schema}
             ]
             body["tool_choice"] = {"type": "tool", "name": "reply"}
-        resp = await self._http.post(
+        resp = await self._post(
             f"{self._base}/messages",
             headers={"x-api-key": self._key, "anthropic-version": "2023-06-01"},
             json=body,
@@ -334,7 +374,7 @@ class DirectProvider(Provider):
                     body["temperature"] = self._temperature
                 if self._seed is not None:
                     body["seed"] = self._seed
-                resp = await self._http.post(
+                resp = await self._post(
                     f"{self._base}/chat/completions",
                     headers={"authorization": f"Bearer {self._key}"},
                     json=body,
@@ -375,7 +415,7 @@ class DirectProvider(Provider):
         }
         if prompt.schema:
             body["format"] = prompt.schema
-        resp = await self._http.post(f"{self._base}/api/chat", json=body)
+        resp = await self._post(f"{self._base}/api/chat", json=body)
         resp.raise_for_status()
         data = resp.json()
         text = data["message"]["content"]
