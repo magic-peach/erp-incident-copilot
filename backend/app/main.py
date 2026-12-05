@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.agent.investigator import Investigator
+from app.agent.investigator import Investigator, agent_limits
 from app.agent.providers import Provider, ProviderError, make_provider
 from app.agent.tools import ToolBox
 from app.config import Settings, load_settings
@@ -97,9 +97,9 @@ def create_app(
 
         try:
             async with provider_factory(settings) as provider:
-                inv = await Investigator(tools, provider, on_tool_call=on_tool_call).investigate(
-                    ticket
-                )
+                inv = await Investigator(
+                    tools, provider, limits=agent_limits(settings), on_tool_call=on_tool_call
+                ).investigate(ticket)
         except ProviderError as exc:
             store.audit("agent", "investigate.failed", ticket_id=ticket_id, error=str(exc))
             raise HTTPException(503, f"model provider unavailable: {exc}") from exc

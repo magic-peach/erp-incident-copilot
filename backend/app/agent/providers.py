@@ -21,7 +21,7 @@ import httpx
 
 from app.config import Settings
 
-Purpose = Literal["plan", "diagnose"]
+Purpose = Literal["plan", "diagnose", "fix"]
 
 # Environment variables the router subprocess may need. The MCP SDK gives a stdio
 # server an allow-listed environment, so these are passed through explicitly.
@@ -40,9 +40,18 @@ class ProviderError(RuntimeError):
 
 @dataclass
 class Prompt:
+    """What to send. ``schema`` is the JSON schema of the expected reply (used where the
+    provider can enforce it); ``context`` is read only by the ``MockProvider``."""
+
     purpose: Purpose
     text: str
     context: dict[str, Any] = field(default_factory=dict)
+    schema: dict[str, Any] | None = None
+
+
+def estimate_tokens(text: str) -> int:
+    """Rough token count (about 4 characters per token) for providers that don't report usage."""
+    return max(1, (len(text) + 3) // 4)
 
 
 @dataclass
@@ -54,6 +63,21 @@ class Completion:
     latency_ms: float
     failovers: int = 0
     cached: bool = False
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    tokens_estimated: bool = True
+    cost_usd: float | None = None
+
+    @classmethod
+    def with_estimate(cls, prompt: Prompt, text: str, **kw: Any) -> Completion:
+        """A completion whose token counts are estimated from the texts."""
+        return cls(
+            text=text,
+            prompt_tokens=estimate_tokens(prompt.text),
+            completion_tokens=estimate_tokens(text),
+            tokens_estimated=True,
+            **kw,
+        )
 
 
 class Provider:
@@ -140,6 +164,7 @@ class RouterProvider(Provider):
         if result.is_error:
             raise ProviderError(f"router error: {' '.join(texts)}")
         data = result.structured_content or json.loads(texts[0])
+        reported = "input_tokens" in data and "output_tokens" in data
         return Completion(
             text=data["response"],
             provider=self.name,
@@ -148,6 +173,12 @@ class RouterProvider(Provider):
             latency_ms=float(data["latency_ms"]),
             failovers=int(data.get("failovers", 0)),
             cached=bool(data.get("cached", False)),
+            prompt_tokens=int(data["input_tokens"]) if reported else estimate_tokens(prompt.text),
+            completion_tokens=(
+                int(data["output_tokens"]) if reported else estimate_tokens(data["response"])
+            ),
+            tokens_estimated=not reported,
+            cost_usd=float(data["cost_usd"]) if "cost_usd" in data else None,
         )
 
 
@@ -255,10 +286,14 @@ class MockProvider(Provider):
             text = item(prompt) if callable(item) else item
         elif prompt.purpose == "plan":
             text = json.dumps(heuristics.plan(prompt.context))
+        elif prompt.purpose == "diagnose":
+            answer = heuristics.diagnose(prompt.context)
+            answer.pop("proposed_fix", None)
+            text = json.dumps(answer)
         else:
-            text = json.dumps(heuristics.diagnose(prompt.context))
-        return Completion(
-            text=text, provider=self.name, backend="mock", model="rules-v1", latency_ms=0.0
+            text = json.dumps(heuristics.fix(prompt.context))
+        return Completion.with_estimate(
+            prompt, text, provider=self.name, backend="mock", model="rules-v1", latency_ms=0.0
         )
 
 

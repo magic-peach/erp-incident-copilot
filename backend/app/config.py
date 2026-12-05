@@ -23,6 +23,10 @@ class Settings:
     direct_model: str
     max_tokens: int
     timeout_s: float
+    temperature: float
+    diagnose_attempts: int
+    fix_attempts: int
+    evidence_top_k: int
     cors_origins: tuple[str, ...]
 
     @property
@@ -58,6 +62,10 @@ def load_settings() -> Settings:
         direct_model=env("DIRECT_MODEL", ""),
         max_tokens=int(env("LLM_MAX_TOKENS", "1500")),
         timeout_s=float(env("LLM_TIMEOUT_S", "300")),
+        temperature=float(env("LLM_TEMPERATURE", "0")),
+        diagnose_attempts=int(env("DIAGNOSE_ATTEMPTS", "2")),
+        fix_attempts=int(env("FIX_ATTEMPTS", "3")),
+        evidence_top_k=int(env("EVIDENCE_TOP_K", "40")),
         cors_origins=tuple(
             o.strip() for o in env("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()
         ),

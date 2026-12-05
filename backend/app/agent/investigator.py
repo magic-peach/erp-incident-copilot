@@ -1,16 +1,29 @@
-"""The agent loop: plan tool calls, run them, then ask the reasoner for a diagnosis."""
+"""The agent loop: plan tool calls, run them, then diagnose and write the fix."""
 
 from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
-from app.agent.prompts import parse_json_object, plan_prompt
+from app.agent.evidence_rank import DEFAULT_TOP_K, rank_evidence
+from app.agent.prompts import PLAN_SCHEMA, parse_json_object, plan_prompt
 from app.agent.providers import Prompt, Provider
-from app.agent.reasoner import Reasoner
+from app.agent.reasoner import (
+    CONFIDENCE_THRESHOLD,
+    DIAGNOSE_ATTEMPTS,
+    FIX_ATTEMPTS,
+    Reasoner,
+    ReasonerTools,
+    _record,
+)
 from app.agent.tools import ToolBox
-from app.fixes.planner import check_change_set
+from app.config import Settings
+from app.fixes.context import build_fix_context
+from app.fixes.planner import check_change_set, writable_tables
+from app.fixes.suggest import suggest_fixes
+from app.landscape import TableSchema
 from app.models import ChangeOp, EvidenceRecord, Investigation, LLMCall, Ticket, ToolResult
 
 MAX_TOOL_CALLS = 8
@@ -20,26 +33,73 @@ MAX_PLAN_ROUNDS = 4
 ToolObserver = Callable[[ToolResult], None]
 
 
+@dataclass(frozen=True)
+class AgentLimits:
+    """Budgets and retry counts for one investigation."""
+
+    max_tool_calls: int = MAX_TOOL_CALLS
+    max_rounds: int = MAX_PLAN_ROUNDS
+    diagnose_attempts: int = DIAGNOSE_ATTEMPTS
+    fix_attempts: int = FIX_ATTEMPTS
+    evidence_top_k: int = DEFAULT_TOP_K
+    threshold: float = CONFIDENCE_THRESHOLD
+
+
+def agent_limits(settings: Settings) -> AgentLimits:
+    """Limits from the environment (DIAGNOSE_ATTEMPTS, FIX_ATTEMPTS, EVIDENCE_TOP_K)."""
+    return AgentLimits(
+        diagnose_attempts=settings.diagnose_attempts,
+        fix_attempts=settings.fix_attempts,
+        evidence_top_k=settings.evidence_top_k,
+    )
+
+
 class Investigator:
-    """Runs one investigation with a budget of at most ``max_tool_calls`` tool calls."""
+    """Runs one investigation with a budget of at most ``limits.max_tool_calls`` tool calls."""
 
     def __init__(
         self,
         tools: ToolBox,
         provider: Provider,
         *,
-        max_tool_calls: int = MAX_TOOL_CALLS,
-        max_rounds: int = MAX_PLAN_ROUNDS,
+        limits: AgentLimits | None = None,
         on_tool_call: ToolObserver | None = None,
     ) -> None:
         self.tools = tools
         self.provider = provider
-        self.max_tool_calls = max_tool_calls
-        self.max_rounds = max_rounds
+        self.limits = limits or AgentLimits()
         self.on_tool_call = on_tool_call
+
+    # ------------------------------------------------------------------ read-only helpers
 
     def _check_change_set(self, change_set: list[ChangeOp]) -> list[str]:
         return check_change_set(change_set, self.tools.ls)
+
+    def _schema_for(self, table: str) -> TableSchema | None:
+        try:
+            return self.tools.ls.schema_for(table)
+        except KeyError:
+            return None
+
+    def reasoner(self) -> Reasoner:
+        """The two-call reasoner, bound to this investigator's landscape and limits."""
+        ls = self.tools.ls
+        return Reasoner(
+            self.provider,
+            ReasonerTools(
+                check_change_set=self._check_change_set,
+                schema_for=self._schema_for,
+                fix_context=lambda obj: build_fix_context(ls, obj),
+                suggest=lambda obj: suggest_fixes(ls, obj),
+                writable=writable_tables(ls),
+            ),
+            threshold=self.limits.threshold,
+            diagnose_attempts=self.limits.diagnose_attempts,
+            fix_attempts=self.limits.fix_attempts,
+            top_k=self.limits.evidence_top_k,
+        )
+
+    # ------------------------------------------------------------------ planning
 
     async def _plan(
         self,
@@ -54,10 +114,11 @@ class Investigator:
     ) -> dict[str, Any] | None:
         """Ask for the next tool calls; retry once if the reply isn't valid JSON."""
         feedback: str | None = None
+        shown = rank_evidence(records, ticket, top_k=self.limits.evidence_top_k)
         for attempt in (1, 2):
             prompt = Prompt(
                 "plan",
-                plan_prompt(ticket, records, notes, budget, feedback),
+                plan_prompt(ticket, shown, notes, budget, feedback),
                 context={
                     "ticket": ticket.model_dump(),
                     "evidence": [r.model_dump() for r in records],
@@ -65,19 +126,10 @@ class Investigator:
                     "round": round_no,
                     "budget_left": budget,
                 },
+                schema=PLAN_SCHEMA,
             )
             completion = await self.provider.complete(prompt)
-            llm_calls.append(
-                LLMCall(
-                    purpose=f"plan#{round_no + 1}",
-                    provider=completion.provider,
-                    backend=completion.backend,
-                    model=completion.model,
-                    latency_ms=completion.latency_ms,
-                    failovers=completion.failovers,
-                    cached=completion.cached,
-                )
-            )
+            llm_calls.append(_record(f"plan#{round_no + 1}", completion))
             try:
                 return parse_json_object(completion.text)
             except ValueError as exc:
@@ -91,9 +143,9 @@ class Investigator:
         llm_calls: list[LLMCall] = []
         errors: list[str] = []
         made: list[dict[str, Any]] = []
-        budget = self.max_tool_calls
+        budget = self.limits.max_tool_calls
 
-        for round_no in range(self.max_rounds):
+        for round_no in range(self.limits.max_rounds):
             if budget <= 0:
                 break
             records = [r for t in results for r in t.records]
@@ -119,14 +171,34 @@ class Investigator:
             if reply.get("done") is True or executed == 0:
                 break
 
-        reasoner = Reasoner(self.provider, self._check_change_set)
-        diagnosis, diag_calls, diag_errors = await reasoner.diagnose(ticket, results)
+        inv = await self.diagnose_from(ticket, results)
+        return inv.model_copy(
+            update={
+                "llm_calls": llm_calls + inv.llm_calls,
+                "validation_errors": errors + inv.validation_errors,
+            }
+        )
+
+    async def diagnose_from(self, ticket: Ticket, results: list[ToolResult]) -> Investigation:
+        """Skip planning: diagnose and fix from ``results`` as given (used by the eval)."""
+        r = await self.reasoner().diagnose(ticket, results)
         return Investigation(
             ticket_id=ticket.id,
-            diagnosis=diagnosis,
+            diagnosis=r.diagnosis,
             tool_results=results,
-            llm_calls=llm_calls + diag_calls,
-            validation_errors=errors + diag_errors,
+            llm_calls=r.calls,
+            validation_errors=r.errors,
+            draft=r.draft,
+            fix_attempts=r.fix_attempts,
+            fix_suggestions=[
+                {
+                    "id": s.id,
+                    "kind": s.kind,
+                    "rationale": s.rationale,
+                    "change_set": [op.model_dump() for op in s.change_set],
+                }
+                for s in r.suggestions
+            ],
         )
 
 

@@ -280,6 +280,22 @@ def diagnose(ctx: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+def fix(ctx: dict[str, Any]) -> dict[str, Any]:
+    """The fix call: the change set the rules would propose for the same evidence.
+
+    ``ctx`` holds the ticket and the evidence (as for ``diagnose``) plus the
+    validated draft. Returns ``{"suggestion", "type", "description", "change_set"}``.
+    """
+    answer = diagnose(ctx)
+    proposed = answer.get("proposed_fix") or {}
+    return {
+        "suggestion": None,
+        "type": proposed.get("type", ""),
+        "description": proposed.get("description", ""),
+        "change_set": proposed.get("change_set", []),
+    }
+
+
 def _answer(
     ticket: dict[str, Any],
     category: str,

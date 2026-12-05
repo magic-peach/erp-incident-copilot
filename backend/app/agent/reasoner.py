@@ -1,40 +1,70 @@
-"""Ask the model for a structured diagnosis and enforce the citation rules.
+"""Two model calls per ticket: diagnose, then write the fix. Validation is enforced on both.
 
-A diagnosis is rejected (and retried once, with the problems fed back) when:
-- the reply isn't valid JSON for the ``Diagnosis`` schema;
+**Call 1, diagnose.** The model sees numbered evidence (E1..En) and numbered
+candidate objects (O1..Om) and answers with numbers. ``refs.References`` maps them
+back to exact IDs, then the diagnosis is rejected (and retried with the problems
+fed back, up to ``diagnose_attempts`` times) when:
+
+- the reply isn't valid JSON for the schema, or uses a number that isn't in a list;
 - a cited evidence ID was never returned by a tool (invented evidence);
 - a sentence of ``root_cause`` has no citation (for a non-escalated diagnosis);
-- ``root_cause_object`` isn't the object of any returned record;
-- the change set doesn't apply to the current landscape.
+- ``root_cause_object`` isn't the object of any returned record.
 
-Two rejections produce an escalation. A confidence below the threshold also
-escalates, with a handover summary for an L2 consultant.
+**Call 2, fix.** Only if the model didn't escalate. It gets the target table's
+schema, the current row, related rows, change history and deterministic
+suggestions, and returns a change set. The change set is dry-run against the
+landscape; failures are fed back verbatim, up to ``fix_attempts`` times.
+
+Failing either step escalates with the validation errors in the handover note.
+A confidence below the threshold also escalates. None of these checks is
+relaxed by the numbering or the suggestions: they only make it easier to pass.
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Callable
+from dataclasses import dataclass, field
 
 from pydantic import ValidationError
 
-from app.agent.prompts import diagnose_prompt, parse_json_object
-from app.agent.providers import Prompt, Provider
-from app.models import ChangeOp, Diagnosis, EvidenceRecord, LLMCall, Ticket, ToolResult
+from app.agent.evidence_rank import DEFAULT_TOP_K, rank_evidence
+from app.agent.prompts import (
+    DIAGNOSE_SCHEMA,
+    FIX_SCHEMA,
+    diagnose_prompt,
+    fix_prompt,
+    parse_json_object,
+)
+from app.agent.providers import Completion, Prompt, Provider
+from app.agent.refs import References, evidence_object
+from app.fixes.context import FixContext
+from app.fixes.suggest import Suggestion, canonical
+from app.landscape import TableSchema
+from app.models import (
+    ChangeOp,
+    Diagnosis,
+    DiagnosisDraft,
+    EvidenceRecord,
+    FixAttempt,
+    LLMCall,
+    ProposedFix,
+    Ticket,
+    ToolResult,
+)
 
 CONFIDENCE_THRESHOLD = 0.6
+DIAGNOSE_ATTEMPTS = 2
+FIX_ATTEMPTS = 3
 _CITATION = re.compile(r"\[([^\[\]]+)\]")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 ChangeSetChecker = Callable[[list[ChangeOp]], list[str]]
+SchemaLookup = Callable[[str], TableSchema | None]
+FixContextBuilder = Callable[[str], FixContext]
+SuggestionSource = Callable[[str], list[Suggestion]]
 
-
-def evidence_object(evidence_id: str) -> str | None:
-    """The object an evidence ID points at (``config:T001K/BWKEY=1100#absent`` -> ``T001K/BWKEY=1100``)."""
-    prefix, _, rest = evidence_id.partition(":")
-    if prefix not in ("config", "auth", "md") or rest.startswith("SU53/"):
-        return None
-    return rest.removesuffix("#absent")
+__all__ = ["CONFIDENCE_THRESHOLD", "Reasoner", "ReasonerResult", "evidence_object"]
 
 
 def normalize_object(obj: str) -> str:
@@ -44,7 +74,7 @@ def normalize_object(obj: str) -> str:
     return f"{table.strip().upper()}/{','.join(pairs)}"
 
 
-def check_citations(d: Diagnosis, pool: dict[str, EvidenceRecord]) -> list[str]:
+def check_citations(d: DiagnosisDraft, pool: dict[str, EvidenceRecord]) -> list[str]:
     """Problems with the diagnosis' citations; empty if it passes."""
     problems: list[str] = []
     cited = [c.id for c in d.evidence] + _CITATION.findall(d.root_cause)
@@ -62,19 +92,16 @@ def check_citations(d: Diagnosis, pool: dict[str, EvidenceRecord]) -> list[str]:
     if d.root_cause_object:
         objects = {normalize_object(o) for i in pool if (o := evidence_object(i))}
         if normalize_object(d.root_cause_object) not in objects:
-            # Show the valid object names for the table records the model cited.
-            hints = list(dict.fromkeys(o for i in cited if i in pool and (o := evidence_object(i))))
-            hint = f" Objects of the records you cited: {', '.join(hints[:6])}." if hints else ""
             problems.append(
-                f"root_cause_object {d.root_cause_object!r} is not the object of any "
-                "returned record (use the table part of an evidence ID, without the prefix)." + hint
+                f"root_cause_object {d.root_cause_object!r} is not the object of any returned "
+                "record. Choose root_cause_object_index from the candidate objects list."
             )
     else:
-        problems.append("root_cause_object is missing")
+        problems.append("root_cause_object is missing: set root_cause_object_index")
     return problems
 
 
-def handover_summary(d: Diagnosis, results: list[ToolResult], reason: str) -> str:
+def handover_summary(d: DiagnosisDraft, results: list[ToolResult], reason: str) -> str:
     """A note for the human L2 consultant who takes over an escalated ticket."""
     checked = (
         ", ".join(
@@ -93,85 +120,228 @@ def handover_summary(d: Diagnosis, results: list[ToolResult], reason: str) -> st
     return "\n".join(lines)
 
 
+def _record(purpose: str, c: Completion) -> LLMCall:
+    return LLMCall(
+        purpose=purpose,
+        provider=c.provider,
+        backend=c.backend,
+        model=c.model,
+        latency_ms=c.latency_ms,
+        failovers=c.failovers,
+        cached=c.cached,
+        prompt_tokens=c.prompt_tokens,
+        completion_tokens=c.completion_tokens,
+        tokens_estimated=c.tokens_estimated,
+    )
+
+
+@dataclass
+class ReasonerResult:
+    """What the two calls produced, plus everything the eval needs to score each stage."""
+
+    diagnosis: Diagnosis
+    calls: list[LLMCall] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    draft: DiagnosisDraft | None = None
+    fix_attempts: list[FixAttempt] = field(default_factory=list)
+    suggestions: list[Suggestion] = field(default_factory=list)
+
+
+@dataclass
+class ReasonerTools:
+    """Read-only access to the landscape that the fix step needs."""
+
+    check_change_set: ChangeSetChecker
+    schema_for: SchemaLookup
+    fix_context: FixContextBuilder
+    suggest: SuggestionSource
+    writable: list[str]
+
+
 class Reasoner:
-    """Gets a validated ``Diagnosis`` for one ticket from the provider."""
+    """Gets a validated ``Diagnosis`` (with its fix) for one ticket from the provider."""
 
     def __init__(
         self,
         provider: Provider,
-        check_change_set: ChangeSetChecker,
+        tools: ReasonerTools,
+        *,
         threshold: float = CONFIDENCE_THRESHOLD,
+        diagnose_attempts: int = DIAGNOSE_ATTEMPTS,
+        fix_attempts: int = FIX_ATTEMPTS,
+        top_k: int = DEFAULT_TOP_K,
     ) -> None:
         self.provider = provider
-        self.check_change_set = check_change_set
+        self.tools = tools
         self.threshold = threshold
+        self.diagnose_attempts = diagnose_attempts
+        self.fix_attempts = fix_attempts
+        self.top_k = top_k
 
-    async def diagnose(
-        self, ticket: Ticket, results: list[ToolResult]
-    ) -> tuple[Diagnosis, list[LLMCall], list[str]]:
-        """Return the diagnosis, the model calls made, and any validation errors seen."""
+    async def diagnose(self, ticket: Ticket, results: list[ToolResult]) -> ReasonerResult:
+        """Run both calls and return the final diagnosis with its bookkeeping."""
         pool = {r.id: r for t in results for r in t.records}
+        out = ReasonerResult(diagnosis=self._failed(ticket, "not run"))
+        draft = await self._diagnose(ticket, pool, out)
+        if draft is None:
+            out.diagnosis = self._finalize(
+                self._failed(ticket, "Validation failed:\n" + "\n".join(out.errors)), results
+            )
+            return out
+        out.draft = draft
+        if draft.escalate:
+            out.diagnosis = self._finalize(Diagnosis(**draft.model_dump()), results)
+            return out
+        fix = await self._fix(ticket, draft, out, list(pool.values()))
+        if fix is None:
+            failed = [e for e in out.errors if e.startswith("fix")]
+            reason = "The diagnosis passed validation, but no change set passed the dry run:\n"
+            d = Diagnosis(
+                **{
+                    **draft.model_dump(),
+                    "escalate": True,
+                    "escalation_reason": reason + "\n".join(failed),
+                }
+            )
+            out.diagnosis = self._finalize(d, results)
+            return out
+        out.diagnosis = self._finalize(Diagnosis(**draft.model_dump(), proposed_fix=fix), results)
+        return out
+
+    # ------------------------------------------------------------------ call 1
+
+    async def _diagnose(
+        self, ticket: Ticket, pool: dict[str, EvidenceRecord], out: ReasonerResult
+    ) -> DiagnosisDraft | None:
         records = list(pool.values())
-        calls: list[LLMCall] = []
-        errors: list[str] = []
+        cited: list[str] = []
         feedback: str | None = None
-        diagnosis: Diagnosis | None = None
-        for attempt in (1, 2):
+        for attempt in range(1, self.diagnose_attempts + 1):
+            shown = rank_evidence(records, ticket, top_k=self.top_k, keep=cited)
+            refs = References.build(shown, records)
+            tables = sorted({o.partition("/")[0] for o in refs.objects})
+            schemas = [s for t in tables if (s := self.tools.schema_for(t)) is not None]
             prompt = Prompt(
                 "diagnose",
-                diagnose_prompt(ticket, records, feedback),
+                diagnose_prompt(ticket, refs, schemas, self.tools.writable, feedback),
                 context={
                     "ticket": ticket.model_dump(),
                     "evidence": [r.model_dump() for r in records],
                 },
+                schema=DIAGNOSE_SCHEMA,
             )
             completion = await self.provider.complete(prompt)
-            calls.append(
-                LLMCall(
-                    purpose=f"diagnose#{attempt}",
-                    provider=completion.provider,
-                    backend=completion.backend,
-                    model=completion.model,
-                    latency_ms=completion.latency_ms,
-                    failovers=completion.failovers,
-                    cached=completion.cached,
-                )
-            )
-            candidate, problems = self._validate(ticket, completion.text, pool)
+            out.calls.append(_record(f"diagnose#{attempt}", completion))
+            draft, problems, cited_now = self._validate(ticket, completion.text, pool, refs)
+            cited = list(dict.fromkeys([*cited, *cited_now]))
             if not problems:
-                diagnosis = candidate
-                break
-            errors += [f"attempt {attempt}: {p}" for p in problems]
+                return draft
+            out.errors += [f"diagnose attempt {attempt}: {p}" for p in problems]
             feedback = "\n".join(f"- {p}" for p in problems)
-        if diagnosis is None:
-            diagnosis = Diagnosis(
-                ticket_id=ticket.id,
-                root_cause="The agent could not produce a diagnosis that passed validation.",
-                root_cause_category="unknown",
-                confidence=0.0,
-                escalate=True,
-                escalation_reason="Validation failed twice:\n" + "\n".join(errors),
-            )
-        return self._finalize(diagnosis, results), calls, errors
+        return None
 
     def _validate(
-        self, ticket: Ticket, text: str, pool: dict[str, EvidenceRecord]
-    ) -> tuple[Diagnosis | None, list[str]]:
+        self, ticket: Ticket, text: str, pool: dict[str, EvidenceRecord], refs: References
+    ) -> tuple[DiagnosisDraft | None, list[str], list[str]]:
         try:
             raw = parse_json_object(text)
-            raw["ticket_id"] = ticket.id
-            for citation in raw.get("evidence") or []:
-                if isinstance(citation, dict) and isinstance(citation.get("id"), str):
-                    citation["id"] = citation["id"].strip().strip("[]").strip()
-            d = Diagnosis.model_validate(raw)
-        except (ValueError, ValidationError) as exc:
-            return None, [f"output is not a valid diagnosis: {str(exc)[:400]}"]
-        problems = check_citations(d, pool)
-        if d.proposed_fix is not None and not d.escalate:
-            problems += [
-                f"change_set: {p}" for p in self.check_change_set(d.proposed_fix.change_set)
-            ]
-        return d, problems
+        except ValueError as exc:
+            return None, [f"output is not valid JSON: {str(exc)[:200]}"], []
+        problems = refs.resolve(raw)
+        raw["ticket_id"] = ticket.id
+        try:
+            d = DiagnosisDraft.model_validate(raw)
+        except ValidationError as exc:
+            return None, [*problems, f"output is not a valid diagnosis: {str(exc)[:400]}"], []
+        cited = [c.id for c in d.evidence if c.id in pool]
+        return d, problems + check_citations(d, pool), cited
+
+    # ------------------------------------------------------------------ call 2
+
+    async def _fix(
+        self,
+        ticket: Ticket,
+        draft: DiagnosisDraft,
+        out: ReasonerResult,
+        records: list[EvidenceRecord],
+    ) -> ProposedFix | None:
+        obj = draft.root_cause_object or ""
+        context = self.tools.fix_context(obj)
+        out.suggestions = self.tools.suggest(obj)
+        by_id = {s.id: s for s in out.suggestions}
+        signatures = {canonical(s.change_set): s.id for s in out.suggestions}
+        rendered = [s.render() for s in out.suggestions]
+        feedback: str | None = None
+        for attempt in range(1, self.fix_attempts + 1):
+            prompt = Prompt(
+                "fix",
+                fix_prompt(ticket, draft, context, rendered, self.tools.writable, feedback),
+                context={
+                    "ticket": ticket.model_dump(),
+                    "draft": draft.model_dump(),
+                    "evidence": [r.model_dump() for r in records],
+                    "suggestions": [
+                        {
+                            "id": s.id,
+                            "kind": s.kind,
+                            "change_set": [op.model_dump() for op in s.change_set],
+                        }
+                        for s in out.suggestions
+                    ],
+                },
+                schema=FIX_SCHEMA,
+            )
+            completion = await self.provider.complete(prompt)
+            out.calls.append(_record(f"fix#{attempt}", completion))
+            fix, problems = self._validate_fix(completion.text, by_id)
+            if fix is not None and not problems:
+                problems = self.tools.check_change_set(fix.change_set)
+            matched = signatures.get(canonical(fix.change_set)) if fix else None
+            out.fix_attempts.append(
+                FixAttempt(
+                    attempt=attempt, ok=not problems, problems=problems, matched_suggestion=matched
+                )
+            )
+            if fix is not None and not problems:
+                return fix
+            out.errors += [f"fix attempt {attempt}: {p}" for p in problems]
+            feedback = "\n".join(f"- {p}" for p in problems)
+        return None
+
+    @staticmethod
+    def _validate_fix(
+        text: str, suggestions: dict[str, Suggestion]
+    ) -> tuple[ProposedFix | None, list[str]]:
+        try:
+            raw = parse_json_object(text)
+        except ValueError as exc:
+            return None, [f"output is not valid JSON: {str(exc)[:200]}"]
+        if not raw.get("change_set") and isinstance(raw.get("suggestion"), str):
+            chosen = suggestions.get(raw["suggestion"].strip().upper())
+            if chosen is None:
+                return None, [f"suggestion {raw['suggestion']!r} does not exist"]
+            raw["change_set"] = [op.model_dump() for op in chosen.change_set]
+            raw.setdefault("type", chosen.change_set[0].op)
+        raw.setdefault("description", "")
+        try:
+            return ProposedFix.model_validate(
+                {k: raw.get(k) for k in ("type", "description", "change_set")}
+            ), []
+        except ValidationError as exc:
+            return None, [f"output is not a valid change set: {str(exc)[:400]}"]
+
+    # ------------------------------------------------------------------ helpers
+
+    @staticmethod
+    def _failed(ticket: Ticket, reason: str) -> Diagnosis:
+        return Diagnosis(
+            ticket_id=ticket.id,
+            root_cause="The agent could not produce a diagnosis that passed validation.",
+            root_cause_category="unknown",
+            confidence=0.0,
+            escalate=True,
+            escalation_reason=reason,
+        )
 
     def _finalize(self, d: Diagnosis, results: list[ToolResult]) -> Diagnosis:
         if not d.escalate and d.confidence < self.threshold:

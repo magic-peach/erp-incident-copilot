@@ -127,18 +127,23 @@ class Citation(BaseModel):
     why: str
 
 
-class Diagnosis(BaseModel):
-    """The reasoner's structured answer for one ticket."""
+class DiagnosisDraft(BaseModel):
+    """The first model call's answer: cause, object, citations, confidence. No fix yet."""
 
     ticket_id: str
     root_cause: str
     root_cause_category: Category
     root_cause_object: str | None = None
     evidence: list[Citation] = Field(default_factory=list)
-    proposed_fix: ProposedFix | None = None
     confidence: float = Field(ge=0.0, le=1.0)
     escalate: bool = False
     escalation_reason: str | None = None
+
+
+class Diagnosis(DiagnosisDraft):
+    """The reasoner's final structured answer for one ticket, with the fix if there is one."""
+
+    proposed_fix: ProposedFix | None = None
 
     @model_validator(mode="after")
     def _fix_or_escalate(self) -> Diagnosis:
@@ -157,6 +162,22 @@ class LLMCall(BaseModel):
     latency_ms: float
     failovers: int = 0
     cached: bool = False
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    tokens_estimated: bool = True
+
+    @property
+    def total_tokens(self) -> int:
+        return self.prompt_tokens + self.completion_tokens
+
+
+class FixAttempt(BaseModel):
+    """One try of the fix call: whether its change set passed the dry run."""
+
+    attempt: int
+    ok: bool
+    problems: list[str] = Field(default_factory=list)
+    matched_suggestion: str | None = None
 
 
 class Investigation(BaseModel):
@@ -167,6 +188,11 @@ class Investigation(BaseModel):
     tool_results: list[ToolResult]
     llm_calls: list[LLMCall]
     validation_errors: list[str] = Field(default_factory=list)
+    # The validated first-call diagnosis before the confidence threshold was applied.
+    # Lets the eval sweep thresholds without calling the model again.
+    draft: DiagnosisDraft | None = None
+    fix_attempts: list[FixAttempt] = Field(default_factory=list)
+    fix_suggestions: list[dict[str, Any]] = Field(default_factory=list)
 
     def evidence_pool(self) -> dict[str, EvidenceRecord]:
         """All records the tools returned, keyed by evidence ID."""
