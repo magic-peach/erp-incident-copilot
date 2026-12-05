@@ -1,0 +1,57 @@
+# ERP Incident Copilot. Run `make help` for the targets.
+
+-include .env
+export
+
+PY      := backend/.venv/bin/python
+PYTHON  ?= python3.11
+RUNS    ?= 1
+PROVIDER ?= $(or $(LLM_PROVIDER),mock)
+
+.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean
+
+help:
+	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
+
+setup: ## Create the Python venv and install backend + frontend dependencies
+	$(PYTHON) -m venv backend/.venv
+	$(PY) -m pip install -q --upgrade pip
+	$(PY) -m pip install -q -e "backend[dev]"
+	cd frontend && npm ci
+
+dev: ## Run the API (port 8000) and the console (port 3000) together
+	@trap 'kill 0' INT TERM EXIT; \
+	$(MAKE) --no-print-directory backend & \
+	$(MAKE) --no-print-directory frontend & \
+	wait
+
+backend: ## Run only the API, with reload
+	cd backend && .venv/bin/uvicorn app.main:create_app --factory --reload --port 8000
+
+frontend: ## Run only the console
+	cd frontend && npm run dev
+
+test: ## Run the backend tests
+	cd backend && .venv/bin/pytest -q
+
+lint: ## Ruff (backend) and ESLint (frontend)
+	cd backend && .venv/bin/ruff check app tests ../eval && .venv/bin/ruff format --check app tests ../eval
+	cd frontend && npm run lint
+
+typecheck: ## mypy (backend) and tsc (frontend)
+	cd backend && .venv/bin/mypy
+	cd frontend && npm run typecheck
+
+check: lint typecheck test ## Everything CI runs except the build
+
+eval: ## Replay all tickets and write eval/report.md (PROVIDER=mock|router|direct RUNS=N)
+	$(PY) eval/replay.py --provider $(PROVIDER) --runs $(RUNS)
+
+reset: ## Throw away runtime state (applied fixes, proposals, audit log)
+	rm -rf runtime
+
+build: ## Production build of the console
+	cd frontend && npm run build
+
+clean: reset ## Remove runtime state, caches and build output
+	rm -rf frontend/.next backend/.pytest_cache backend/.mypy_cache backend/.ruff_cache
