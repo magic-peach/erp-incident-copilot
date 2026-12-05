@@ -165,6 +165,8 @@ class LLMCall(BaseModel):
     prompt_tokens: int = 0
     completion_tokens: int = 0
     tokens_estimated: bool = True
+    # USD as reported by the provider (the router); None means the eval prices the tokens.
+    cost_usd: float | None = None
 
     @property
     def total_tokens(self) -> int:

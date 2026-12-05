@@ -40,5 +40,7 @@ def test_no_test_split_ticket_or_answer_appears_in_the_prompts() -> None:
     tickets = REPO / "data" / "gen" / "tickets"
     for tid in test_ids:
         ticket = json.loads((tickets / f"{tid}.json").read_text())
-        codes = {w for w in re.findall(r"\b[A-Z0-9_]{6,}\b", ticket["title"]) if re.search(r"\d", w)}
+        codes = {
+            w for w in re.findall(r"\b[A-Z0-9_]{6,}\b", ticket["title"]) if re.search(r"\d", w)
+        }
         assert not any(c in text for c in codes), f"{tid}: {codes & set(text.split())} in prompts"

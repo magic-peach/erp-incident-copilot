@@ -132,6 +132,7 @@ def _record(purpose: str, c: Completion) -> LLMCall:
         prompt_tokens=c.prompt_tokens,
         completion_tokens=c.completion_tokens,
         tokens_estimated=c.tokens_estimated,
+        cost_usd=c.cost_usd,
     )
 
 
