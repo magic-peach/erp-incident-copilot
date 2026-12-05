@@ -167,3 +167,21 @@ def test_lookup_config_matches_inside_list_fields(tools: ToolBox) -> None:
     r = tools.lookup_config("E070", {"OBJECTS": "T001K/BWKEY=1100"})
     assert [x.data["TRKORR"] for x in r.records] == ["DEVK900806"]
     assert r.records[0].data["IMPORTED_PRD"] == ""
+
+
+def test_schema_for_lists_key_columns_and_a_real_row(tools: ToolBox) -> None:
+    schema = tools.ls.schema_for("T001K")
+    assert schema.key == ["BWKEY"]
+    assert {"BWKEY", "BUKRS", "BWMOD"} <= set(schema.columns)
+    assert schema.example is not None and schema.example["BWKEY"] in {
+        r["BWKEY"] for r in tools.ls.load_table("T001K").rows
+    }
+    assert "key fields BWKEY" in schema.render()
+
+
+def test_writable_tables_exclude_history_and_logs(tools: ToolBox) -> None:
+    from app.fixes.planner import writable_tables
+
+    names = writable_tables(tools.ls)
+    assert "T001K" in names and "AGR_1251" in names and "MARC" in names
+    assert not {"CDHDR", "E070", "EDIDC", "EDIDS"} & set(names)

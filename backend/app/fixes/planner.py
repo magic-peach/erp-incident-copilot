@@ -27,6 +27,12 @@ WRITABLE_FOLDERS = {"config", "auth", "master"}
 READ_ONLY_TABLES = {"CDHDR", "E070"}
 
 
+def writable_tables(landscape: Landscape) -> list[str]:
+    """Tables a fix may change: everything in a writable folder except the history tables."""
+    names = {n for folder in WRITABLE_FOLDERS for n in landscape.tables_in(folder)}
+    return sorted(names - READ_ONLY_TABLES)
+
+
 class ChangeSetError(ValueError):
     """The change set can't be applied to the current landscape state."""
 

@@ -42,6 +42,26 @@ class Table:
         return {k: str(row.get(k, "")) for k in self.key}
 
 
+@dataclass(frozen=True)
+class TableSchema:
+    """What a model needs to write a valid change for one table."""
+
+    table: str
+    folder: str
+    description: str
+    key: list[str]
+    columns: list[str]
+    example: dict[str, Any] | None
+
+    def render(self) -> str:
+        """One compact block for a prompt."""
+        example = json.dumps(self.example, ensure_ascii=False) if self.example else "(no rows)"
+        return (
+            f"{self.table} ({self.description}): key fields {', '.join(self.key)}; "
+            f"columns {', '.join(self.columns)}; example row {example}"
+        )
+
+
 def object_key(table: str, key: dict[str, str]) -> str:
     """Canonical object name: ``TABLE/K1=V1,K2=V2`` with keys sorted."""
     return f"{table}/" + ",".join(f"{k}={key[k]}" for k in sorted(key))
@@ -97,6 +117,21 @@ class Landscape:
             description=raw.get("description", ""),
             key=list(raw["key"]),
             rows=list(raw["rows"]),
+        )
+
+    def schema_for(self, name: str) -> TableSchema:
+        """Key fields, all columns and one real example row of a table (KeyError if unknown)."""
+        t = self.load_table(name)
+        columns = list(t.key)
+        for row in t.rows:
+            columns += [c for c in row if c not in columns]
+        return TableSchema(
+            table=t.name,
+            folder=t.folder,
+            description=t.description,
+            key=list(t.key),
+            columns=columns,
+            example=dict(t.rows[0]) if t.rows else None,
         )
 
     def read_json(self, relative: str) -> Any:
