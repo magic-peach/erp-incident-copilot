@@ -43,8 +43,58 @@ PLAYBOOKS: dict[str, str] = {
     "CDHDR for who set the block and why.",
 }
 
-# One worked example per category, written against dev tickets (filled in from the dev split).
-WORKED_EXAMPLES: dict[str, str] = {}
+# One worked example per category, each taken from a dev-split ticket (never from the
+# test split: tests/test_isolation.py checks). Those tickets are flagged in eval reports,
+# since the model has seen their answer.
+EXAMPLE_TICKETS = ("T-2077", "T-2065", "T-2023", "T-2042", "T-2005")
+WORKED_EXAMPLES: dict[str, str] = {
+    "job": (
+        "Ticket: job ZHR_CLEARING_35 cancelled for several nights; nobody changed the job.\n"
+        "E1 SM37 log: 'Step 001: user KVERMA is not valid (validity period ended)'. "
+        "E2 USR02/BNAME=KVERMA: UFLAG=0, GLTGB=20261119. "
+        "E3 CDHDR: SU01 changed USR02 BNAME=KVERMA field GLTGB 99991231 -> 20261119 (leaver process).\n"
+        "Diagnosis: the step user's validity ended [E1][E2], set by a leaver change [E3]; "
+        "category job, object USR02/BNAME=KVERMA, confidence 0.85.\n"
+        "Fix: update_row USR02 {BNAME: KVERMA} GLTGB old 20261119 new 99991231 (or assign a "
+        "technical user; say so in the description)."
+    ),
+    "config": (
+        "Ticket: invoice posting in company code 5885 fails with a number range error.\n"
+        "E1 SM21: 'FB60: no number range interval 51 for object RF_BELEG, company code 5885, "
+        "year 2026'. E2 NRIV/...,SUBOBJECT=5885,TOYEAR=2026#absent (row does not exist). "
+        "E3 NRIV/...,SUBOBJECT=5885,TOYEAR=2025: FROMNUMBER=5100000000, TONUMBER=5199999999.\n"
+        "Diagnosis: the 2026 interval was never created [E1][E2]; 2025 exists [E3]; category "
+        "config, object the absent 2026 NRIV row, confidence 0.9.\n"
+        "Fix: insert_row NRIV with the 2026 key and the 2025 bounds, NRLEVEL at FROMNUMBER."
+    ),
+    "auth": (
+        "Ticket: user GIYER can't create purchase orders for plant 1410 in ME21N.\n"
+        "E1 SU53 GIYER: 'authorization check failed for object M_BEST_WRK (WERKS=1410, "
+        "ACTVT=01), rc=4'. E2 AGR_1251 Z_MM_BUY_65 / M_BEST_WRK / WERKS: VALUES=['1420'] "
+        "(GIYER has role Z_MM_BUY_65).\n"
+        "Diagnosis: the role lacks WERKS 1410 [E1][E2]; category auth, object "
+        "AGR_1251/AGR_NAME=Z_MM_BUY_65,FIELD=WERKS,OBJECT=M_BEST_WRK, confidence 0.9.\n"
+        "Fix: add_auth_value role Z_MM_BUY_65, object M_BEST_WRK, field WERKS, value 1410."
+    ),
+    "interface": (
+        "Ticket: EDI orders from customer 330504 stopped; IDoc 6007 has an error.\n"
+        "E1 IDoc 6007 status 56: 'EDI: partner CUST_330504 is not active'. "
+        "E2 EDPP1/PARNUM=CUST_330504,PARTYP=KU: STATUS=I. E3 CDHDR: WE20 changed EDPP1 "
+        "STATUS A -> I (partner migration test).\n"
+        "Diagnosis: the partner profile was deactivated [E1][E2][E3]; category interface, object "
+        "EDPP1/PARNUM=CUST_330504,PARTYP=KU, confidence 0.9.\n"
+        "Fix: update_row EDPP1 {PARNUM: CUST_330504, PARTYP: KU} STATUS old I new A."
+    ),
+    "master_data": (
+        "Ticket: vendor 105283 wasn't paid by today's payment run.\n"
+        "E1 SM37 F110 log: 'Vendor 105283: payment block A, items not paid'. "
+        "E2 LFB1/BUKRS=1000,LIFNR=105283: ZAHLS=A. E3 CDHDR: XK05 set ZAHLS '' -> A (pending "
+        "bank detail verification); a later change document records the bank details as verified.\n"
+        "Diagnosis: a payment block left in place after the reason was cleared [E1][E2][E3]; "
+        "category master_data, object LFB1/BUKRS=1000,LIFNR=105283, confidence 0.85.\n"
+        "Fix: update_row LFB1 {LIFNR: 105283, BUKRS: 1000} ZAHLS old A new ''."
+    ),
+}
 
 
 def _ticket_block(ticket: Ticket) -> str:

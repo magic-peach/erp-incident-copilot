@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 from metrics import METRICS, STAGES, Summary, by_run, ece, flips, summarize
 from scoring import Score
 
+from app.agent.prompts import EXAMPLE_TICKETS
 from app.models import Investigation
 
 if TYPE_CHECKING:
@@ -84,6 +85,13 @@ def render(
         ]
     out += _table(summarize(scores, METRICS))
     errors = [s for s in scores if s.provider_error]
+    seen = [t for t in spec.tickets if t in EXAMPLE_TICKETS]
+    if seen:
+        rest = [s for s in scores if s.ticket_id not in EXAMPLE_TICKETS]
+        label = f"Passed, excluding the {len(seen)} prompt-example tickets"
+        out += [
+            f"| {label} | {Summary('x', label, [(sum(s.passed for s in ss), len(ss)) for ss in by_run(rest).values()]).cell()} |"
+        ]
     out += [
         f"| Tickets lost to provider errors (counted as failures) | {len(errors)}/{len(scores)} |",
         "",
@@ -215,7 +223,7 @@ def render(
         p, n = pass_counts.get(tid, (0, 0))
         reasons = "; ".join(sorted({s.reason for s in ss if not s.passed}))
         out.append(
-            f"| {tid} | {gt['root_cause_category']} | {'yes' if gt.get('misleading_symptom') else ''} "
+            f"| {tid}{' (prompt example)' if tid in EXAMPLE_TICKETS else ''} | {gt['root_cause_category']} | {'yes' if gt.get('misleading_symptom') else ''} "
             f"| {gt.get('template', '')} | {p}/{n} | {reasons} |"
         )
     out.append("")
