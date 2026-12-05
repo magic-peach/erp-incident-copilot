@@ -89,7 +89,12 @@ def test_threshold_outcome() -> None:
         fix_valid_attempt=1,
     )
     assert outcome(right, 0.5) and not outcome(right, 0.6)
-    esc = _s(should_escalate=True, draft_made=True, draft_confidence=0.55, fix_valid_attempt=1)
+    esc = _s(
+        should_escalate=True,
+        draft_made=True,
+        draft_confidence=0.55,
+        fix_valid_attempt=1,
+    )
     assert outcome(esc, 0.6) and not outcome(esc, 0.5)
 
 
@@ -141,3 +146,72 @@ def test_oracle_evidence_has_the_labels_and_fixed_decoys() -> None:
     for key in truth[tid]["key_evidence"]:
         assert key in ids
     assert len(ids) >= 8 + 1
+
+
+def test_counting_provider_enforces_the_budget() -> None:
+    from replay import BudgetExhausted, CountingProvider
+
+    p = CountingProvider(MockProvider(scripted=["{}"] * 5), limit=2)
+    prompt = Prompt("plan", "x")
+    asyncio.run(p.complete(prompt))
+    asyncio.run(p.complete(prompt))
+    with pytest.raises(BudgetExhausted):
+        asyncio.run(p.complete(prompt))
+    assert p.used == 2
+
+
+def test_correct_change_matches_the_labelled_row() -> None:
+    from scoring import correct_change
+
+    gt = {
+        "should_escalate": False,
+        "root_cause_object": "T001K/BWKEY=1100",
+        "expected_fix_type": "insert_row",
+        "expected_change_set": None,
+    }
+    ok = [{"op": "insert_row", "table": "T001K", "key": {"BWKEY": "1100"}, "values": {}}]
+    wrong = [{"op": "insert_row", "table": "T001K", "key": {"BWKEY": "9999"}, "values": {}}]
+    assert correct_change(ok, gt) and not correct_change(wrong, gt)
+    assert not correct_change(ok, {**gt, "should_escalate": True})
+
+
+def test_stopped_run_resumes_without_redoing_tickets(tmp_path: Path) -> None:
+    import os
+    import subprocess
+
+    env = {**os.environ, "EVAL_REPORTS_DIR": str(tmp_path), "LLM_PROVIDER": "mock"}
+    ids = split_ids("dev")[:6]
+    cmd = [
+        sys.executable,
+        str(EVAL / "replay.py"),
+        "--split",
+        "dev",
+        "--max-calls",
+        "8",
+    ]
+    first = subprocess.run([*cmd, "--tickets", *ids], env=env, capture_output=True, text=True)
+    assert first.returncode == 3, first.stderr
+    (run_id,) = [d.name for d in (tmp_path / ".runs").iterdir()]
+    done = len((tmp_path / ".runs" / run_id / "scores.jsonl").read_text().splitlines())
+    assert 0 < done < 6
+    assert len(list(tmp_path.glob("*-partial.md"))) == 1
+    second = subprocess.run(
+        [
+            sys.executable,
+            str(EVAL / "replay.py"),
+            "--resume",
+            run_id,
+            "--max-calls",
+            "200",
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert second.returncode == 0, second.stderr
+    assert "(6 of 6 ticket runs done)" in second.stdout
+    assert not (tmp_path / ".runs" / run_id).exists()
+    final = [p for p in tmp_path.glob("*.md") if "partial" not in p.name and p.name != "INDEX.md"]
+    (report,) = final
+    text = report.read_text()
+    assert "| Session 1 |" in text and "| Session 2 |" in text

@@ -11,6 +11,7 @@ from metrics import METRICS, STAGES, Summary, by_run, ece, flips, summarize
 from scoring import Score
 
 from app.agent.prompts import EXAMPLE_TICKETS
+from app.config import Features
 from app.models import Investigation
 
 if TYPE_CHECKING:
@@ -18,8 +19,20 @@ if TYPE_CHECKING:
 
 PHASE1_REPORTS = [
     ("report.md", "legacy", "mock", "rules-v1", "phase 1 pipeline (one call)"),
-    ("report-router-ollama.md", "legacy", "router", "llama3.1:8b", "phase 1 pipeline (one call)"),
-    ("report-router-groq.md", "legacy", "router", "openai/gpt-oss-120b", "phase 1, partial record"),
+    (
+        "report-router-ollama.md",
+        "legacy",
+        "router",
+        "llama3.1:8b",
+        "phase 1 pipeline (one call)",
+    ),
+    (
+        "report-router-groq.md",
+        "legacy",
+        "router",
+        "openai/gpt-oss-120b",
+        "phase 1, partial record",
+    ),
 ]
 
 
@@ -41,7 +54,11 @@ def _money(v: float) -> str:
 
 
 def render(
-    scores: list[Score], invs: list[Investigation], spec: RunSpec, model: str, truth: dict[str, Any]
+    scores: list[Score],
+    invs: list[Investigation],
+    spec: RunSpec,
+    model: str,
+    truth: dict[str, Any],
 ) -> str:
     n_tickets = len(spec.tickets)
     mode = f"oracle evidence ({spec.decoys} decoys)" if spec.oracle else "full investigation"
@@ -57,11 +74,42 @@ def render(
         f"| Mode | {mode} |",
         f"| Runs | {spec.runs} (seeds {spec.seed} to {spec.seed + spec.runs - 1}) |",
     ]
+    features = Features(**spec.features) if spec.features else Features()
+    out.append(f"| Features | {_feature_text(features)} |")
     if spec.cassette:
         out.append(f"| Cassette | `{spec.cassette}` |")
+    if spec.max_calls:
+        out.append(f"| Call budget | {spec.max_calls} |")
+    total = n_tickets * spec.runs
+    if spec.status == "partial":
+        out.append(
+            f"| Status | **partial: {len(scores)} of {total} ticket runs** "
+            f"(resume with `--resume {spec.run_id}`) |"
+        )
+    for i, sess in enumerate(spec.sessions, start=1):
+        m = sess.get("machine") or {}
+        load = "/".join(str(x) for x in m.get("load", [])) or "?"
+        models = ", ".join(m.get("ollama_models") or []) or "none loaded"
+        stop = f"; stopped: {sess['stopped']}" if sess.get("stopped") else ""
+        out.append(
+            f"| Session {i} | {sess.get('start', '?')} to {sess.get('end', '?')} UTC, "
+            f"{sess.get('tickets', 0)} ticket runs, {sess.get('calls', '?')} model calls; "
+            f"load {load}; Ollama: {models}{stop} |"
+        )
+    days = sorted({str(x.get("start", ""))[:10] for x in spec.sessions if x.get("start")})
+    if len(days) > 1:
+        out.append(f"| Spread over | {len(days)} days ({', '.join(days)}) |")
     if spec.note:
         out.append(f"| Note | {spec.note} |")
     out += ["", "All data is synthetic. Numbers below come from this run only.", ""]
+    if spec.provider == "mock" or features.hybrid:
+        out += [
+            "> **Rules inflate legacy scores.** The rule set in `heuristics.py` was written while "
+            "looking at the legacy tickets, so any score that uses it (the mock provider, or "
+            "HYBRID=on) is inflated on the legacy split. Judge it on dev and test only."
+            + (" **This report is on the legacy split.**" if spec.split == "legacy" else ""),
+            "",
+        ]
     if spec.oracle:
         out += [
             "> **Oracle evidence (eval only).** The investigation step was skipped: the model was "
@@ -113,6 +161,8 @@ def render(
             "Valid fixes by attempt: "
             + ", ".join(f"attempt {a}: {k}" for a, k in sorted(attempts.items())),
         ]
+
+    out += _feature_sections(scores, truth, features)
 
     # ------------------------------------------------------------------ cost
     calls = [c for inv in invs for c in inv.llm_calls]
@@ -175,7 +225,10 @@ def render(
             "|---|---|---|---|",
         ]
         out += [f"| {lo:.1f} to {hi:.1f} | {k} | {c:.2f} | {a:.0%} |" for lo, hi, k, c, a in bins]
-        out += ["", "`eval/threshold.py` sweeps the escalation threshold over dev-split reports."]
+        out += [
+            "",
+            "`eval/threshold.py` sweeps the escalation threshold over dev-split reports.",
+        ]
 
     # ------------------------------------------------------------------ failures
     out += ["", "## Failures", ""]
@@ -264,3 +317,100 @@ def write_index(reports: Path) -> None:
     ]
     out += [f"| [{f}](../{f}) | {s} | {p} | {m} | {n} |" for f, s, p, m, n in PHASE1_REPORTS]
     (reports / "INDEX.md").write_text("\n".join(out) + "\n")
+
+
+def _feature_text(f: Features) -> str:
+    return (
+        f"tool hints {'on' if f.tool_hints else 'off'}, hybrid {'on' if f.hybrid else 'off'}, "
+        f"votes {f.votes}"
+        + (
+            f" (temperature {f.vote_temperature}, discount {f.vote_discount})"
+            if f.votes > 1
+            else ""
+        )
+        + f", verifier {'on' if f.verifier else 'off'}"
+    )
+
+
+def _rate(n: int, d: int) -> str:
+    return f"{100 * n / d:.0f}% ({n}/{d})" if d else "n/a"
+
+
+def _feature_sections(scores: list[Score], truth: dict[str, Any], f: Features) -> list[str]:
+    out: list[str] = []
+    if f.hybrid:
+        paths: dict[str, Counter[str]] = defaultdict(Counter)
+        for s in scores:
+            if s.hybrid_path:
+                paths[truth[s.ticket_id]["root_cause_category"]][s.hybrid_path] += 1
+        names = ["kept", "edited", "own", "escalated"]
+        out += [
+            "",
+            "## Hybrid: which path won",
+            "",
+            "Per labelled category: the model kept a rule candidate, edited one, gave its own "
+            "answer, or escalated. Tickets where no rule fired have no path.",
+            "",
+            "| Category | " + " | ".join(names) + " | Passed when kept | Passed when own |",
+            "|---|" + "---|" * (len(names) + 2),
+        ]
+        for cat in sorted(paths):
+            row = [str(paths[cat][n]) for n in names]
+            kept = [
+                s
+                for s in scores
+                if s.hybrid_path == "kept" and truth[s.ticket_id]["root_cause_category"] == cat
+            ]
+            own = [
+                s
+                for s in scores
+                if s.hybrid_path == "own" and truth[s.ticket_id]["root_cause_category"] == cat
+            ]
+            out.append(
+                f"| {cat} | "
+                + " | ".join(row)
+                + f" | {_rate(sum(s.passed for s in kept), len(kept))} "
+                f"| {_rate(sum(s.passed for s in own), len(own))} |"
+            )
+    if f.votes > 1:
+        levels: dict[float, list[Score]] = defaultdict(list)
+        for s in scores:
+            if s.vote_agreement is not None:
+                levels[round(s.vote_agreement, 2)].append(s)
+        out += [
+            "",
+            "## Voting: accuracy by agreement level",
+            "",
+            "| Agreement | Tickets | Passed | Draft right (fixable) |",
+            "|---|---|---|---|",
+        ]
+        for level in sorted(levels, reverse=True):
+            ss = levels[level]
+            fix = [s for s in ss if not s.should_escalate]
+            out.append(
+                f"| {level:.2f} | {len(ss)} | {_rate(sum(s.passed for s in ss), len(ss))} "
+                f"| {_rate(sum(bool(s.draft_object_ok) for s in fix), len(fix))} |"
+            )
+        out.append("")
+        out.append("Below a strict majority the ticket is escalated with the competing hypotheses.")
+    if f.verifier:
+        rc = sum(s.ver_reject_correct for s in scores)
+        rw = sum(s.ver_reject_wrong for s in scores)
+        ac = sum(s.ver_accept_correct for s in scores)
+        aw = sum(s.ver_accept_wrong for s in scores)
+        out += [
+            "",
+            "## Verifier",
+            "",
+            "Each dry-run-valid fix the verifier reviewed, scored against the labels (correct = "
+            "the labelled kind of change on the labelled row).",
+            "",
+            "| | Correct fix | Wrong fix |",
+            "|---|---|---|",
+            f"| Accepted | {ac} | {aw} (missed) |",
+            f"| Rejected | {rc} (false rejection) | {rw} (caught) |",
+            "",
+            f"- Catch rate (wrong fixes it rejected): {_rate(rw, rw + aw)}",
+            f"- False-rejection rate (correct fixes it rejected): {_rate(rc, rc + ac)}",
+        ]
+    return out

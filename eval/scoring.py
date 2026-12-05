@@ -76,6 +76,14 @@ class Score:
     seconds: float = 0.0
     rejections: list[str] = field(default_factory=list)
     provider_error: str | None = None
+    # features
+    hybrid_path: str | None = None
+    vote_agreement: float | None = None
+    # VERIFIER: its verdicts on dry-run-valid fixes, scored against the labels here in eval/.
+    ver_reject_correct: int = 0  # false rejection: it rejected a correct fix
+    ver_reject_wrong: int = 0  # catch: it rejected a wrong fix
+    ver_accept_correct: int = 0
+    ver_accept_wrong: int = 0  # miss: it accepted a wrong fix
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
@@ -94,6 +102,8 @@ def relevant(text: str, gt_object: str | None) -> bool:
 # --------------------------------------------------------------------------- rejection kinds
 
 _REJECTION_KINDS: list[tuple[str, re.Pattern[str]]] = [
+    ("verifier rejected the fix", re.compile(r"^\s*verifier:", re.I)),
+    ("vote merge", re.compile(r"^vote merge", re.I)),
     ("invalid JSON", re.compile(r"not valid JSON", re.I)),
     (
         "reply does not match the schema",
@@ -101,17 +111,29 @@ _REJECTION_KINDS: list[tuple[str, re.Pattern[str]]] = [
     ),
     (
         "number outside the lists",
-        re.compile(r"is not in the (evidence|candidate objects) list|is not a number like", re.I),
+        re.compile(
+            r"is not in the (evidence|candidate objects) list|is not a number like",
+            re.I,
+        ),
     ),
     ("invented evidence ID", re.compile(r"never returned by a tool", re.I)),
-    ("uncited sentence", re.compile(r"sentence without a citation|evidence is empty", re.I)),
+    (
+        "uncited sentence",
+        re.compile(r"sentence without a citation|evidence is empty", re.I),
+    ),
     (
         "object not in the records",
         re.compile(r"root_cause_object .* is not the object|root_cause_object is missing", re.I),
     ),
     ("dry run: read-only table", re.compile(r"read-only", re.I)),
-    ("dry run: unknown table or field", re.compile(r"unknown (table|field|role|object)", re.I)),
-    ("dry run: row exists / missing", re.compile(r"already exists|does not exist|no row", re.I)),
+    (
+        "dry run: unknown table or field",
+        re.compile(r"unknown (table|field|role|object)", re.I),
+    ),
+    (
+        "dry run: row exists / missing",
+        re.compile(r"already exists|does not exist|no row", re.I),
+    ),
     ("dry run: old value mismatch", re.compile(r"old value|current value", re.I)),
     ("dry run: key fields", re.compile(r"key", re.I)),
     ("unparseable plan", re.compile(r"^plan round", re.I)),
@@ -177,6 +199,39 @@ def _fix_match(fix: ProposedFix | None, gt: dict[str, Any]) -> tuple[bool | None
 
     same = any(op.op == gt["expected_fix_type"] and _target(op) == target for op in fix.change_set)
     return exact, same
+
+
+def correct_change(change_set: list[dict[str, Any]] | None, gt: dict[str, Any]) -> bool:
+    """Is this change set the labelled kind of change on the labelled row?"""
+    if not change_set or gt["should_escalate"] or not gt["root_cause_object"]:
+        return False
+    try:
+        fix = ProposedFix.model_validate(
+            {
+                "type": gt["expected_fix_type"],
+                "description": "-",
+                "change_set": change_set,
+            }
+        )
+    except ValueError:
+        return False
+    if gt.get("expected_change_set") is not None:
+        exact, same = _fix_match(fix, gt)
+        return bool(exact or same)
+    target = normalize_object(gt["root_cause_object"])
+    for op in fix.change_set:
+        data = op.model_dump()
+        if data["op"] != gt["expected_fix_type"]:
+            continue
+        if data["op"] == "add_auth_value":
+            obj = f"AGR_1251/AGR_NAME={data['role']},FIELD={data['field']},OBJECT={data['object']}"
+        else:
+            obj = f"{data['table']}/" + ",".join(
+                f"{k}={v}" for k, v in sorted(data.get("key", {}).items())
+            )
+        if normalize_object(obj) == target:
+            return True
+    return False
 
 
 def score(
@@ -255,6 +310,19 @@ def score(
     existing = [r for r in resolved.values() if r is not None]
     rel = [r for r in existing if relevant(f"{r.id} {r.text}", gt_obj)]
 
+    verdicts = {
+        "reject_correct": 0,
+        "reject_wrong": 0,
+        "accept_correct": 0,
+        "accept_wrong": 0,
+    }
+    for a in inv.fix_attempts:
+        if a.verifier is None:
+            continue
+        right = correct_change(a.change_set, gt)
+        verb = "accept" if a.verifier.get("verdict") == "accept" else "reject"
+        verdicts[f"{verb}_{'correct' if right else 'wrong'}"] += 1
+
     calls = inv.llm_calls
     cost: float | None = 0.0
     for c in calls:
@@ -304,6 +372,12 @@ def score(
         cost_usd=cost,
         seconds=seconds,
         rejections=[rejection_kind(e) for e in inv.validation_errors],
+        hybrid_path=(inv.hybrid or {}).get("path"),
+        vote_agreement=inv.vote_agreement,
+        ver_reject_correct=verdicts["reject_correct"],
+        ver_reject_wrong=verdicts["reject_wrong"],
+        ver_accept_correct=verdicts["accept_correct"],
+        ver_accept_wrong=verdicts["accept_wrong"],
     )
 
 
