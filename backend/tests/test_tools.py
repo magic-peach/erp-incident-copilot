@@ -159,3 +159,9 @@ def test_tools_never_write(landscape_copy: Path) -> None:
     tools.search_logs("status 51", "2026-11-20..2026-12-05")
     tools.resolve("config:T001K/BWKEY=1100#absent")
     assert _tree_hash(landscape_copy) == before
+
+
+def test_lookup_config_matches_inside_list_fields(tools: ToolBox) -> None:
+    r = tools.lookup_config("E070", {"OBJECTS": "T001K/BWKEY=1100"})
+    assert [x.data["TRKORR"] for x in r.records] == ["DEVK900806"]
+    assert r.records[0].data["IMPORTED_PRD"] == ""

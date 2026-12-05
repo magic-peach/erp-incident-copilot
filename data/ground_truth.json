@@ -17,7 +17,7 @@
     },
     "T-1003": {
       "root_cause_category": "job",
-      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=SPO_NUM",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=SPO_NUM,SUBOBJECT=,TOYEAR=9999",
       "expected_fix_type": "update_row",
       "should_escalate": false,
       "misleading_symptom": false

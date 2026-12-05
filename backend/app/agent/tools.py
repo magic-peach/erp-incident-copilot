@@ -69,16 +69,16 @@ def _absent_record(table: Table, key: dict[str, str]) -> EvidenceRecord:
     )
 
 
+def _value_matches(have: Any, want: str) -> bool:
+    """Exact match, or prefix match when ``want`` ends with ``*``. Lists match if any item does."""
+    if isinstance(have, list):
+        return any(_value_matches(item, want) for item in have)
+    text = str(have)
+    return text.startswith(want[:-1]) if want.endswith("*") else text == want
+
+
 def _matches(row: dict[str, Any], filters: dict[str, str]) -> bool:
-    for field, want in filters.items():
-        have = str(row.get(field, ""))
-        want = str(want)
-        if want.endswith("*"):
-            if not have.startswith(want[:-1]):
-                return False
-        elif have != want:
-            return False
-    return True
+    return all(_value_matches(row.get(field, ""), str(want)) for field, want in filters.items())
 
 
 @dataclass(frozen=True)
