@@ -62,9 +62,12 @@ def check_citations(d: Diagnosis, pool: dict[str, EvidenceRecord]) -> list[str]:
     if d.root_cause_object:
         objects = {normalize_object(o) for i in pool if (o := evidence_object(i))}
         if normalize_object(d.root_cause_object) not in objects:
+            # Show the valid object names for the table records the model cited.
+            hints = list(dict.fromkeys(o for i in cited if i in pool and (o := evidence_object(i))))
+            hint = f" Objects of the records you cited: {', '.join(hints[:6])}." if hints else ""
             problems.append(
                 f"root_cause_object {d.root_cause_object!r} is not the object of any "
-                "returned record (use the table part of an evidence ID)"
+                "returned record (use the table part of an evidence ID, without the prefix)." + hint
             )
     else:
         problems.append("root_cause_object is missing")
@@ -157,6 +160,9 @@ class Reasoner:
         try:
             raw = parse_json_object(text)
             raw["ticket_id"] = ticket.id
+            for citation in raw.get("evidence") or []:
+                if isinstance(citation, dict) and isinstance(citation.get("id"), str):
+                    citation["id"] = citation["id"].strip().strip("[]").strip()
             d = Diagnosis.model_validate(raw)
         except (ValueError, ValidationError) as exc:
             return None, [f"output is not a valid diagnosis: {str(exc)[:400]}"]

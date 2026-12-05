@@ -136,6 +136,18 @@ def test_reasoner_retries_once_after_invented_evidence(tools: ToolBox) -> None:
     assert "REJECTED" in provider.prompts[1].text and "7777" in provider.prompts[1].text
 
 
+def test_reasoner_hints_valid_objects_and_strips_brackets(tools: ToolBox) -> None:
+    wrong = {
+        **GOOD,
+        "root_cause_object": "PLANT_1100",
+        "evidence": [{"id": "[config:T001K/BWKEY=1100#absent]", "why": "missing"}],
+    }
+    provider = MockProvider(scripted=[json.dumps(wrong), json.dumps(GOOD)])
+    _, _, errors = _run(_reasoner(provider, tools).diagnose(_ticket("T-1102"), RESULTS))
+    assert len(errors) == 1  # only the object problem; the bracketed ID was accepted
+    assert "Objects of the records you cited: T001K/BWKEY=1100" in errors[0]
+
+
 def test_reasoner_escalates_after_two_failures(tools: ToolBox) -> None:
     provider = MockProvider(scripted=["not json", json.dumps({**GOOD, "root_cause": "No cite."})])
     d, _, errors = _run(_reasoner(provider, tools).diagnose(_ticket("T-1102"), RESULTS))
