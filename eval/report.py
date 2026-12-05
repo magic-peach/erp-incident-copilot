@@ -89,7 +89,8 @@ def render(
     for i, sess in enumerate(spec.sessions, start=1):
         m = sess.get("machine") or {}
         load = "/".join(str(x) for x in m.get("load", [])) or "?"
-        models = ", ".join(m.get("ollama_models") or []) or "none loaded"
+        loaded = m.get("ollama_models")
+        models = "unknown" if loaded is None else ", ".join(loaded) or "none loaded"
         stop = f"; stopped: {sess['stopped']}" if sess.get("stopped") else ""
         out.append(
             f"| Session {i} | {sess.get('start', '?')} to {sess.get('end', '?')} UTC, "

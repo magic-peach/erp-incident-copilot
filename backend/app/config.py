@@ -63,6 +63,7 @@ class Settings:
     diagnose_attempts: int
     fix_attempts: int
     evidence_top_k: int
+    ollama_num_ctx: int | None
     gemini_model: str
     gemini_rpm: int
     gemini_rpd: int
@@ -110,6 +111,7 @@ def load_settings() -> Settings:
         diagnose_attempts=int(env("DIAGNOSE_ATTEMPTS", "2")),
         fix_attempts=int(env("FIX_ATTEMPTS", "3")),
         evidence_top_k=int(env("EVIDENCE_TOP_K", "40")),
+        ollama_num_ctx=int(env("OLLAMA_NUM_CTX", "0")) or None,
         gemini_model=env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         gemini_rpm=int(env("GEMINI_RPM", "15")),
         gemini_rpd=int(env("GEMINI_RPD", "500")),

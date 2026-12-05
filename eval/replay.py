@@ -257,7 +257,7 @@ def machine_state() -> dict[str, Any]:
     try:
         import httpx
 
-        ps = httpx.get("http://localhost:11434/api/ps", timeout=2).json()
+        ps = httpx.get("http://localhost:11434/api/ps", timeout=10).json()
         state["ollama_models"] = [m["name"] for m in ps.get("models", [])]
     except Exception:  # Ollama may simply not be running
         state["ollama_models"] = None

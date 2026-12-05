@@ -326,6 +326,7 @@ class DirectProvider(Provider):
                 raise ProviderError(f"{key_var or 'DIRECT_API_KEY_ENV'} is not set")
             self._key = os.environ[key_var]
         self._max_tokens = settings.max_tokens
+        self._num_ctx = settings.ollama_num_ctx
         self._temperature = settings.temperature
         self._seed = settings.seed
         self._http = client or httpx.AsyncClient(timeout=settings.timeout_s)
@@ -485,6 +486,9 @@ class DirectProvider(Provider):
         }
         if (seed := self._seed_for(prompt)) is not None:
             options["seed"] = seed
+        if self._num_ctx:
+            # Ollama silently drops the start of a prompt longer than its context window.
+            options["num_ctx"] = self._num_ctx
         body: dict[str, Any] = {
             "model": self._model,
             "messages": [{"role": "user", "content": prompt.text}],

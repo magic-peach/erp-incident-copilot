@@ -215,3 +215,12 @@ def test_stopped_run_resumes_without_redoing_tickets(tmp_path: Path) -> None:
     (report,) = final
     text = report.read_text()
     assert "| Session 1 |" in text and "| Session 2 |" in text
+
+
+def test_ablation_maps_recorded_flags_to_configs() -> None:
+    from ablation import config_of
+
+    assert config_of({"features": {"votes": 1}}) == "baseline"
+    full = {"tool_hints": True, "hybrid": True, "votes": 3, "verifier": True}
+    assert config_of({"features": full}) == "full"
+    assert config_of({"features": {**full, "hybrid": False}}) == "custom"
