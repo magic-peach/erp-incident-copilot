@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
+from app.agent import heuristics
 from app.agent.evidence_rank import DEFAULT_TOP_K, rank_evidence
 from app.agent.prompts import PLAN_SCHEMA, parse_json_object, plan_prompt
 from app.agent.providers import Prompt, Provider
@@ -19,9 +20,9 @@ from app.agent.reasoner import (
     _record,
 )
 from app.agent.tools import ToolBox
-from app.config import Settings
+from app.config import Features, Settings
 from app.fixes.context import build_fix_context
-from app.fixes.planner import check_change_set, writable_tables
+from app.fixes.planner import check_change_set, plan_change_set, writable_tables
 from app.fixes.suggest import suggest_fixes
 from app.landscape import TableSchema
 from app.models import ChangeOp, EvidenceRecord, Investigation, LLMCall, Ticket, ToolResult
@@ -43,6 +44,7 @@ class AgentLimits:
     fix_attempts: int = FIX_ATTEMPTS
     evidence_top_k: int = DEFAULT_TOP_K
     threshold: float = CONFIDENCE_THRESHOLD
+    features: Features = field(default_factory=Features)
 
 
 def agent_limits(settings: Settings) -> AgentLimits:
@@ -51,6 +53,7 @@ def agent_limits(settings: Settings) -> AgentLimits:
         diagnose_attempts=settings.diagnose_attempts,
         fix_attempts=settings.fix_attempts,
         evidence_top_k=settings.evidence_top_k,
+        features=settings.features,
     )
 
 
@@ -92,11 +95,14 @@ class Investigator:
                 fix_context=lambda obj: build_fix_context(ls, obj),
                 suggest=lambda obj: suggest_fixes(ls, obj),
                 writable=writable_tables(ls),
+                candidates=_rule_candidates,
+                preview=lambda change_set: plan_change_set(change_set, ls).diffs,
             ),
             threshold=self.limits.threshold,
             diagnose_attempts=self.limits.diagnose_attempts,
             fix_attempts=self.limits.fix_attempts,
             top_k=self.limits.evidence_top_k,
+            features=self.limits.features,
         )
 
     # ------------------------------------------------------------------ planning
@@ -199,7 +205,17 @@ class Investigator:
                 }
                 for s in r.suggestions
             ],
+            hybrid=r.hybrid,
+            votes=r.votes,
+            vote_agreement=r.vote_agreement,
         )
+
+
+def _rule_candidates(ticket: Ticket, records: list[EvidenceRecord]) -> list[dict[str, Any]]:
+    """HYBRID=on: the rule set's candidate diagnoses for the returned records only."""
+    return heuristics.candidates(
+        {"ticket": ticket.model_dump(), "evidence": [r.model_dump() for r in records]}
+    )
 
 
 def _calls(reply: dict[str, Any]) -> list[dict[str, Any]]:

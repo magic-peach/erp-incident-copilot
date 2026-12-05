@@ -23,7 +23,7 @@ import httpx
 
 from app.config import Settings
 
-Purpose = Literal["plan", "diagnose", "fix"]
+Purpose = Literal["plan", "diagnose", "fix", "verify"]
 
 # Environment variables the router subprocess may need. The MCP SDK gives a stdio
 # server an allow-listed environment, so these are passed through explicitly.
@@ -539,6 +539,15 @@ class MockProvider(Provider):
             answer = heuristics.diagnose(prompt.context)
             answer.pop("proposed_fix", None)
             text = json.dumps(answer)
+        elif prompt.purpose == "verify":
+            # The rules can't review a fix; the mock accepts so the pipeline can be exercised.
+            refs = prompt.context.get("refs", [])
+            text = json.dumps(
+                {
+                    "checks": [{"ref": r, "explained": True, "why": "mock"} for r in refs],
+                    "verdict": "accept",
+                }
+            )
         else:
             text = json.dumps(heuristics.fix(prompt.context))
         return Completion.with_estimate(

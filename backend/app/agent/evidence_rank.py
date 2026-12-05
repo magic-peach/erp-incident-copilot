@@ -28,6 +28,7 @@ _SEVERE = re.compile(
     r"no authori|rc=4|status 51|status 56|blocked|expired|not released|inactive",
     re.IGNORECASE,
 )
+SEVERE = _SEVERE  # also used by the verifier to pick the cited error records
 _DATE_PATTERNS = (
     re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)\b"),
     re.compile(r"\b(20\d\d)(\d\d)(\d\d)\b"),
