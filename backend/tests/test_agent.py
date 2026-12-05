@@ -500,3 +500,92 @@ def test_rate_limit_wait_parses_durations_and_caps() -> None:
     assert rate_limit_wait(httpx.Headers({"x-ratelimit-reset-tokens": "450ms"}), 0) == 0.5
     assert rate_limit_wait(httpx.Headers({"retry-after": "9999"}), 0) == 120.0
     assert rate_limit_wait(httpx.Headers({}), 2) == 8.0
+
+
+def test_gemini_mode_uses_openai_endpoint_key_and_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict = {}  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["url"] = str(request.url)
+        seen["auth"] = request.headers["authorization"]
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    monkeypatch.setenv("GEMINI_API_KEY", "gm-key")
+    settings = replace(load_settings(), direct_api="gemini", direct_model="", seed=None)
+    p = DirectProvider(settings, client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    _complete(p)
+    assert seen["url"] == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    assert seen["auth"] == "Bearer gm-key" and seen["model"] == settings.gemini_model
+    assert seen["response_format"]["type"] == "json_schema"
+
+
+def test_daily_quota_429_stops_instead_of_waiting(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.agent.providers import DailyQuotaExhausted
+
+    body = {
+        "error": {
+            "status": "RESOURCE_EXHAUSTED",
+            "details": [
+                {"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}
+            ],
+        }
+    }
+    p = _direct("openai", lambda r: httpx.Response(429, json=body), monkeypatch)
+    with pytest.raises(DailyQuotaExhausted):
+        _complete(p)
+
+
+def test_retry_delay_from_the_error_body() -> None:
+    from app.agent.providers import rate_limit_wait
+
+    body = '[{"error": {"details": [{"@type": "x.RetryInfo", "retryDelay": "17s"}]}}]'
+    assert rate_limit_wait(httpx.Headers({}), 0, body) == 17.0
+
+
+def test_request_limiter_waits_per_minute_and_stops_per_day(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.agent import providers
+    from app.agent.providers import DailyQuotaExhausted, RequestLimiter
+
+    now = [0.0]
+    slept: list[float] = []
+
+    async def fake_sleep(s: float) -> None:
+        slept.append(s)
+        now[0] += s
+
+    monkeypatch.setattr(providers.asyncio, "sleep", fake_sleep)
+    lim = RequestLimiter(rpm=2, rpd=3, clock=lambda: now[0])
+
+    async def go() -> None:
+        await lim.acquire()
+        await lim.acquire()
+        await lim.acquire()  # third in the same minute waits
+        with pytest.raises(DailyQuotaExhausted):
+            await lim.acquire()
+
+    _run(go())
+    assert slept and 59.0 < slept[0] <= 60.1
+
+
+def test_prompt_sample_offsets_the_seed_and_sets_temperature(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: list = []  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content)["options"])
+        return httpx.Response(200, json={"message": {"content": "{}"}})
+
+    p = _direct("ollama", handler, monkeypatch)
+
+    async def go() -> None:
+        async with p:
+            await p.complete(Prompt("diagnose", "x", temperature=0.7, sample=0))
+            await p.complete(Prompt("diagnose", "x", temperature=0.7, sample=1))
+
+    _run(go())
+    assert [o["temperature"] for o in seen] == [0.7, 0.7]
+    assert seen[0]["seed"] == 7 and seen[1]["seed"] == 7 + 7919

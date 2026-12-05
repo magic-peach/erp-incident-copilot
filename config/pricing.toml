@@ -31,3 +31,17 @@ source = "runs locally on Ollama: no per-token price"
 input = 0.0
 output = 0.0
 source = "the mock provider: no model is called"
+
+# Gemini API free tier. Checked 2026-12-05.
+# Price: https://ai.google.dev/gemini-api/docs/pricing lists Flash-Lite input and output as
+# "Free of charge" on the free tier (prompts may be used to improve Google's products).
+# Rate limits: https://ai.google.dev/gemini-api/docs/rate-limits says limits are per project and
+# shown in AI Studio; it does not publish the free-tier numbers. GEMINI_RPM=15 and GEMINI_RPD=500
+# (config.py defaults) follow AI Studio dashboards reported on discuss.ai.google.dev for
+# Flash-Lite in 2026; they are NOT verified for this key. Check AI Studio and override them.
+[models."gemini-3.5-flash-lite"]
+input = 0.0
+output = 0.0
+source = "https://ai.google.dev/gemini-api/docs/pricing (free tier)"
+free_tier_rpm = 15
+free_tier_rpd = 500
