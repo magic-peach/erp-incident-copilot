@@ -1,0 +1,33 @@
+# USD per million tokens, used by eval/replay.py to cost each model call.
+# Checked on 2026-12-05. Prices change: check the source before relying on them.
+# A model that isn't listed is reported with an unknown cost, never a guessed one.
+
+[models."claude-sonnet-5-5"]
+input = 2.00
+output = 10.00
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+
+[models."gpt-5-mini"]
+input = 0.25
+output = 2.00
+source = "https://developers.openai.com/api/docs/pricing.md (model marked deprecated)"
+
+[models."openai/gpt-oss-120b"]
+input = 0.15
+output = 0.60
+source = "https://console.groq.com/docs/changelog (Groq; the model page listed 0.33/0.71 in older text)"
+
+[models."qwen/qwen3.8-27b"]
+input = 0.80
+output = 4.00
+source = "https://console.groq.com/docs/model/qwen/qwen3.8-27b (Groq)"
+
+[models."llama3.1:8b"]
+input = 0.0
+output = 0.0
+source = "runs locally on Ollama: no per-token price"
+
+[models."rules-v1"]
+input = 0.0
+output = 0.0
+source = "the mock provider: no model is called"

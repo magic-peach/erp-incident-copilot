@@ -83,3 +83,12 @@ def test_canonical_ignores_order_and_types() -> None:
     a = [InsertRow(table="T", key={"A": "1"}, values={"N": 1})]
     b = [InsertRow(table="T", key={"A": "1"}, values={"N": "1"})]
     assert canonical(a) == canonical(b)
+
+
+def test_pricing_file_loads_and_costs_tokens() -> None:
+    from app.pricing import load_prices
+
+    prices = load_prices()
+    assert prices["llama3.1:8b"].cost(1000, 1000) == 0.0
+    sonnet = prices["claude-sonnet-5-5"]
+    assert sonnet.cost(1_000_000, 0) == sonnet.input and sonnet.source.startswith("https://")
