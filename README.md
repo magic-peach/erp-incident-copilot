@@ -89,9 +89,43 @@ Without the router binary, `LLM_PROVIDER=router` falls back to `DirectProvider` 
 ## Evaluation
 
 `eval/replay.py` runs the agent over every ticket and compares the result with
-`data/ground_truth.json`, which only the eval reads. Latest results:
+`data/ground_truth.json`, which only the eval reads. A ticket passes if the agent finds the right
+root-cause category, the exact object and the right fix type, or escalates a ticket that should be
+escalated.
 
-EVAL_RESULTS_PLACEHOLDER
+Two providers were run over all 25 tickets (1 run each, 2026-12-05). Full reports:
+[`eval/report.md`](eval/report.md) (mock) and
+[`eval/report-router-ollama.md`](eval/report-router-ollama.md) (llama3.1:8b).
+
+| Metric | Mock provider (rules) | llama3.1:8b via router (local Ollama) |
+|---|---|---|
+| Tickets passed | 96% (24/25) | 12% (3/25) |
+| Root-cause category accuracy | 96% (24/25) | 12% (3/25) |
+| Exact root-cause object (fixable tickets) | 96% (22/23) | 4% (1/23) |
+| Escalation precision | 100% (2/2) | 9% (2/23) |
+| Escalation recall | 100% (2/2) | 100% (2/2) |
+| Cited evidence IDs that exist | 100% (51/51) | 100% (5/5) |
+| Cited evidence that is relevant | 94% (48/51) | 80% (4/5) |
+| Mean tool calls per ticket | 3.7 | 5.4 |
+| Model-call latency p50 / p95 | n/a | 8917 ms / 20540 ms |
+| Router failovers | n/a | 0 |
+
+How to read this:
+
+- **The mock score is not a model score.** The mock provider is a rule set written by the same
+  person as the dataset. It never sees the ground truth, but 24/25 only shows that tools,
+  citations, change-set validation and scoring work end to end. Its one failure (T-1204) is a
+  deliberate decoy that the rules fall for.
+- **The 8B model mostly escalates, and that is the guard working.** 21 of its 23 fixable tickets
+  were escalated after two rejected diagnoses (77 rejections in total). The rejections were
+  real errors: change sets with the wrong keys or fields (31), a root-cause object that wasn't a
+  returned record (16), invalid JSON (14), cited IDs no tool had returned (9), and attempts to
+  edit the change log or transport tables (6). None of those reached a consultant as a
+  proposal, which is why every ID it did cite exists. Escalation recall of 100% is not a
+  strength here, because it escalated almost everything.
+- **No hosted model has been evaluated yet** (no API keys were available). The next run worth
+  doing is the same eval through the router with a stronger model (`make eval PROVIDER=router`
+  with a Groq, OpenAI or Anthropic backend in the router config).
 
 ## How it's built
 

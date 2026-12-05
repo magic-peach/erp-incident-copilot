@@ -1,6 +1,6 @@
 # Replay evaluation report
 
-Generated 2026-12-05 12:39 UTC by `eval/replay.py` at commit `3092980`. Provider: **mock**, runs: **1**, tickets per run: **25**. All data is synthetic.
+Generated 2026-12-05 14:02 UTC by `eval/replay.py` at commit `7de2595`. Provider: **mock**, runs: **1**, tickets per run: **25**. All data is synthetic.
 
 > The mock provider is a hand-written rule set (`backend/app/agent/heuristics.py`) by the same author as the dataset. It sees only the ticket and tool results, never the ground truth, but its score shows that the pipeline works end to end. It is **not** a measure of how well a language model does.
 
