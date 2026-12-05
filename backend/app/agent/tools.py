@@ -225,7 +225,18 @@ class ToolBox:
         hits = [r for r in t.rows if _matches(r, filters)]
         if not hits:
             exact = {k: v for k, v in filters.items() if not v.endswith("*")}
-            return ToolResult(tool="lookup_config", args=args, records=[_absent_record(t, exact)])
+            if set(exact) == set(t.key):
+                return ToolResult(
+                    tool="lookup_config", args=args, records=[_absent_record(t, exact)]
+                )
+            # Only a lookup by the full key proves a row is missing; a filter search that finds
+            # nothing names no row, so it is not citable as a missing object.
+            return ToolResult(
+                tool="lookup_config",
+                args=args,
+                note=f"no {name} rows match these filters. To show that a row is missing, look it "
+                f"up by the full key of {name}: {', '.join(t.key)}.",
+            )
         note = f"{len(hits)} rows, showing {MAX_RECORDS}" if len(hits) > MAX_RECORDS else None
         return ToolResult(
             tool="lookup_config",
@@ -329,7 +340,9 @@ class ToolBox:
                     f"org fields for {object_type} are {org_fields}, got {sorted(unknown)}"
                 )
             if not any(_matches(r, org) for r in org_rows):
-                records.append(_absent_record(org_table, {key_field: k, **org}))
+                missing = {key_field: k, **org}
+                if set(missing) == set(org_table.key):
+                    records.append(_absent_record(org_table, missing))
         return ToolResult(tool="get_master_data", args=args, records=records)
 
     def search_logs(self, query: str, date_range: str) -> ToolResult:
@@ -412,7 +425,10 @@ class ToolBox:
             table = self.ls.load_table(table_name)
             row = table.find(key)
             if frag == "absent":
-                return _absent_record(table, key) if row is None else None
+                # Only a full key names a row that can be missing.
+                if row is not None or set(key) != set(table.key):
+                    return None
+                return _absent_record(table, key)
             if row is None or set(key) != set(table.key):
                 return None
             return _row_record(table, row)

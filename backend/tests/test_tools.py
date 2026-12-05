@@ -185,3 +185,12 @@ def test_writable_tables_exclude_history_and_logs(tools: ToolBox) -> None:
     names = writable_tables(tools.ls)
     assert "T001K" in names and "AGR_1251" in names and "MARC" in names
     assert not {"CDHDR", "E070", "EDIDC", "EDIDS"} & set(names)
+
+
+def test_only_a_full_key_lookup_proves_a_row_is_missing(tools: ToolBox) -> None:
+    partial = tools.lookup_config("T001K", {"LAND1": "IN", "ORT01": "1100"})
+    assert partial.records == [] and "full key of T001K: BWKEY" in (partial.note or "")
+    full = tools.lookup_config("T001K", {"BWKEY": "1100"})
+    assert [r.id for r in full.records] == ["config:T001K/BWKEY=1100#absent"]
+    assert tools.resolve("config:T001K/LAND1=IN,ORT01=1100#absent") is None
+    assert tools.resolve("config:T001K/BWKEY=1100#absent") is not None

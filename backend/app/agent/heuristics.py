@@ -133,7 +133,7 @@ def _initial_calls(ticket: dict[str, Any], add: Any) -> None:
         add("lookup_config", table="A305", filters={"KUNNR": customer[1], "MATNR": material[1]})
     tax = re.search(r"tax code (\w\d)", text)
     if tax:
-        add("lookup_config", table="T007A", filters={"MWSKZ": tax[1]})
+        add("lookup_config", table="T007A", filters={"KALSM": "TAXINN", "MWSKZ": tax[1]})
     cc = re.search(r"company code (\d{4})", text)
     if "number range" in low and cc:
         add("lookup_config", table="NRIV", filters={"OBJECT": "RF_BELEG", "SUBOBJECT": cc[1]})
