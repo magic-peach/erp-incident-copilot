@@ -94,7 +94,17 @@ def git_commit() -> str:
             check=True,
         ).stdout.strip()
         dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--", "backend/app", "eval", "data", "config"],
+            [
+                "git",
+                "status",
+                "--porcelain",
+                "--",
+                "backend/app",
+                "eval",
+                "data",
+                "config",
+                ":!eval/reports",
+            ],
             cwd=REPO,
             capture_output=True,
             text=True,

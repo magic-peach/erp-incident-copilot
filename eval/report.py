@@ -233,8 +233,8 @@ def render(
 def write_index(reports: Path) -> None:
     """Rebuild reports/INDEX.md from every *.scores.json; reports themselves are never touched."""
     rows = []
-    for path in sorted(reports.glob("*.scores.json")):
-        data = json.loads(path.read_text())
+    loaded = [(json.loads(p.read_text()), p) for p in reports.glob("*.scores.json")]
+    for data, path in sorted(loaded, key=lambda dp: (dp[0]["meta"]["started"], dp[1].name)):
         meta, scores = data["meta"], [Score(**s) for s in data["scores"]]
         runs = by_run(scores)
         passed = summarize(scores, {"passed": METRICS["passed"]})[0]
