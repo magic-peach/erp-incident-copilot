@@ -317,30 +317,117 @@ def test_make_provider_selection(monkeypatch: pytest.MonkeyPatch) -> None:
     assert isinstance(fallback, DirectProvider)
 
 
-@pytest.mark.parametrize("api", ["anthropic", "openai"])
-def test_direct_provider_request_shapes(api: str, monkeypatch: pytest.MonkeyPatch) -> None:
+SCHEMA = {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"]}
+
+
+def _direct(api: str, handler, monkeypatch: pytest.MonkeyPatch, **kw) -> DirectProvider:  # type: ignore[no-untyped-def]
     monkeypatch.setenv("ANTHROPIC_API_KEY", "a-key")
     monkeypatch.setenv("OPENAI_API_KEY", "o-key")
-    seen: dict[str, object] = {}
+    monkeypatch.setenv("GROQ_API_KEY", "g-key")
+    settings = replace(load_settings(), direct_api=api, direct_model="m-1", seed=7, **kw)
+    return DirectProvider(
+        settings, client=httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    )
+
+
+def _complete(provider: DirectProvider, schema: dict | None = SCHEMA):  # type: ignore[no-untyped-def, type-arg]
+    async def go():  # type: ignore[no-untyped-def]
+        async with provider as p:
+            return await p.complete(Prompt("diagnose", "hello", schema=schema))
+
+    return _run(go())
+
+
+def test_anthropic_enforces_schema_as_forced_tool(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict = {}  # type: ignore[type-arg]
 
     def handler(request: httpx.Request) -> httpx.Response:
-        seen["url"] = str(request.url)
-        seen["body"] = json.loads(request.content)
-        if api == "anthropic":
-            assert request.headers["x-api-key"] == "a-key"
-            return httpx.Response(200, json={"content": [{"type": "text", "text": "hi"}]})
-        assert request.headers["authorization"] == "Bearer o-key"
-        return httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]})
+        seen.update(json.loads(request.content))
+        assert request.headers["x-api-key"] == "a-key"
+        return httpx.Response(
+            200,
+            json={
+                "content": [{"type": "tool_use", "name": "reply", "input": {"a": 1}}],
+                "usage": {"input_tokens": 11, "output_tokens": 3},
+            },
+        )
 
-    settings = replace(load_settings(), direct_api=api, direct_model="m-1")
-    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    c = _complete(_direct("anthropic", handler, monkeypatch))
+    assert json.loads(c.text) == {"a": 1}
+    assert seen["tool_choice"] == {"type": "tool", "name": "reply"}
+    assert seen["tools"][0]["input_schema"] == SCHEMA and seen["temperature"] == 0
+    assert (c.prompt_tokens, c.completion_tokens, c.tokens_estimated) == (11, 3, False)
 
-    async def go() -> str:
-        async with DirectProvider(settings, client=client) as p:
-            return (await p.complete(Prompt("plan", "hello"))).text
 
-    assert _run(go()) == "hi"
-    assert seen["body"]["model"] == "m-1"  # type: ignore[index]
+def test_openai_falls_back_from_json_schema_to_json_object(monkeypatch: pytest.MonkeyPatch) -> None:
+    formats: list = []  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        formats.append(body.get("response_format", {}).get("type"))
+        assert body["seed"] == 7
+        if body.get("response_format", {}).get("type") == "json_schema":
+            return httpx.Response(400, json={"error": {"message": "response_format not supported"}})
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"a": 2}'}}],
+                "usage": {"prompt_tokens": 20, "completion_tokens": 5},
+            },
+        )
+
+    c = _complete(_direct("openai", handler, monkeypatch))
+    assert formats == ["json_schema", "json_object"] and json.loads(c.text) == {"a": 2}
+    assert c.prompt_tokens == 20 and not c.tokens_estimated
+
+
+def test_openai_retries_without_temperature(monkeypatch: pytest.MonkeyPatch) -> None:
+    temps: list = []  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        temps.append("temperature" in body)
+        if "temperature" in body:
+            return httpx.Response(400, json={"error": {"message": "temperature is not supported"}})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    c = _complete(_direct("openai", handler, monkeypatch))
+    assert temps == [True, False] and c.tokens_estimated
+
+
+def test_openai_compatible_uses_base_url_and_named_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "https://example.test/v1/chat/completions"
+        assert request.headers["authorization"] == "Bearer g-key"
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    p = _direct(
+        "openai_compatible",
+        handler,
+        monkeypatch,
+        direct_base_url="https://example.test/v1",
+        direct_api_key_env="GROQ_API_KEY",
+    )
+    assert _complete(p).text == "{}"
+
+
+def test_ollama_passes_schema_as_format(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict = {}  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "message": {"content": '{"a": 3}'},
+                "prompt_eval_count": 30,
+                "eval_count": 4,
+            },
+        )
+
+    c = _complete(_direct("ollama", handler, monkeypatch))
+    assert seen["format"] == SCHEMA and seen["options"]["temperature"] == 0
+    assert seen["options"]["seed"] == 7 and c.prompt_tokens == 30
 
 
 def test_direct_provider_wraps_http_errors(monkeypatch: pytest.MonkeyPatch) -> None:

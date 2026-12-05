@@ -186,25 +186,57 @@ class RouterProvider(Provider):
 
 
 class DirectProvider(Provider):
-    """Calls the Anthropic Messages API or the OpenAI Chat Completions API directly."""
+    """Calls a model API directly, with the reply schema enforced where the API allows it.
+
+    ``DIRECT_API`` picks the API:
+
+    - ``anthropic``: Messages API. The schema is enforced as a forced tool call.
+    - ``openai``: Chat Completions with ``response_format`` (``json_schema``, then
+      ``json_object``, then plain text if the endpoint rejects the format).
+    - ``openai_compatible``: the same at ``DIRECT_BASE_URL`` (Groq, vLLM, LM Studio...),
+      with the key read from the env var named by ``DIRECT_API_KEY_ENV``.
+    - ``ollama``: ``/api/chat`` at ``DIRECT_BASE_URL`` with ``format`` set to the schema.
+
+    Temperature comes from ``LLM_TEMPERATURE`` (default 0); ``LLM_SEED`` is passed where
+    supported. Token counts come from the API's usage report.
+    """
 
     name = "direct"
     DEFAULT_MODELS: ClassVar[dict[str, str]] = {
         "anthropic": "claude-sonnet-5-5",
         "openai": "gpt-5-mini",
+        "openai_compatible": "",
+        "ollama": "llama3.1:8b",
+    }
+    DEFAULT_URLS: ClassVar[dict[str, str]] = {
+        "anthropic": "https://api.anthropic.com/v1",
+        "openai": "https://api.openai.com/v1",
+        "openai_compatible": "",
+        "ollama": "http://localhost:11434",
+    }
+    KEY_VARS: ClassVar[dict[str, str]] = {
+        "anthropic": "ANTHROPIC_API_KEY",
+        "openai": "OPENAI_API_KEY",
     }
 
     def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None) -> None:
-        if settings.direct_api not in self.DEFAULT_MODELS:
-            raise ProviderError("DIRECT_API must be 'anthropic' or 'openai'")
-        key_var = "ANTHROPIC_API_KEY" if settings.direct_api == "anthropic" else "OPENAI_API_KEY"
-        key = os.environ.get(key_var)
-        if not key:
-            raise ProviderError(f"{key_var} is not set")
-        self._api = settings.direct_api
-        self._key = key
-        self._model = settings.direct_model or self.DEFAULT_MODELS[self._api]
+        api = settings.direct_api
+        if api not in self.DEFAULT_MODELS:
+            raise ProviderError("DIRECT_API must be anthropic, openai, openai_compatible or ollama")
+        self._api = api
+        self._base = (settings.direct_base_url or self.DEFAULT_URLS[api]).rstrip("/")
+        self._model = settings.direct_model or self.DEFAULT_MODELS[api]
+        if not self._base or not self._model:
+            raise ProviderError(f"DIRECT_API={api} needs DIRECT_BASE_URL and DIRECT_MODEL")
+        self._key = ""
+        if api != "ollama":
+            key_var = self.KEY_VARS.get(api) or settings.direct_api_key_env
+            if not key_var or not os.environ.get(key_var):
+                raise ProviderError(f"{key_var or 'DIRECT_API_KEY_ENV'} is not set")
+            self._key = os.environ[key_var]
         self._max_tokens = settings.max_tokens
+        self._temperature = settings.temperature
+        self._seed = settings.seed
         self._http = client or httpx.AsyncClient(timeout=settings.timeout_s)
 
     async def __aexit__(
@@ -216,44 +248,143 @@ class DirectProvider(Provider):
         await self._http.aclose()
 
     async def complete(self, prompt: Prompt) -> Completion:
-        try:
-            return await self._complete(prompt)
-        except (httpx.HTTPError, KeyError, IndexError) as exc:
-            raise ProviderError(f"{self._api} call failed: {exc}") from exc
-
-    async def _complete(self, prompt: Prompt) -> Completion:
         start = time.perf_counter()
-        if self._api == "anthropic":
-            resp = await self._http.post(
-                "https://api.anthropic.com/v1/messages",
-                headers={"x-api-key": self._key, "anthropic-version": "2023-06-01"},
-                json={
-                    "model": self._model,
-                    "max_tokens": self._max_tokens,
-                    "messages": [{"role": "user", "content": prompt.text}],
-                },
+        try:
+            if self._api == "anthropic":
+                text, usage = await self._anthropic(prompt)
+            elif self._api == "ollama":
+                text, usage = await self._ollama(prompt)
+            else:
+                text, usage = await self._openai(prompt)
+        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
+            raise ProviderError(f"{self._api} call failed: {exc}") from exc
+        latency = (time.perf_counter() - start) * 1000
+        if usage is None:
+            return Completion.with_estimate(
+                prompt,
+                text,
+                provider=self.name,
+                backend=self._api,
+                model=self._model,
+                latency_ms=latency,
             )
-            resp.raise_for_status()
-            text = "".join(b.get("text", "") for b in resp.json()["content"])
-        else:
-            resp = await self._http.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers={"authorization": f"Bearer {self._key}"},
-                json={
-                    "model": self._model,
-                    "max_completion_tokens": self._max_tokens,
-                    "messages": [{"role": "user", "content": prompt.text}],
-                },
-            )
-            resp.raise_for_status()
-            text = resp.json()["choices"][0]["message"]["content"] or ""
         return Completion(
             text=text,
             provider=self.name,
             backend=self._api,
             model=self._model,
-            latency_ms=(time.perf_counter() - start) * 1000,
+            latency_ms=latency,
+            prompt_tokens=usage[0],
+            completion_tokens=usage[1],
+            tokens_estimated=False,
         )
+
+    async def _anthropic(self, prompt: Prompt) -> tuple[str, tuple[int, int] | None]:
+        body: dict[str, Any] = {
+            "model": self._model,
+            "max_tokens": self._max_tokens,
+            "temperature": self._temperature,
+            "messages": [{"role": "user", "content": prompt.text}],
+        }
+        if prompt.schema:
+            # Structured output as a forced tool call: the tool input is the reply.
+            body["tools"] = [
+                {"name": "reply", "description": "Your answer.", "input_schema": prompt.schema}
+            ]
+            body["tool_choice"] = {"type": "tool", "name": "reply"}
+        resp = await self._http.post(
+            f"{self._base}/messages",
+            headers={"x-api-key": self._key, "anthropic-version": "2023-06-01"},
+            json=body,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        blocks = data["content"]
+        tool = next((b for b in blocks if b.get("type") == "tool_use"), None)
+        text = json.dumps(tool["input"]) if tool else "".join(b.get("text", "") for b in blocks)
+        u = data.get("usage") or {}
+        usage = (int(u["input_tokens"]), int(u["output_tokens"])) if "input_tokens" in u else None
+        return text, usage
+
+    def _openai_formats(self, prompt: Prompt) -> list[dict[str, Any] | None]:
+        if not prompt.schema:
+            return [None]
+        schema_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": f"{prompt.purpose}_reply",
+                "schema": prompt.schema,
+                "strict": False,
+            },
+        }
+        return [schema_format, {"type": "json_object"}, None]
+
+    async def _openai(self, prompt: Prompt) -> tuple[str, tuple[int, int] | None]:
+        last: httpx.HTTPStatusError | None = None
+        for fmt in self._openai_formats(prompt):
+            for with_temperature in (True, False):
+                body: dict[str, Any] = {
+                    "model": self._model,
+                    "max_completion_tokens": self._max_tokens,
+                    "messages": [{"role": "user", "content": prompt.text}],
+                }
+                if fmt is not None:
+                    body["response_format"] = fmt
+                if with_temperature:
+                    body["temperature"] = self._temperature
+                if self._seed is not None:
+                    body["seed"] = self._seed
+                resp = await self._http.post(
+                    f"{self._base}/chat/completions",
+                    headers={"authorization": f"Bearer {self._key}"},
+                    json=body,
+                )
+                if resp.status_code == 400:
+                    # Some models reject a response_format or a temperature: try simpler forms.
+                    last = httpx.HTTPStatusError("400", request=resp.request, response=resp)
+                    if "temperature" in resp.text and with_temperature:
+                        continue
+                    break
+                resp.raise_for_status()
+                data = resp.json()
+                text = data["choices"][0]["message"]["content"] or ""
+                u = data.get("usage") or {}
+                usage = (
+                    (int(u["prompt_tokens"]), int(u["completion_tokens"]))
+                    if "prompt_tokens" in u
+                    else None
+                )
+                return text, usage
+        assert last is not None
+        raise ProviderError(
+            f"{self._api} rejected every request format: {last.response.text[:300]}"
+        )
+
+    async def _ollama(self, prompt: Prompt) -> tuple[str, tuple[int, int] | None]:
+        options: dict[str, Any] = {
+            "temperature": self._temperature,
+            "num_predict": self._max_tokens,
+        }
+        if self._seed is not None:
+            options["seed"] = self._seed
+        body: dict[str, Any] = {
+            "model": self._model,
+            "messages": [{"role": "user", "content": prompt.text}],
+            "stream": False,
+            "options": options,
+        }
+        if prompt.schema:
+            body["format"] = prompt.schema
+        resp = await self._http.post(f"{self._base}/api/chat", json=body)
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["message"]["content"]
+        usage = (
+            (int(data["prompt_eval_count"]), int(data["eval_count"]))
+            if "prompt_eval_count" in data and "eval_count" in data
+            else None
+        )
+        return text, usage
 
 
 # --------------------------------------------------------------------------- mock

@@ -21,9 +21,12 @@ class Settings:
     router_task_type: str
     direct_api: str
     direct_model: str
+    direct_base_url: str
+    direct_api_key_env: str
     max_tokens: int
     timeout_s: float
     temperature: float
+    seed: int | None
     diagnose_attempts: int
     fix_attempts: int
     evidence_top_k: int
@@ -60,9 +63,12 @@ def load_settings() -> Settings:
         router_task_type=env("ROUTER_TASK_TYPE", "default"),
         direct_api=env("DIRECT_API", "anthropic"),
         direct_model=env("DIRECT_MODEL", ""),
+        direct_base_url=env("DIRECT_BASE_URL", ""),
+        direct_api_key_env=env("DIRECT_API_KEY_ENV", ""),
         max_tokens=int(env("LLM_MAX_TOKENS", "1500")),
         timeout_s=float(env("LLM_TIMEOUT_S", "300")),
         temperature=float(env("LLM_TEMPERATURE", "0")),
+        seed=int(seed) if (seed := env("LLM_SEED", "")) else None,
         diagnose_attempts=int(env("DIAGNOSE_ATTEMPTS", "2")),
         fix_attempts=int(env("FIX_ATTEMPTS", "3")),
         evidence_top_k=int(env("EVIDENCE_TOP_K", "40")),
