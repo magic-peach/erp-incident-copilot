@@ -117,8 +117,8 @@ How to read this:
   citations, change-set validation and scoring work end to end. Its one failure (T-1204) is a
   deliberate decoy that the rules fall for.
 - **The 8B model mostly escalates, and that is the guard working.** 21 of its 23 fixable tickets
-  were escalated after two rejected diagnoses (77 rejections in total). The rejections were
-  real errors: change sets with the wrong keys or fields (31), a root-cause object that wasn't a
+  were escalated after two rejected diagnoses (77 rejected diagnoses in total). The problems
+  found in those diagnoses and in the planner's replies were real errors: change sets with the wrong keys or fields (31), a root-cause object that wasn't a
   returned record (16), invalid JSON (14), cited IDs no tool had returned (9), and attempts to
   edit the change log or transport tables (6). None of those reached a consultant as a
   proposal, which is why every ID it did cite exists. Escalation recall of 100% is not a
