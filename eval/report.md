@@ -1,6 +1,6 @@
 # Replay evaluation report
 
-Generated 2026-12-05 14:02 UTC by `eval/replay.py` at commit `7de2595`. Provider: **mock**, runs: **1**, tickets per run: **25**. All data is synthetic.
+Generated 2026-12-05 15:08 UTC by `eval/replay.py` at commit `9ed31da`. Provider: **mock**, runs: **1**, tickets per run: **25**. All data is synthetic.
 
 > The mock provider is a hand-written rule set (`backend/app/agent/heuristics.py`) by the same author as the dataset. It sees only the ticket and tool results, never the ground truth, but its score shows that the pipeline works end to end. It is **not** a measure of how well a language model does.
 
@@ -16,6 +16,7 @@ Generated 2026-12-05 14:02 UTC by `eval/replay.py` at commit `7de2595`. Provider
 | Cited evidence IDs that exist | 100% (51/51) |
 | Cited evidence that is relevant (fixable tickets) | 94% (48/51) |
 | Mean tool calls per ticket | 3.7 |
+| Tickets lost to provider errors (counted as failures) | 0/25 |
 
 Relevant means the cited record names the ground-truth table or one of its key values. Citation existence is checked by looking every ID up again in the landscape, independently of the agent.
 

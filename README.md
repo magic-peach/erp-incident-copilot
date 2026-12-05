@@ -91,22 +91,26 @@ Without the router binary, `LLM_PROVIDER=router` falls back to `DirectProvider` 
 root-cause category, the exact object and the right fix type, or escalates a ticket that should be
 escalated.
 
-Two providers were run over all 25 tickets (1 run each, 2026-12-05). Full reports:
-[`eval/report.md`](eval/report.md) (mock) and
-[`eval/report-router-ollama.md`](eval/report-router-ollama.md) (llama3.1:8b).
+Three providers were run over all 25 tickets (1 run each, 2026-12-05). Reports:
+[`eval/report.md`](eval/report.md) (mock),
+[`eval/report-router-ollama.md`](eval/report-router-ollama.md) (llama3.1:8b) and
+[`eval/report-router-groq.md`](eval/report-router-groq.md) (Groq, partial record: see below).
 
-| Metric | Mock provider (rules) | llama3.1:8b via router (local Ollama) |
-|---|---|---|
-| Tickets passed | 96% (24/25) | 12% (3/25) |
-| Root-cause category accuracy | 96% (24/25) | 12% (3/25) |
-| Exact root-cause object (fixable tickets) | 96% (22/23) | 4% (1/23) |
-| Escalation precision | 100% (2/2) | 9% (2/23) |
-| Escalation recall | 100% (2/2) | 100% (2/2) |
-| Cited evidence IDs that exist | 100% (51/51) | 100% (5/5) |
-| Cited evidence that is relevant | 94% (48/51) | 80% (4/5) |
-| Mean tool calls per ticket | 3.7 | 5.4 |
-| Model-call latency p50 / p95 | n/a | 8917 ms / 20540 ms |
-| Router failovers | n/a | 0 |
+| Metric | Mock provider (rules) | llama3.1:8b via router (local Ollama) | gpt-oss-120b via router (Groq) |
+|---|---|---|---|
+| Tickets passed | 96% (24/25) | 12% (3/25) | 24% (6/25) |
+| Tickets with no model answer (provider errors) | 0 | 0 | 8 |
+| Root-cause category accuracy | 96% (24/25) | 12% (3/25) | 24% (6/25) |
+| Exact root-cause object (fixable tickets) | 96% (22/23) | 4% (1/23) | 30% (7/23) |
+| Escalation precision | 100% (2/2) | 9% (2/23) | 0% (0/10) |
+| Escalation recall | 100% (2/2) | 100% (2/2) | 0% (0/2)* |
+| Cited evidence IDs that exist | 100% (51/51) | 100% (5/5) | 100% (20/20) |
+| Cited evidence that is relevant | 94% (48/51) | 80% (4/5) | 90% (18/20) |
+| Mean tool calls per ticket | 3.7 | 5.4 | 3.2 |
+| Model-call latency p50 / p95 | n/a | 8917 ms / 20540 ms | not recorded |
+| Router failovers | n/a | 0 | not recorded |
+
+\* Both escalation tickets were among Groq's 8 provider errors, so they never reached the model.
 
 How to read this:
 
@@ -116,14 +120,22 @@ How to read this:
   deliberate decoy that the rules fall for.
 - **The 8B model mostly escalates, and that is the guard working.** 21 of its 23 fixable tickets
   were escalated after two rejected diagnoses (77 rejected diagnoses in total). The problems
-  found in those diagnoses and in the planner's replies were real errors: change sets with the wrong keys or fields (31), a root-cause object that wasn't a
-  returned record (16), invalid JSON (14), cited IDs no tool had returned (9), and attempts to
+  found in those diagnoses and in the planner's replies were real errors: change sets with the
+  wrong keys or fields (31), a root-cause object that wasn't a returned record (16), invalid JSON (14), cited IDs no tool had returned (9), and attempts to
   edit the change log or transport tables (6). None of those reached a consultant as a
   proposal, which is why every ID it did cite exists. Escalation recall of 100% is not a
   strength here, because it escalated almost everything.
-- **No hosted model has been evaluated yet** (no API keys were available). The next run worth
-  doing is the same eval through the router with a stronger model (`make eval PROVIDER=router`
-  with a Groq, OpenAI or Anthropic backend in the router config).
+- **gpt-oss-120b on Groq does better where it got an answer: 6 of 17.** It passed all five
+  authorization tickets, including T-1204, the decoy the mock rules fall for, and its cited
+  evidence was relevant more often. It still struggles with jobs, interfaces and config
+  tickets, mostly through rejected change sets. 8 tickets never got an answer, and those count as
+  failures: gpt-oss sometimes tried a native tool call the request didn't declare (Groq returns
+  HTTP 400), and the fallback model ([`config/router.groq.toml`](config/router.groq.toml)) hit
+  the free tier's 1,000 output tokens per minute, so both circuit breakers opened. The planner
+  prompt now tells the model the tools aren't function calls. A rerun with that change returned
+  no more tool-call errors, but it reached the free tier's 200,000-token daily limit after 8
+  tickets, and it overwrote this run's full report (details in the report file). A complete
+  rerun on a paid tier, or on OpenAI or Anthropic, is the next thing to do.
 
 ## How it's built
 

@@ -67,6 +67,8 @@ Look for the specific failing object (job run, IDoc, user's SU53 check, missing 
 for what changed it (CDHDR change log, E070 transports).
 
 {f"YOUR PREVIOUS REPLY WAS NOT VALID JSON ({feedback}). Reply with valid JSON only." if feedback else ""}
+The tools are not available as function calls: do not invoke them. Write the calls you want
+in the JSON below and they will be run for you.
 Reply with one JSON object and nothing else:
 {{"reasoning": "<one sentence>", "calls": [{{"tool": "<name>", "args": {{...}}}}], "done": <true if you have enough evidence>}}"""
 

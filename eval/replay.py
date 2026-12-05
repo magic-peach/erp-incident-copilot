@@ -158,7 +158,10 @@ def provider_failure(ticket_id: str, gt: dict[str, Any], run: int, error: str) -
 
 
 async def replay(
-    provider_name: str, runs: int, only: set[str] | None = None, dump: Path | None = None
+    provider_name: str,
+    runs: int,
+    only: set[str] | None = None,
+    dump: Path | None = None,
 ) -> tuple[list[Score], list[Investigation], str]:
     settings = replace(load_settings(), llm_provider=provider_name)
     tickets = {k: v for k, v in load_tickets(settings.tickets_dir).items() if not only or k in only}
@@ -203,7 +206,11 @@ def _quantile(values: list[float], q: float) -> float:
 
 
 def render(
-    scores: list[Score], invs: list[Investigation], provider: str, runs: int, truth: dict[str, Any]
+    scores: list[Score],
+    invs: list[Investigation],
+    provider: str,
+    runs: int,
+    truth: dict[str, Any],
 ) -> str:
     n = len(scores)
     fixable = [s for s in scores if not s.should_escalate]
@@ -258,6 +265,8 @@ def render(
         f"| Cited evidence IDs that exist | {_pct(existing, cited)} |",
         f"| Cited evidence that is relevant (fixable tickets) | {_pct(relevant, rel_existing)} |",
         f"| Mean tool calls per ticket | {statistics.mean(s.tool_calls for s in scores):.1f} |",
+        f"| Tickets lost to provider errors (counted as failures) | "
+        f"{sum(s.failure_kind == 'provider error' for s in scores)}/{len(scores)} |",
         "",
         "Relevant means the cited record names the ground-truth table or one of its key values. "
         "Citation existence is checked by looking every ID up again in the landscape, independently "
