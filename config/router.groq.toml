@@ -1,0 +1,64 @@
+# mcp-inference-router config for Groq: openai/gpt-oss-120b, failing over to qwen/qwen3.8-27b.
+# gpt-oss sometimes spends its output on hidden reasoning and returns empty content; the router
+# treats that as a permanent error and moves straight to the next backend.
+# Needs GROQ_API_KEY in the environment (never put the key in this file).
+# Use with ROUTER_CONFIG=/absolute/path/to/config/router.groq.toml.
+# Retries are generous because free-tier Groq keys hit per-minute token limits (HTTP 429).
+
+[server]
+db_path = "router-groq.db"
+metrics_addr = ""
+metrics_window = 200
+default_max_tokens = 4000
+
+[scoring]
+w_cost = 1000.0
+w_latency = 0.001
+w_errors = 5.0
+
+[breaker]
+failure_threshold = 8
+open_ms = 30000
+half_open_max_calls = 1
+success_threshold = 2
+
+[retry]
+max_attempts = 6
+base_delay_ms = 2000
+max_delay_ms = 30000
+
+[budget]
+daily_usd = 2.0
+on_exceeded = "reject"
+downgrade_tiers = []
+
+[cache]
+enabled = false
+ttl_secs = 600
+max_entries = 100
+
+[policy]
+default = ["standard"]
+
+# Prices: USD per million tokens, from Groq's docs on 2026-12-05 (check before relying on them).
+[[backends]]
+name = "groq-gpt-oss-120b"
+kind = "groq"
+model = "openai/gpt-oss-120b"
+tier = "standard"
+api_key_env = "GROQ_API_KEY"
+input_usd_per_mtok = 0.15
+output_usd_per_mtok = 0.60
+expected_latency_ms = 3000
+timeout_ms = 120000
+
+[[backends]]
+name = "groq-qwen3.8-27b"
+kind = "groq"
+model = "qwen/qwen3.8-27b"
+tier = "standard"
+api_key_env = "GROQ_API_KEY"
+input_usd_per_mtok = 0.80
+output_usd_per_mtok = 4.00
+expected_latency_ms = 3000
+timeout_ms = 120000

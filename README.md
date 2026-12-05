@@ -16,10 +16,8 @@ the agent against ground truth for all 25 tickets.
 > the tickets read realistically.
 
 ![Screenshot of the ticket detail page](docs/screenshot.png)
-<!-- TODO: add docs/screenshot.png (ticket detail with cited root cause and diff) -->
 
 ![Demo: investigate, open evidence, approve, roll back](docs/demo.gif)
-<!-- TODO: add docs/demo.gif -->
 
 ## What it does
 
