@@ -1,0 +1,9 @@
+{
+  "id": "T-1004",
+  "title": "MRP did not run - server memory problem again?",
+  "description": "Nightly MRP run did not happen. I saw in the IT news channel that the server had memory problems last night, probably the same thing as in October. Planned orders are missing for all plants.",
+  "reported_by": "PRAO",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T07:55:00+05:30"
+}

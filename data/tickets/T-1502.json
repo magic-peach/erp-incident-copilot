@@ -1,0 +1,9 @@
+{
+  "id": "T-1502",
+  "title": "Margin report shows wrong numbers",
+  "description": "The ZSD_MARGIN report shows wrong margins since last week, some products show 300% margin. Nothing changed on our side.",
+  "reported_by": "KMEHTA",
+  "priority": "P3",
+  "system": "ECC-PRD",
+  "created_at": "2026-12-02T16:00:00+05:30"
+}

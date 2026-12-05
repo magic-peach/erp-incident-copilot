@@ -1,0 +1,59 @@
+{
+  "table": "LFB1",
+  "description": "Vendor master: company code data",
+  "key": [
+    "LIFNR",
+    "BUKRS"
+  ],
+  "rows": [
+    {
+      "LIFNR": "100234",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100234",
+      "BUKRS": "2000",
+      "AKONT": "160000",
+      "ZWELS": "U",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100388",
+      "BUKRS": "2000",
+      "AKONT": "160000",
+      "ZWELS": "U",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100512",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100771",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100877",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "100990",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "",
+      "ZAHLS": ""
+    }
+  ]
+}

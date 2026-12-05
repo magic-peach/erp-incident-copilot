@@ -1,0 +1,48 @@
+{
+  "table": "KNVV",
+  "description": "Customer master: sales area data",
+  "key": [
+    "KUNNR",
+    "VKORG",
+    "VTWEG",
+    "SPART"
+  ],
+  "rows": [
+    {
+      "KUNNR": "200017",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "SPART": "00",
+      "KDGRP": "01",
+      "WAERS": "INR",
+      "ZTERM": "NT30"
+    },
+    {
+      "KUNNR": "200099",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "SPART": "00",
+      "KDGRP": "01",
+      "WAERS": "INR",
+      "ZTERM": "NT30"
+    },
+    {
+      "KUNNR": "200120",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "SPART": "00",
+      "KDGRP": "02",
+      "WAERS": "INR",
+      "ZTERM": "NT45"
+    },
+    {
+      "KUNNR": "300045",
+      "VKORG": "1000",
+      "VTWEG": "20",
+      "SPART": "00",
+      "KDGRP": "03",
+      "WAERS": "INR",
+      "ZTERM": "NT30"
+    }
+  ]
+}

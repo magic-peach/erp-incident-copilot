@@ -1,0 +1,40 @@
+{
+  "table": "EDIMSG",
+  "description": "Message type to IDoc basic type assignment",
+  "key": [
+    "MESTYP",
+    "IDOCTYP"
+  ],
+  "rows": [
+    {
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "RELEASED": "740"
+    },
+    {
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "RELEASED": "740"
+    },
+    {
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY03",
+      "RELEASED": "46C"
+    },
+    {
+      "MESTYP": "MATMAS",
+      "IDOCTYP": "MATMAS05",
+      "RELEASED": "740"
+    },
+    {
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "RELEASED": "740"
+    },
+    {
+      "MESTYP": "BOMMAT",
+      "IDOCTYP": "BOMMAT04",
+      "RELEASED": "740"
+    }
+  ]
+}

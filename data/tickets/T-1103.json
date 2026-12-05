@@ -1,0 +1,9 @@
+{
+  "id": "T-1103",
+  "title": "Sales orders for FG-220 have no price",
+  "description": "Since 1 December, sales orders for customer 200017 and material FG-220 come without a price (PR00 missing). The same customer and material worked in November.",
+  "reported_by": "KMEHTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T09:30:00+05:30"
+}

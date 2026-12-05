@@ -1,0 +1,9 @@
+{
+  "id": "T-1104",
+  "title": "GST 18% tax code not working",
+  "description": "Invoices that need 18% GST (tax code G5) cannot be posted, the system says the tax code is not defined. Testing in QAS was fine last week.",
+  "reported_by": "RKUMAR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T14:10:00+05:30"
+}

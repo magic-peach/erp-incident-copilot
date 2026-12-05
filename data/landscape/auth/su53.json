@@ -1,0 +1,82 @@
+{
+  "description": "Last failed authorization check per user (SU53 snapshots)",
+  "entries": [
+    {
+      "user": "MPATEL",
+      "timestamp": "2026-11-30T10:08:41",
+      "tcode": "ME29N",
+      "object": "M_EINK_FRG",
+      "checked": {
+        "FRGGR": "01",
+        "FRGCO": "02"
+      },
+      "rc": 4
+    },
+    {
+      "user": "RKUMAR",
+      "timestamp": "2026-11-27T15:31:02",
+      "tcode": "FK10N",
+      "object": "F_BKPF_BUK",
+      "checked": {
+        "BUKRS": "2000",
+        "ACTVT": "03"
+      },
+      "rc": 4
+    },
+    {
+      "user": "SGUPTA",
+      "timestamp": "2026-12-03T09:11:55",
+      "tcode": "VA01",
+      "object": "V_VBAK_AAT",
+      "checked": {
+        "AUART": "ZOR",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "LWONG",
+      "timestamp": "2026-12-01T12:58:20",
+      "tcode": "MIGO",
+      "object": "M_MSEG_BWA",
+      "checked": {
+        "BWART": "311",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "ANAIR",
+      "timestamp": "2026-11-30T16:22:10",
+      "tcode": "S_ALR_87013611",
+      "object": "K_CCA",
+      "checked": {
+        "KOKRS": "2000",
+        "CO_ACTION": "0003"
+      },
+      "rc": 4
+    },
+    {
+      "user": "HSCHULZ",
+      "timestamp": "2026-11-12T09:01:33",
+      "tcode": "MB52",
+      "object": "M_MSEG_WWA",
+      "checked": {
+        "WERKS": "2100",
+        "ACTVT": "03"
+      },
+      "rc": 4
+    },
+    {
+      "user": "KMEHTA",
+      "timestamp": "2026-11-18T14:44:02",
+      "tcode": "VK11",
+      "object": "V_KONH_VKS",
+      "checked": {
+        "KSCHL": "PR00",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    }
+  ]
+}

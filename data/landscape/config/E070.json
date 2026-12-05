@@ -1,0 +1,88 @@
+{
+  "table": "E070",
+  "description": "Transport requests (simplified E070/E071)",
+  "key": [
+    "TRKORR"
+  ],
+  "rows": [
+    {
+      "TRKORR": "DEVK900790",
+      "AS4TEXT": "FI: GST tax code G5 (18%) for TAXINN",
+      "AS4USER": "CONS_FI2",
+      "AS4DATE": "20261118",
+      "OBJECTS": [
+        "T007A/KALSM=TAXINN,MWSKZ=G5",
+        "T030K/KTOPL=INT,MWSKZ=G5"
+      ],
+      "IMPORTED_QAS": "20261120",
+      "IMPORTED_PRD": ""
+    },
+    {
+      "TRKORR": "DEVK900791",
+      "AS4TEXT": "FI: GST rounding fix",
+      "AS4USER": "CONS_FI2",
+      "AS4DATE": "20261118",
+      "OBJECTS": [
+        "T001R/BUKRS=1000"
+      ],
+      "IMPORTED_QAS": "20261120",
+      "IMPORTED_PRD": "20261124"
+    },
+    {
+      "TRKORR": "DEVK900805",
+      "AS4TEXT": "MM: Plant 1100 Pune - plant definition",
+      "AS4USER": "CONS_MM1",
+      "AS4DATE": "20261119",
+      "OBJECTS": [
+        "T001W/WERKS=1100"
+      ],
+      "IMPORTED_QAS": "20261120",
+      "IMPORTED_PRD": "20261124"
+    },
+    {
+      "TRKORR": "DEVK900806",
+      "AS4TEXT": "MM: Plant 1100 Pune - valuation area to company code 1000",
+      "AS4USER": "CONS_MM1",
+      "AS4DATE": "20261119",
+      "OBJECTS": [
+        "T001K/BWKEY=1100"
+      ],
+      "IMPORTED_QAS": "20261120",
+      "IMPORTED_PRD": ""
+    },
+    {
+      "TRKORR": "DEVK900799",
+      "AS4TEXT": "EDI: copy inbound profiles for new vendor 100771",
+      "AS4USER": "CONS_EDI",
+      "AS4DATE": "20261124",
+      "OBJECTS": [
+        "EDP21/SNDPRN=VEND_100771,SNDPRT=LI,MESTYP=INVOIC",
+        "EDP21/SNDPRN=VEND_100234,SNDPRT=LI,MESTYP=INVOIC"
+      ],
+      "IMPORTED_QAS": "20261124",
+      "IMPORTED_PRD": "20261125"
+    },
+    {
+      "TRKORR": "DEVK900812",
+      "AS4TEXT": "MM: cleanup obsolete account determination (valuation class 3000 -> 3001)",
+      "AS4USER": "CONS_MM2",
+      "AS4DATE": "20261126",
+      "OBJECTS": [
+        "T030/KTOPL=INT,KTOSL=GBB,BWMOD=0001,KOMOK=VBR,BKLAS=3000"
+      ],
+      "IMPORTED_QAS": "20261126",
+      "IMPORTED_PRD": "20261127"
+    },
+    {
+      "TRKORR": "DEVK900820",
+      "AS4TEXT": "SD: pricing report layout",
+      "AS4USER": "CONS_SD1",
+      "AS4DATE": "20261127",
+      "OBJECTS": [
+        "REPS/ZSD_PRICE_LIST"
+      ],
+      "IMPORTED_QAS": "20261128",
+      "IMPORTED_PRD": ""
+    }
+  ]
+}

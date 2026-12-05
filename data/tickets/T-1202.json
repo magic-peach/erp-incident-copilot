@@ -1,0 +1,9 @@
+{
+  "id": "T-1202",
+  "title": "No access to vendor balances in FK10N",
+  "description": "Getting 'No authorization for company code' when displaying the balances of vendor 100234 for company code 2000. I need this for the intercompany reconciliation.",
+  "reported_by": "RKUMAR",
+  "priority": "P3",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T15:40:00+05:30"
+}

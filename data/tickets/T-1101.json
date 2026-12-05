@@ -1,0 +1,9 @@
+{
+  "id": "T-1101",
+  "title": "Cannot post vendor invoice - number range error",
+  "description": "When I post a vendor invoice in FB60 with posting date 01.01.2027 (accrual for January rent) in company code 1000, I get an error about a number range. Postings with a December date work.",
+  "reported_by": "RKUMAR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T11:20:00+05:30"
+}

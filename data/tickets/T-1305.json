@@ -1,0 +1,9 @@
+{
+  "id": "T-1305",
+  "title": "Bank payment advices not processed",
+  "description": "Payment advices from our bank have not been processed since 20 Nov. The cash application team is waiting for them.",
+  "reported_by": "AFERNANDES",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T09:00:00+05:30"
+}

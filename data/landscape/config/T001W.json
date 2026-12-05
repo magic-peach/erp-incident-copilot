@@ -1,0 +1,39 @@
+{
+  "table": "T001W",
+  "description": "Plants",
+  "key": [
+    "WERKS"
+  ],
+  "rows": [
+    {
+      "WERKS": "1000",
+      "NAME1": "Mumbai Plant",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1100",
+      "NAME1": "Pune Plant",
+      "BWKEY": "1100",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1200",
+      "NAME1": "Chennai Plant",
+      "BWKEY": "1200",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1400",
+      "NAME1": "Ahmedabad DC",
+      "BWKEY": "1400",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2100",
+      "NAME1": "Hamburg Plant",
+      "BWKEY": "2100",
+      "LAND1": "DE"
+    }
+  ]
+}

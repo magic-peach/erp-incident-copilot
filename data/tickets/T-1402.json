@@ -1,0 +1,9 @@
+{
+  "id": "T-1402",
+  "title": "Payment run is skipping a vendor",
+  "description": "The F110 payment run on 1 Dec didn't pay vendor 100877 although the invoice is due. Other vendors were paid. I think the payment program has a bug since the last upgrade.",
+  "reported_by": "AFERNANDES",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T15:20:00+05:30"
+}

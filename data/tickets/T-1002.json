@@ -1,0 +1,9 @@
+{
+  "id": "T-1002",
+  "title": "Daily billing run missing",
+  "description": "No billing documents were created this morning for yesterday's deliveries. The billing batch normally runs at 01:00. Customer invoices are now delayed.",
+  "reported_by": "KMEHTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T09:05:00+05:30"
+}

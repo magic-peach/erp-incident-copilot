@@ -1,0 +1,9 @@
+{
+  "id": "T-1303",
+  "title": "Shipping notifications failing - vendor system down?",
+  "description": "ASNs from vendor 100388 have been failing since they upgraded their system at the weekend. Probably their system is down, can you check the connection to them?",
+  "reported_by": "PRAO",
+  "priority": "P3",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T10:40:00+05:30"
+}

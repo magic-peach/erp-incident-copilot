@@ -1,0 +1,245 @@
+{
+  "table": "CDHDR",
+  "description": "Change documents (simplified CDHDR/CDPOS)",
+  "key": [
+    "CHANGENR"
+  ],
+  "rows": [
+    {
+      "CHANGENR": "0000771201",
+      "UDATE": "20261120",
+      "UTIME": "16:02:11",
+      "USERNAME": "TREAS_ADM",
+      "TCODE": "WE20",
+      "TABNAME": "EDPP1",
+      "TABKEY": "PARNUM=BANK_NB01,PARTYP=B",
+      "CHNGIND": "U",
+      "FNAME": "STATUS",
+      "VALUE_OLD": "A",
+      "VALUE_NEW": "I",
+      "NOTE": "Bank connectivity migration test"
+    },
+    {
+      "CHANGENR": "0000771240",
+      "UDATE": "20261121",
+      "UTIME": "10:44:03",
+      "USERNAME": "AP_LEAD",
+      "TCODE": "XK05",
+      "TABNAME": "LFB1",
+      "TABKEY": "LIFNR=100877,BUKRS=1000",
+      "CHNGIND": "U",
+      "FNAME": "ZAHLS",
+      "VALUE_OLD": "",
+      "VALUE_NEW": "A",
+      "NOTE": "Blocked pending bank detail verification"
+    },
+    {
+      "CHANGENR": "0000771288",
+      "UDATE": "20261122",
+      "UTIME": "09:12:40",
+      "USERNAME": "AP_LEAD",
+      "TCODE": "XK05",
+      "TABNAME": "LFB1",
+      "TABKEY": "LIFNR=100877,BUKRS=1000",
+      "CHNGIND": "U",
+      "FNAME": "BANKS_CHECKED",
+      "VALUE_OLD": "",
+      "VALUE_NEW": "X",
+      "NOTE": "Bank details verified by call-back"
+    },
+    {
+      "CHANGENR": "0000771305",
+      "UDATE": "20261123",
+      "UTIME": "14:20:51",
+      "USERNAME": "MDM_02",
+      "TCODE": "XK05",
+      "TABNAME": "LFA1",
+      "TABKEY": "LIFNR=100512",
+      "CHNGIND": "U",
+      "FNAME": "SPERM",
+      "VALUE_OLD": "",
+      "VALUE_NEW": "X",
+      "NOTE": "Duplicate vendor review"
+    },
+    {
+      "CHANGENR": "0000771317",
+      "UDATE": "20261124",
+      "UTIME": "11:05:18",
+      "USERNAME": "MDM_02",
+      "TCODE": "XK05",
+      "TABNAME": "LFA1",
+      "TABKEY": "LIFNR=100513",
+      "CHNGIND": "U",
+      "FNAME": "SPERM",
+      "VALUE_OLD": "",
+      "VALUE_NEW": "X",
+      "NOTE": "Duplicate of vendor 100512, blocked"
+    },
+    {
+      "CHANGENR": "0000771322",
+      "UDATE": "20261125",
+      "UTIME": "08:31:00",
+      "USERNAME": "TMS_ADMIN",
+      "TCODE": "STMS",
+      "TABNAME": "EDP21",
+      "TABKEY": "SNDPRN=VEND_100234,SNDPRT=LI,MESTYP=INVOIC",
+      "CHNGIND": "U",
+      "FNAME": "EVCODE",
+      "VALUE_OLD": "INVF",
+      "VALUE_NEW": "INVL",
+      "NOTE": "Transport DEVK900799"
+    },
+    {
+      "CHANGENR": "0000771350",
+      "UDATE": "20261126",
+      "UTIME": "18:47:29",
+      "USERNAME": "TBAKER",
+      "TCODE": "SE38",
+      "TABNAME": "VARID",
+      "TABKEY": "REPORT=ZFI_PERIOD_CLOSE,VARIANT=MEC_2026",
+      "CHNGIND": "D",
+      "FNAME": "",
+      "VALUE_OLD": {
+        "ENAME": "TBAKER",
+        "AEDAT": "20260114",
+        "VALUES": {
+          "P_BUKRS": "1000",
+          "P_GJAHR": "2026",
+          "P_TEST": ""
+        }
+      },
+      "VALUE_NEW": "",
+      "NOTE": "Cleanup of old variants"
+    },
+    {
+      "CHANGENR": "0000771351",
+      "UDATE": "20261126",
+      "UTIME": "18:47:52",
+      "USERNAME": "TBAKER",
+      "TCODE": "SE38",
+      "TABNAME": "VARID",
+      "TABKEY": "REPORT=ZFI_PERIOD_CLOSE,VARIANT=MEC_2024",
+      "CHNGIND": "D",
+      "FNAME": "",
+      "VALUE_OLD": {
+        "ENAME": "TBAKER",
+        "AEDAT": "20240112",
+        "VALUES": {
+          "P_BUKRS": "1000",
+          "P_GJAHR": "2024",
+          "P_TEST": ""
+        }
+      },
+      "VALUE_NEW": "",
+      "NOTE": "Cleanup of old variants"
+    },
+    {
+      "CHANGENR": "0000771377",
+      "UDATE": "20261127",
+      "UTIME": "06:10:02",
+      "USERNAME": "TMS_ADMIN",
+      "TCODE": "STMS",
+      "TABNAME": "T030",
+      "TABKEY": "KTOPL=INT,KTOSL=GBB,BWMOD=0001,KOMOK=VBR,BKLAS=3000",
+      "CHNGIND": "D",
+      "FNAME": "",
+      "VALUE_OLD": {
+        "KONTS": "400000"
+      },
+      "VALUE_NEW": "",
+      "NOTE": "Transport DEVK900812"
+    },
+    {
+      "CHANGENR": "0000771390",
+      "UDATE": "20261127",
+      "UTIME": "17:55:40",
+      "USERNAME": "SDPRICING",
+      "TCODE": "VK11",
+      "TABNAME": "A305",
+      "TABKEY": "KNUMH=0000041873",
+      "CHNGIND": "I",
+      "FNAME": "",
+      "VALUE_OLD": "",
+      "VALUE_NEW": {
+        "DATAB": "20271201",
+        "DATBI": "99991231",
+        "KBETR": "1495.00"
+      },
+      "NOTE": "Price increase from 01.12.2026 per contract amendment CA-2026-118"
+    },
+    {
+      "CHANGENR": "0000771402",
+      "UDATE": "20261128",
+      "UTIME": "17:40:12",
+      "USERNAME": "DKOHLI",
+      "TCODE": "SU01",
+      "TABNAME": "USR02",
+      "TABKEY": "BNAME=BATCH_MM",
+      "CHNGIND": "U",
+      "FNAME": "UFLAG",
+      "VALUE_OLD": "0",
+      "VALUE_NEW": "64",
+      "NOTE": "Locked during password rotation of technical users"
+    },
+    {
+      "CHANGENR": "0000771403",
+      "UDATE": "20261128",
+      "UTIME": "17:41:30",
+      "USERNAME": "DKOHLI",
+      "TCODE": "SU01",
+      "TABNAME": "USR02",
+      "TABKEY": "BNAME=BATCH_FI",
+      "CHNGIND": "U",
+      "FNAME": "UFLAG",
+      "VALUE_OLD": "64",
+      "VALUE_NEW": "0",
+      "NOTE": "Password rotation of technical users"
+    },
+    {
+      "CHANGENR": "0000771419",
+      "UDATE": "20261129",
+      "UTIME": "12:00:00",
+      "USERNAME": "HR_ADMIN",
+      "TCODE": "SU01",
+      "TABNAME": "USR02",
+      "TABKEY": "BNAME=JSMITH",
+      "CHNGIND": "U",
+      "FNAME": "GLTGB",
+      "VALUE_OLD": "99991231",
+      "VALUE_NEW": "20261130",
+      "NOTE": "Leaver process: last working day 30.11.2026"
+    },
+    {
+      "CHANGENR": "0000771433",
+      "UDATE": "20261130",
+      "UTIME": "09:15:00",
+      "USERNAME": "SEC_ADMIN",
+      "TCODE": "PFCG",
+      "TABNAME": "AGR_USERS",
+      "TABKEY": "AGR_NAME=Z_MM_PO_RELEASE,UNAME=MPATEL",
+      "CHNGIND": "I",
+      "FNAME": "",
+      "VALUE_OLD": "",
+      "VALUE_NEW": {
+        "FROM_DAT": "20261130"
+      },
+      "NOTE": "Promotion to purchasing manager, ticket HR-5521"
+    },
+    {
+      "CHANGENR": "0000771460",
+      "UDATE": "20261201",
+      "UTIME": "10:02:44",
+      "USERNAME": "SDCONFIG",
+      "TCODE": "SPRO",
+      "TABNAME": "TVAK",
+      "TABKEY": "AUART=ZOR",
+      "CHNGIND": "I",
+      "FNAME": "",
+      "VALUE_OLD": "",
+      "VALUE_NEW": {
+        "BEZEI": "Export order"
+      },
+      "NOTE": "New order type for export business"
+    }
+  ]
+}

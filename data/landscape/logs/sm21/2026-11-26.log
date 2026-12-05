@@ -1,0 +1,20 @@
+00:36:09 Work process 12 restarted after timeout (dialog step > 600s)
+03:11:58 Runtime error SPOOL_INTERNAL_ERROR in program ZMM_STOCK_REPORT, user BATCH_MM
+03:11:58 Spool: number range SPO_NUM exhausted (32000 of 32000 used)
+03:21:38 Transaction Canceled 00 058 ( SE16N authority check )
+03:47:21 Enqueue: lock table 41% used
+04:40:16 RFC destination PLM_HTTP: connection ok (230ms)
+07:34:34 RFC destination PLM_HTTP: connection ok (230ms)
+08:30:16 Database: connection pool size 40/60
+09:41:55 Work process 12 restarted after timeout (dialog step > 600s)
+11:20:41 IDoc 0000000000004711 status 51: partner profile inbound not available
+12:47:51 Database: connection pool size 40/60
+15:07:07 Gateway: connection from 10.4.2.17 accepted
+15:30:19 Work process 12 restarted after timeout (dialog step > 600s)
+16:23:09 Transaction Canceled 00 058 ( SE16N authority check )
+16:23:58 Logon successful (type=A, method=password) user SNAIR
+16:31:22 Transaction Canceled 00 058 ( SE16N authority check )
+18:47:29 Variant MEC_2026 of report ZFI_PERIOD_CLOSE deleted by user TBAKER
+19:01:04 Database: connection pool size 40/60
+19:51:50 Database: connection pool size 40/60
+22:10:33 Transaction Canceled 00 058 ( SE16N authority check )

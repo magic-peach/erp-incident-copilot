@@ -1,0 +1,9 @@
+{
+  "id": "T-1403",
+  "title": "Sales order error for customer 300045",
+  "description": "Can't create an order for customer 300045 in sales org 1000, channel 10 (direct sales). The error says the customer is not defined for the sales area.",
+  "reported_by": "KMEHTA",
+  "priority": "P3",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T11:10:00+05:30"
+}

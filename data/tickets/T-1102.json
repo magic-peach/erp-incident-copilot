@@ -1,0 +1,9 @@
+{
+  "id": "T-1102",
+  "title": "Goods receipt failing in new plant 1100",
+  "description": "Our new Pune plant 1100 went live this week. Goods receipts in MIGO fail with some error about the plant and the company code, I didn't copy the exact message.",
+  "reported_by": "SNAIR",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T10:02:00+05:30"
+}

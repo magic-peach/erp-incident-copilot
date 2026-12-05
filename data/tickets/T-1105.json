@@ -1,0 +1,9 @@
+{
+  "id": "T-1105",
+  "title": "Goods issue blocked - period closed?",
+  "description": "Goods issues to cost centers in plant 2100 (company code 2000) fail since Friday. I think the MM period was closed again, can you open it? The error mentions account determination but that always happens when the period is closed.",
+  "reported_by": "HSCHULZ",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T08:45:00+05:30"
+}

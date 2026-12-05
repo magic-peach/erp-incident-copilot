@@ -1,0 +1,9 @@
+{
+  "id": "T-1404",
+  "title": "Cannot create PO for vendor 100512",
+  "description": "ME21N gives an error when creating a PO for vendor 100512. The vendor is active, we paid them last week.",
+  "reported_by": "MPATEL",
+  "priority": "P3",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T14:50:00+05:30"
+}

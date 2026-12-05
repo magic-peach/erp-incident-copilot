@@ -1,0 +1,9 @@
+{
+  "id": "T-1204",
+  "title": "Transfer posting 311 not possible",
+  "description": "I cannot do a storage location to storage location transfer (movement 311) in plant 1100. Other movements work.",
+  "reported_by": "LWONG",
+  "priority": "P3",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T13:05:00+05:30"
+}

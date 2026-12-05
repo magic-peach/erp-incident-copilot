@@ -1,0 +1,118 @@
+{
+  "table": "AGR_USERS",
+  "description": "Role assignments",
+  "key": [
+    "AGR_NAME",
+    "UNAME"
+  ],
+  "rows": [
+    {
+      "AGR_NAME": "Z_FI_GL_ACCOUNTANT",
+      "UNAME": "AFERNANDES",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_PAYMENTS",
+      "UNAME": "AFERNANDES",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "UNAME": "KMEHTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "UNAME": "KMEHTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "UNAME": "LWONG",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "UNAME": "PRAO",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_CLERK",
+      "UNAME": "RKUMAR",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "UNAME": "SNAIR",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "UNAME": "HSCHULZ",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_BUYER",
+      "UNAME": "MPATEL",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_PO_RELEASE",
+      "UNAME": "MPATEL",
+      "FROM_DAT": "20261130",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "UNAME": "SGUPTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_DISPLAY",
+      "UNAME": "SGUPTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_CO_CONTROLLER",
+      "UNAME": "ANAIR",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "UNAME": "JSMITH",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "UNAME": "BATCH_SD",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_GL_ACCOUNTANT",
+      "UNAME": "BATCH_FI",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "UNAME": "BATCH_MM",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    }
+  ]
+}

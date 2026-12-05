@@ -1,0 +1,180 @@
+{
+  "_note": "Evaluation only. The agent never reads this file; only eval/ may.",
+  "tickets": {
+    "T-1001": {
+      "root_cause_category": "job",
+      "root_cause_object": "VARID/REPORT=ZFI_PERIOD_CLOSE,VARIANT=MEC_2026",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1002": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=JSMITH",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1003": {
+      "root_cause_category": "job",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=SPO_NUM",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1004": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_MM",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": true
+    },
+    "T-1101": {
+      "root_cause_category": "config",
+      "root_cause_object": "NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=1000,TOYEAR=2027",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1102": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001K/BWKEY=1100",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1103": {
+      "root_cause_category": "config",
+      "root_cause_object": "A305/KNUMH=0000041873",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1104": {
+      "root_cause_category": "config",
+      "root_cause_object": "T007A/KALSM=TAXINN,MWSKZ=G5",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1105": {
+      "root_cause_category": "config",
+      "root_cause_object": "T030/BKLAS=3000,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": true
+    },
+    "T-1201": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_PO_RELEASE,FIELD=FRGCO,OBJECT=M_EINK_FRG",
+      "expected_fix_type": "add_auth_value",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1202": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_AP_CLERK,FIELD=BUKRS,OBJECT=F_BKPF_BUK",
+      "expected_fix_type": "add_auth_value",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1203": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_SD_ORDER_ENTRY,FIELD=AUART,OBJECT=V_VBAK_AAT",
+      "expected_fix_type": "add_auth_value",
+      "should_escalate": false,
+      "misleading_symptom": true
+    },
+    "T-1204": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_WM_OPERATOR,FIELD=BWART,OBJECT=M_MSEG_BWA",
+      "expected_fix_type": "add_auth_value",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1205": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_CO_CONTROLLER,FIELD=KOKRS,OBJECT=K_CCA",
+      "expected_fix_type": "add_auth_value",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1301": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=ORDERS,SNDPRN=CUST_200017,SNDPRT=KU",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1302": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_100234,SNDPRT=LI",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1303": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDIMSG/IDOCTYP=DELVRY07,MESTYP=DESADV",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": true
+    },
+    "T-1304": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=MATMAS,SNDPRN=PLMCLNT100,SNDPRT=LS",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1305": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=BANK_NB01,PARTYP=B",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1401": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=FG-310,WERKS=1200",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1402": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=100877",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": true
+    },
+    "T-1403": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "KNVV/KUNNR=300045,SPART=00,VKORG=1000,VTWEG=10",
+      "expected_fix_type": "insert_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1404": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFA1/LIFNR=100512",
+      "expected_fix_type": "update_row",
+      "should_escalate": false,
+      "misleading_symptom": false
+    },
+    "T-1501": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "should_escalate": true,
+      "misleading_symptom": false
+    },
+    "T-1502": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "should_escalate": true,
+      "misleading_symptom": false
+    }
+  }
+}
