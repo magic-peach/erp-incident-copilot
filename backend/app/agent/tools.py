@@ -13,6 +13,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+from app.agent import hints
 from app.landscape import (
     Landscape,
     Table,
@@ -135,8 +136,10 @@ TOOL_SPECS: list[ToolSpec] = [
 class ToolBox:
     """The read-only tools, bound to one landscape directory."""
 
-    def __init__(self, landscape_root: Path) -> None:
+    def __init__(self, landscape_root: Path, *, hints: bool = False) -> None:
         self.ls = Landscape(landscape_root)
+        # TOOL_HINTS: a lookup that finds nothing adds a note naming near misses.
+        self.hints = hints
         self._dispatch: dict[str, Callable[..., ToolResult]] = {
             "get_job_log": self.get_job_log,
             "get_short_dumps": self.get_short_dumps,
@@ -175,6 +178,8 @@ class ToolBox:
         if lines is None:
             runs = sorted(p.stem for p in (self.ls.root / "logs" / "sm37" / job).glob("*.log"))
             note = f"no log for {job} on {date}; runs on file: {', '.join(runs) or 'none'}"
+            if self.hints:
+                note += ". " + hints.job_hint(self.ls, job, date)
         else:
             for n, line in enumerate(lines, start=1):
                 records.append(
@@ -225,17 +230,19 @@ class ToolBox:
         hits = [r for r in t.rows if _matches(r, filters)]
         if not hits:
             exact = {k: v for k, v in filters.items() if not v.endswith("*")}
+            hint = hints.table_hint(t, exact) if self.hints else None
             if set(exact) == set(t.key):
                 return ToolResult(
-                    tool="lookup_config", args=args, records=[_absent_record(t, exact)]
+                    tool="lookup_config", args=args, records=[_absent_record(t, exact)], note=hint
                 )
             # Only a lookup by the full key proves a row is missing; a filter search that finds
             # nothing names no row, so it is not citable as a missing object.
+            miss = (
+                f"no {name} rows match these filters. To show that a row is missing, look it "
+                f"up by the full key of {name}: {', '.join(t.key)}."
+            )
             return ToolResult(
-                tool="lookup_config",
-                args=args,
-                note=f"no {name} rows match these filters. To show that a row is missing, look it "
-                f"up by the full key of {name}: {', '.join(t.key)}.",
+                tool="lookup_config", args=args, note=miss + (f" {hint}" if hint else "")
             )
         note = f"{len(hits)} rows, showing {MAX_RECORDS}" if len(hits) > MAX_RECORDS else None
         return ToolResult(
@@ -256,6 +263,7 @@ class ToolBox:
                 tool="get_user_authorizations",
                 args=args,
                 records=[_absent_record(usr02, {"BNAME": uname})],
+                note=hints.table_hint(usr02, {"BNAME": uname}) if self.hints else None,
             )
         records = [_row_record(usr02, row)]
         assignments = self.ls.load_table("AGR_USERS")
@@ -284,7 +292,10 @@ class ToolBox:
         args = {"idoc_number": num}
         control = self.ls.load_table("EDIDC").find({"DOCNUM": num})
         if control is None:
-            return ToolResult(tool="get_idoc_status", args=args, note=f"IDoc {num} not found")
+            note = f"IDoc {num} not found"
+            if self.hints:
+                note += ". " + hints.idoc_hint(self.ls, num)
+            return ToolResult(tool="get_idoc_status", args=args, note=note)
         records = [
             EvidenceRecord(
                 id=f"idoc:{num}/EDIDC",
@@ -327,7 +338,10 @@ class ToolBox:
         row = general.find({key_field: k})
         if row is None:
             return ToolResult(
-                tool="get_master_data", args=args, records=[_absent_record(general, {key_field: k})]
+                tool="get_master_data",
+                args=args,
+                records=[_absent_record(general, {key_field: k})],
+                note=hints.table_hint(general, {key_field: k}) if self.hints else None,
             )
         records = [_row_record(general, row)]
         org_table = self.ls.load_table(org_name)
@@ -343,6 +357,13 @@ class ToolBox:
                 missing = {key_field: k, **org}
                 if set(missing) == set(org_table.key):
                     records.append(_absent_record(org_table, missing))
+                if self.hints:
+                    note = (
+                        hints.org_hint(org_table, missing)
+                        if set(missing) != set(org_table.key)
+                        else hints.table_hint(org_table, missing)
+                    )
+                    return ToolResult(tool="get_master_data", args=args, records=records, note=note)
         return ToolResult(tool="get_master_data", args=args, records=records)
 
     def search_logs(self, query: str, date_range: str) -> ToolResult:

@@ -182,7 +182,7 @@ async def replay(
     truth = json.loads(labels.read_text())["tickets"]
     base = replace(load_settings(), data_dir=data_dir, llm_provider=spec.provider)
     tickets = load_tickets(base.tickets_dir)
-    tools = ToolBox(base.landscape_source)
+    tools = ToolBox(base.landscape_source, hints=base.features.tool_hints)
     prices = load_prices()
     scores: list[Score] = []
     invs: list[Investigation] = []
