@@ -1,0 +1,47 @@
+# mcp-inference-router config for a key-less local run: one Ollama backend.
+# Use with ROUTER_CONFIG=config/router.ollama.toml (path relative to the repo root
+# is resolved by the Makefile; the router itself runs with runtime/ as its cwd).
+
+[server]
+db_path = "router-ollama.db"
+metrics_addr = ""
+metrics_window = 200
+default_max_tokens = 1500
+
+[scoring]
+w_cost = 1000.0
+w_latency = 0.001
+w_errors = 5.0
+
+[breaker]
+failure_threshold = 5
+open_ms = 30000
+half_open_max_calls = 1
+success_threshold = 2
+
+[retry]
+max_attempts = 2
+base_delay_ms = 500
+max_delay_ms = 4000
+
+[budget]
+daily_usd = 0.0
+on_exceeded = "reject"
+downgrade_tiers = []
+
+[cache]
+enabled = false
+ttl_secs = 600
+max_entries = 100
+
+[policy]
+default = ["local"]
+
+[[backends]]
+name = "ollama-llama3.1-8b"
+kind = "ollama"
+model = "llama3.1:8b"
+tier = "local"
+base_url = "http://localhost:11434"
+expected_latency_ms = 20000
+timeout_ms = 240000

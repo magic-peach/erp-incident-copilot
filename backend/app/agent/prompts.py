@@ -38,9 +38,13 @@ def format_evidence(records: list[EvidenceRecord], limit: int = 120) -> str:
 
 
 def plan_prompt(
-    ticket: Ticket, evidence: list[EvidenceRecord], notes: list[str], budget_left: int
+    ticket: Ticket,
+    evidence: list[EvidenceRecord],
+    notes: list[str],
+    budget_left: int,
+    feedback: str | None = None,
 ) -> str:
-    """Ask the model which read-only tools to call next."""
+    """Ask the model which read-only tools to call next (``feedback``: why the last reply failed)."""
     tools = "\n".join(f"- {t.signature}: {t.purpose}" for t in TOOL_SPECS)
     note_text = "\n".join(f"- {n}" for n in notes) or "(none)"
     return f"""You are an SAP application-management L2 consultant investigating a support ticket.
@@ -62,6 +66,7 @@ wrongly, so check the actual logs and tables instead of trusting the ticket's th
 Look for the specific failing object (job run, IDoc, user's SU53 check, missing row) and then
 for what changed it (CDHDR change log, E070 transports).
 
+{f"YOUR PREVIOUS REPLY WAS NOT VALID JSON ({feedback}). Reply with valid JSON only." if feedback else ""}
 Reply with one JSON object and nothing else:
 {{"reasoning": "<one sentence>", "calls": [{{"tool": "<name>", "args": {{...}}}}], "done": <true if you have enough evidence>}}"""
 
@@ -85,19 +90,20 @@ Evidence (cite by the ID in brackets):
 {retry}
 Rules:
 1. Every sentence of root_cause must cite at least one evidence ID inline, in square brackets,
-   e.g. "Plant 1100 has no valuation area assignment [config:T001K/BWKEY=1100#absent]."
-   Only cite IDs that appear in the evidence list above. Never invent IDs.
+   e.g. "Plant 9100 has no valuation area assignment [config:T001K/BWKEY=9100#absent]."
+   The examples in these rules are made up: only cite IDs that appear in the evidence list
+   above, copied exactly. Never invent IDs.
 2. root_cause_object is the table part of the ID of the record that is wrong or missing,
-   without the prefix and without "#absent": e.g. "T001K/BWKEY=1100", "USR02/BNAME=JSMITH",
-   "AGR_1251/AGR_NAME=Z_ROLE,FIELD=BUKRS,OBJECT=F_BKPF_BUK".
+   without the prefix and without "#absent": e.g. "T001K/BWKEY=9100", "USR02/BNAME=SOMEUSER",
+   "AGR_1251/AGR_NAME=Z_SOME_ROLE,FIELD=WERKS,OBJECT=M_SOME_OBJ".
 3. root_cause_category: job (background job failed because of its variant, step user or spool),
    config (customizing table entry missing or wrong), auth (role lacks an authorization value),
    interface (IDoc failed because of partner profile, partner status or message type mapping),
    master_data (material/vendor/customer data missing or blocked), unknown.
 4. proposed_fix.change_set is a list of minimal structured operations, never code:
-   {{"op": "insert_row", "table": "T001K", "key": {{"BWKEY": "1100"}}, "values": {{"BUKRS": "1000"}}}}
-   {{"op": "update_row", "table": "USR02", "key": {{"BNAME": "X"}}, "field": "UFLAG", "old": "64", "new": "0"}}
-   {{"op": "add_auth_value", "role": "Z_ROLE", "object": "F_BKPF_BUK", "field": "BUKRS", "value": "2000"}}
+   {{"op": "insert_row", "table": "T001K", "key": {{"BWKEY": "9100"}}, "values": {{"BUKRS": "9000"}}}}
+   {{"op": "update_row", "table": "T001W", "key": {{"WERKS": "9100"}}, "field": "NAME1", "old": "Old", "new": "New"}}
+   {{"op": "add_auth_value", "role": "Z_SOME_ROLE", "object": "M_SOME_OBJ", "field": "WERKS", "value": "9100"}}
    Take values from the evidence (old values in the CDHDR change log, sibling rows, transport texts).
    "type" is the op of the main change (insert_row, update_row or add_auth_value).
 5. confidence is 0.0-1.0: how sure you are that root cause AND fix are right.

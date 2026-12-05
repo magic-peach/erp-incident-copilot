@@ -189,10 +189,27 @@ def test_investigator_skips_duplicate_calls_and_stops(tools: ToolBox) -> None:
 
 
 def test_investigator_handles_unparseable_plan(tools: ToolBox) -> None:
-    provider = MockProvider(scripted=["I think we should look at the logs", json.dumps(ESCALATION)])
+    provider = MockProvider(
+        scripted=["I think we should look at the logs", "still no json", json.dumps(ESCALATION)]
+    )
     result = _run(Investigator(tools, provider).investigate(_ticket("T-1102")))
     assert result.tool_results == [] and result.diagnosis.escalate
-    assert any("plan round 1" in e for e in result.validation_errors)
+    assert any("plan round 1 attempt 2" in e for e in result.validation_errors)
+    assert "NOT VALID JSON" in provider.prompts[1].text
+
+
+def test_investigator_recovers_from_one_bad_plan(tools: ToolBox) -> None:
+    plan = json.dumps(
+        {
+            "calls": [
+                {"tool": "lookup_config", "args": {"table": "T001K", "filters": {"BWKEY": "1100"}}}
+            ],
+            "done": True,
+        }
+    )
+    provider = MockProvider(scripted=["{broken", plan, json.dumps(GOOD)])
+    result = _run(Investigator(tools, provider).investigate(_ticket("T-1102")))
+    assert len(result.tool_results) == 1 and not result.diagnosis.escalate
 
 
 def test_mock_policy_end_to_end(tools: ToolBox) -> None:

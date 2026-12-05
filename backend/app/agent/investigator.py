@@ -11,7 +11,7 @@ from app.agent.providers import Prompt, Provider
 from app.agent.reasoner import Reasoner
 from app.agent.tools import ToolBox
 from app.fixes.planner import check_change_set
-from app.models import ChangeOp, Investigation, LLMCall, Ticket, ToolResult
+from app.models import ChangeOp, EvidenceRecord, Investigation, LLMCall, Ticket, ToolResult
 
 MAX_TOOL_CALLS = 8
 MAX_PLAN_ROUNDS = 4
@@ -41,22 +41,23 @@ class Investigator:
     def _check_change_set(self, change_set: list[ChangeOp]) -> list[str]:
         return check_change_set(change_set, self.tools.ls)
 
-    async def investigate(self, ticket: Ticket) -> Investigation:
-        """Collect evidence for ``ticket`` and return the validated diagnosis."""
-        results: list[ToolResult] = []
-        llm_calls: list[LLMCall] = []
-        errors: list[str] = []
-        made: list[dict[str, Any]] = []
-        budget = self.max_tool_calls
-
-        for round_no in range(self.max_rounds):
-            if budget <= 0:
-                break
-            records = [r for t in results for r in t.records]
-            notes = [f"{t.tool}: {t.note}" for t in results if t.note]
+    async def _plan(
+        self,
+        ticket: Ticket,
+        records: list[EvidenceRecord],
+        notes: list[str],
+        made: list[dict[str, Any]],
+        round_no: int,
+        budget: int,
+        llm_calls: list[LLMCall],
+        errors: list[str],
+    ) -> dict[str, Any] | None:
+        """Ask for the next tool calls; retry once if the reply isn't valid JSON."""
+        feedback: str | None = None
+        for attempt in (1, 2):
             prompt = Prompt(
                 "plan",
-                plan_prompt(ticket, records, notes, budget),
+                plan_prompt(ticket, records, notes, budget, feedback),
                 context={
                     "ticket": ticket.model_dump(),
                     "evidence": [r.model_dump() for r in records],
@@ -78,9 +79,29 @@ class Investigator:
                 )
             )
             try:
-                reply = parse_json_object(completion.text)
+                return parse_json_object(completion.text)
             except ValueError as exc:
-                errors.append(f"plan round {round_no + 1}: {exc}")
+                feedback = str(exc)
+                errors.append(f"plan round {round_no + 1} attempt {attempt}: {exc}")
+        return None
+
+    async def investigate(self, ticket: Ticket) -> Investigation:
+        """Collect evidence for ``ticket`` and return the validated diagnosis."""
+        results: list[ToolResult] = []
+        llm_calls: list[LLMCall] = []
+        errors: list[str] = []
+        made: list[dict[str, Any]] = []
+        budget = self.max_tool_calls
+
+        for round_no in range(self.max_rounds):
+            if budget <= 0:
+                break
+            records = [r for t in results for r in t.records]
+            notes = [f"{t.tool}: {t.note}" for t in results if t.note]
+            reply = await self._plan(
+                ticket, records, notes, made, round_no, budget, llm_calls, errors
+            )
+            if reply is None:
                 break
             executed = 0
             for call in _calls(reply):
