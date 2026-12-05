@@ -1,0 +1,191 @@
+"""Pydantic models shared by the agent, the fix pipeline, the store and the API."""
+
+from __future__ import annotations
+
+from typing import Annotated, Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+Category = Literal["config", "auth", "job", "interface", "master_data", "unknown"]
+
+
+class Ticket(BaseModel):
+    """A support ticket as a business user raised it."""
+
+    id: str
+    title: str
+    description: str
+    reported_by: str
+    priority: str
+    system: str
+    created_at: str
+
+
+# --------------------------------------------------------------------------- evidence
+
+
+class EvidenceRecord(BaseModel):
+    """One record returned by a read-only tool, with a stable ID the reasoner can cite."""
+
+    id: str
+    source: str
+    text: str
+    data: dict[str, Any] = Field(default_factory=dict)
+
+
+class ToolResult(BaseModel):
+    """What a tool call returned: records plus an optional note (e.g. 'no log for that date')."""
+
+    tool: str
+    args: dict[str, Any]
+    records: list[EvidenceRecord] = Field(default_factory=list)
+    note: str | None = None
+
+
+# --------------------------------------------------------------------------- change sets
+
+
+class _Op(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class InsertRow(_Op):
+    """Add a row to a table. Fails if a row with the same key exists."""
+
+    op: Literal["insert_row"] = "insert_row"
+    table: str
+    key: dict[str, str]
+    values: dict[str, Any] = Field(default_factory=dict)
+
+
+class UpdateRow(_Op):
+    """Change one field of one row. `old` must match the current value."""
+
+    op: Literal["update_row"] = "update_row"
+    table: str
+    key: dict[str, str]
+    field: str
+    old: Any
+    new: Any
+
+
+class AddAuthValue(_Op):
+    """Add a value to a role's authorization field (AGR_1251)."""
+
+    op: Literal["add_auth_value"] = "add_auth_value"
+    role: str
+    object: str
+    field: str
+    value: str
+
+
+class DeleteRow(_Op):
+    """Remove a row. Only used in rollback plans, never in a proposed fix."""
+
+    op: Literal["delete_row"] = "delete_row"
+    table: str
+    key: dict[str, str]
+
+
+class RemoveAuthValue(_Op):
+    """Remove a value from a role field. Only used in rollback plans."""
+
+    op: Literal["remove_auth_value"] = "remove_auth_value"
+    role: str
+    object: str
+    field: str
+    value: str
+
+
+ChangeOp = Annotated[
+    InsertRow | UpdateRow | AddAuthValue | DeleteRow | RemoveAuthValue,
+    Field(discriminator="op"),
+]
+FORWARD_OPS = ("insert_row", "update_row", "add_auth_value")
+
+
+class ProposedFix(BaseModel):
+    """A minimal, structured change. Never free-form code."""
+
+    type: str
+    description: str
+    change_set: list[ChangeOp] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _forward_ops_only(self) -> ProposedFix:
+        for op in self.change_set:
+            if op.op not in FORWARD_OPS:
+                raise ValueError(f"op '{op.op}' is not allowed in a proposed fix")
+        return self
+
+
+# --------------------------------------------------------------------------- agent output
+
+
+class Citation(BaseModel):
+    id: str
+    why: str
+
+
+class Diagnosis(BaseModel):
+    """The reasoner's structured answer for one ticket."""
+
+    ticket_id: str
+    root_cause: str
+    root_cause_category: Category
+    root_cause_object: str | None = None
+    evidence: list[Citation] = Field(default_factory=list)
+    proposed_fix: ProposedFix | None = None
+    confidence: float = Field(ge=0.0, le=1.0)
+    escalate: bool = False
+    escalation_reason: str | None = None
+
+    @model_validator(mode="after")
+    def _fix_or_escalate(self) -> Diagnosis:
+        if not self.escalate and self.proposed_fix is None:
+            raise ValueError("a non-escalated diagnosis needs a proposed_fix")
+        return self
+
+
+class LLMCall(BaseModel):
+    """Bookkeeping for one model call, whichever provider served it."""
+
+    purpose: str
+    provider: str
+    backend: str
+    model: str
+    latency_ms: float
+    failovers: int = 0
+    cached: bool = False
+
+
+class Investigation(BaseModel):
+    """Everything one agent run produced: the diagnosis plus how it got there."""
+
+    ticket_id: str
+    diagnosis: Diagnosis
+    tool_results: list[ToolResult]
+    llm_calls: list[LLMCall]
+    validation_errors: list[str] = Field(default_factory=list)
+
+    def evidence_pool(self) -> dict[str, EvidenceRecord]:
+        """All records the tools returned, keyed by evidence ID."""
+        return {r.id: r for t in self.tool_results for r in t.records}
+
+
+# --------------------------------------------------------------------------- API payloads
+
+
+class DecisionRequest(BaseModel):
+    decision: Literal["approve", "reject"]
+    comment: str = ""
+    actor: str = "consultant"
+
+
+class RowDiff(BaseModel):
+    """Before/after state of one row touched by a change set."""
+
+    table: str
+    key: dict[str, str]
+    before: dict[str, Any] | None
+    after: dict[str, Any] | None
