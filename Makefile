@@ -8,7 +8,7 @@ PYTHON  ?= python3.11
 RUNS    ?= 1
 PROVIDER ?= $(or $(LLM_PROVIDER),mock)
 
-.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check
+.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -32,7 +32,7 @@ frontend: ## Run only the console
 	cd frontend && npm run dev
 
 test: ## Run the backend tests
-	cd backend && .venv/bin/pytest -q
+	cd backend && .venv/bin/pytest -q tests ../eval
 
 lint: ## Ruff (backend) and ESLint (frontend)
 	cd backend && .venv/bin/ruff check app tests ../eval ../data && .venv/bin/ruff format --check app tests ../eval ../data
@@ -44,8 +44,13 @@ typecheck: ## mypy (backend) and tsc (frontend)
 
 check: lint typecheck test ## Everything CI runs except the build
 
-eval: ## Replay all tickets and write eval/report.md (PROVIDER=mock|router|direct RUNS=N)
-	$(PY) eval/replay.py --provider $(PROVIDER) --runs $(RUNS)
+SPLIT ?= dev
+
+eval: ## Replay a split, new report in eval/reports/ (SPLIT=dev|test|legacy PROVIDER=mock|router|direct RUNS=N)
+	$(PY) eval/replay.py --split $(SPLIT) --provider $(PROVIDER) --runs $(RUNS)
+
+threshold: ## Sweep the escalation threshold over saved dev-split reports (report only)
+	$(PY) eval/threshold.py
 
 reset: ## Throw away runtime state (applied fixes, proposals, audit log)
 	rm -rf runtime

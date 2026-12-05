@@ -27,13 +27,15 @@ jobs:
       - name: Mypy
         run: mypy
       - name: Tests
-        run: pytest -q
+        run: pytest -q tests ../eval
       - name: Generated tickets are reproducible
         working-directory: .
         run: python data/generate.py && git diff --exit-code --stat -- data/gen data/splits.json
-      - name: Replay eval (mock provider smoke test)
+      - name: Replay eval (mock provider, legacy and dev splits)
         working-directory: .
-        run: python eval/replay.py --provider mock --out /tmp/report.md && cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          python eval/replay.py --split legacy --no-report
+          python eval/replay.py --split dev --no-report
 
   frontend:
     runs-on: ubuntu-latest

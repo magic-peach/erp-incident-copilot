@@ -1,0 +1,143 @@
+"""Tests for the eval code: scoring stages, aggregation, calibration, cassettes, oracle."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+EVAL = Path(__file__).resolve().parent
+REPO = EVAL.parent
+sys.path.insert(0, str(EVAL))
+sys.path.insert(0, str(REPO / "backend"))
+
+from cassette import CassetteMiss, CassetteProvider, RecordingProvider  # noqa: E402
+from metrics import METRICS, ece, flips, summarize  # noqa: E402
+from replay import oracle_results, split_ids  # noqa: E402
+from scoring import Score, provider_error_kind, rejection_kind  # noqa: E402
+from threshold import outcome  # noqa: E402
+
+from app.agent.providers import Completion, MockProvider, Prompt, ProviderError  # noqa: E402
+from app.agent.tools import ToolBox  # noqa: E402
+from app.main import load_tickets  # noqa: E402
+
+GEN = REPO / "data" / "gen"
+
+
+def _s(**kw) -> Score:  # type: ignore[no-untyped-def]
+    base = dict(
+        ticket_id="T",
+        run=1,
+        passed=True,
+        reason="",
+        failure_kind="",
+        category_ok=True,
+        object_ok=True,
+        escalated=False,
+        should_escalate=False,
+        confidence=0.8,
+    )
+    return Score(**{**base, **kw})
+
+
+def test_rejection_and_provider_error_kinds() -> None:
+    assert rejection_kind(
+        "diagnose attempt 1: these evidence IDs were never returned by a tool: x"
+    ) == ("diagnose: invented evidence ID")
+    assert (
+        rejection_kind("fix attempt 2: op 1 (insert_row): CDHDR is read-only")
+        == "fix: dry run: read-only table"
+    )
+    assert (
+        rejection_kind("diagnose attempt 1: output is not valid JSON: x")
+        == "diagnose: invalid JSON"
+    )
+    assert provider_error_kind("HTTP 429 Too Many Requests") == "rate limited (429)"
+    assert provider_error_kind("MCP call timed out after 120s") == "timeout"
+    assert provider_error_kind("tool_use_failed (400)") == "bad request (400)"
+
+
+def test_summary_mean_min_max_over_runs() -> None:
+    scores = [
+        _s(run=1, ticket_id="a"),
+        _s(run=1, ticket_id="b", passed=False),
+        _s(run=2, ticket_id="a"),
+        _s(run=2, ticket_id="b"),
+    ]
+    passed = summarize(scores, {"passed": METRICS["passed"]})[0]
+    assert passed.per_run == [(1, 2), (2, 2)]
+    assert passed.cell() == "75% (min 50%, max 100%; 1/2, 2/2)"
+    assert flips(scores) == {"a": (2, 2), "b": (1, 2)}
+
+
+def test_ece_of_a_perfectly_calibrated_and_an_overconfident_model() -> None:
+    good = [_s(draft_confidence=0.75, draft_object_ok=i < 3) for i in range(4)]
+    assert ece(good)[0] == pytest.approx(0.0)
+    over = [_s(draft_confidence=0.95, draft_object_ok=False) for _ in range(4)]
+    assert ece(over)[0] == pytest.approx(0.95)
+
+
+def test_threshold_outcome() -> None:
+    right = _s(
+        draft_made=True,
+        draft_confidence=0.55,
+        draft_object_ok=True,
+        fix_type_ok=True,
+        fix_valid_attempt=1,
+    )
+    assert outcome(right, 0.5) and not outcome(right, 0.6)
+    esc = _s(should_escalate=True, draft_made=True, draft_confidence=0.55, fix_valid_attempt=1)
+    assert outcome(esc, 0.6) and not outcome(esc, 0.5)
+
+
+def test_cassette_records_and_replays(tmp_path: Path) -> None:
+    path = tmp_path / "c.json.gz"
+    prompt = Prompt("plan", "hello", context={"ticket": None})
+
+    class Fixed(MockProvider):
+        async def complete(self, prompt: Prompt) -> Completion:
+            if prompt.text == "boom":
+                raise ProviderError("HTTP 429")
+            return Completion(
+                "{}",
+                "p",
+                "b",
+                "m",
+                1.0,
+                prompt_tokens=3,
+                completion_tokens=1,
+                tokens_estimated=False,
+            )
+
+    async def record() -> None:
+        async with RecordingProvider(Fixed(), path, {"x": 1}) as p:
+            await p.complete(prompt)
+            with pytest.raises(ProviderError):
+                await p.complete(Prompt("plan", "boom"))
+
+    asyncio.run(record())
+    replay = CassetteProvider(path)
+    c = asyncio.run(replay.complete(prompt))
+    assert (c.text, c.prompt_tokens, c.model) == ("{}", 3, "m")
+    with pytest.raises(ProviderError, match="429"):
+        asyncio.run(replay.complete(Prompt("plan", "boom")))
+    with pytest.raises(CassetteMiss):
+        asyncio.run(replay.complete(Prompt("plan", "changed")))
+
+
+@pytest.mark.skipif(not GEN.is_dir(), reason="data/gen not generated")
+def test_oracle_evidence_has_the_labels_and_fixed_decoys() -> None:
+    truth = json.loads((GEN / "ground_truth.json").read_text())["tickets"]
+    tools = ToolBox(GEN / "landscape")
+    tickets = load_tickets(GEN / "tickets")
+    tid = next(t for t in split_ids("dev") if not truth[t]["should_escalate"])
+    a = oracle_results(tickets[tid], truth[tid], tools, 8, 0)
+    b = oracle_results(tickets[tid], truth[tid], tools, 8, 0)
+    ids = [r.id for r in a[0].records]
+    assert ids == [r.id for r in b[0].records]
+    for key in truth[tid]["key_evidence"]:
+        assert key in ids
+    assert len(ids) >= 8 + 1
