@@ -1,0 +1,9 @@
+{
+  "id": "T-2069",
+  "title": "Customer 320987 cannot be used in VA01",
+  "description": "I want to create a domestic sales order (1000/10/00) for customer 320987, VA01 rejects the customer.",
+  "reported_by": "BSETHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-23T17:19:09+05:30"
+}

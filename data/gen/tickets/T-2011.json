@@ -1,0 +1,9 @@
+{
+  "id": "T-2011",
+  "title": "Cannot post vendor invoices in 3200",
+  "description": "I need to post vendor invoices for company code 3200 but FB60 says I have no authorization. My colleague can do it.",
+  "reported_by": "PMENON",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T06:17:28+05:30"
+}

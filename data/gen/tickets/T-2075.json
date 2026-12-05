@@ -1,0 +1,9 @@
+{
+  "id": "T-2075",
+  "title": "ZQM_EXP_10 cancelled with a short dump",
+  "description": "The hourly job ZQM_EXP_10 is cancelled each run since this morning, SM37 shows a dump.",
+  "reported_by": "GRAO",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T13:41:52+05:30"
+}

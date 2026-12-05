@@ -1,0 +1,9 @@
+{
+  "id": "T-2119",
+  "title": "MM02 broken since the upgrade",
+  "description": "MM02 stopped working for me when I change materials in plant 1440. It must be a system bug from the weekend upgrade because nothing changed on my side.",
+  "reported_by": "DVERMA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T09:14:09+05:30"
+}

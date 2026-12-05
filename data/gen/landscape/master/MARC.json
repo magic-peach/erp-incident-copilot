@@ -1,0 +1,114 @@
+{
+  "table": "MARC",
+  "description": "Material master: plant data",
+  "key": [
+    "MATNR",
+    "WERKS"
+  ],
+  "rows": [
+    {
+      "MATNR": "FG-220",
+      "WERKS": "1000",
+      "DISMM": "PD",
+      "BESKZ": "E",
+      "BKLAS": "7920",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-220",
+      "WERKS": "1200",
+      "DISMM": "PD",
+      "BESKZ": "E",
+      "BKLAS": "7920",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-310",
+      "WERKS": "1100",
+      "DISMM": "PD",
+      "BESKZ": "E",
+      "BKLAS": "7920",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1001",
+      "WERKS": "1000",
+      "DISMM": "VB",
+      "BESKZ": "F",
+      "BKLAS": "3000",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1001",
+      "WERKS": "2100",
+      "DISMM": "VB",
+      "BESKZ": "F",
+      "BKLAS": "3000",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1002",
+      "WERKS": "1100",
+      "DISMM": "VB",
+      "BESKZ": "F",
+      "BKLAS": "3001",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-090",
+      "WERKS": "1200",
+      "DISMM": "PD",
+      "BESKZ": "E",
+      "BKLAS": "7900",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-9899",
+      "WERKS": "1000",
+      "DISMM": "VB",
+      "BESKZ": "E",
+      "BKLAS": "3001",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-8070",
+      "WERKS": "1000",
+      "DISMM": "VB",
+      "BESKZ": "E",
+      "BKLAS": "7920",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-2261",
+      "WERKS": "1100",
+      "DISMM": "VB",
+      "BESKZ": "E",
+      "BKLAS": "3000",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-8650",
+      "WERKS": "1200",
+      "DISMM": "VB",
+      "BESKZ": "F",
+      "BKLAS": "3001",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1089",
+      "WERKS": "1200",
+      "DISMM": "VB",
+      "BESKZ": "E",
+      "BKLAS": "3001",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-6432",
+      "WERKS": "1100",
+      "DISMM": "PD",
+      "BESKZ": "E",
+      "BKLAS": "3000",
+      "LVORM": ""
+    }
+  ]
+}

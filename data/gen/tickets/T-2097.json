@@ -1,0 +1,9 @@
+{
+  "id": "T-2097",
+  "title": "Cannot create billing documents in ZRK",
+  "description": "I need to create billing documents of type ZRK but VF01 says I have no authorization. My colleague can do it.",
+  "reported_by": "ADUTTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-22T16:29:40+05:30"
+}

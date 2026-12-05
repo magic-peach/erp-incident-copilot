@@ -1,0 +1,123 @@
+{
+  "table": "VARID",
+  "description": "Report variants",
+  "key": [
+    "REPORT",
+    "VARIANT"
+  ],
+  "rows": [
+    {
+      "REPORT": "ZFI_PERIOD_CLOSE",
+      "VARIANT": "MEC_2025",
+      "ENAME": "TBAKER",
+      "AEDAT": "20250115",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2025",
+        "P_TEST": ""
+      }
+    },
+    {
+      "REPORT": "ZFI_PERIOD_CLOSE",
+      "VARIANT": "YEC_2026",
+      "ENAME": "TBAKER",
+      "AEDAT": "20261110",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2026",
+        "P_YEAREND": "X"
+      }
+    },
+    {
+      "REPORT": "RSM13000",
+      "VARIANT": "DAILY",
+      "ENAME": "BASIS01",
+      "AEDAT": "20240302",
+      "VALUES": {}
+    },
+    {
+      "REPORT": "SDBILLDL",
+      "VARIANT": "DAILY_1000",
+      "ENAME": "KMEHTA",
+      "AEDAT": "20250610",
+      "VALUES": {
+        "P_VKORG": "1000",
+        "P_FKDAT": "TODAY-1"
+      }
+    },
+    {
+      "REPORT": "ZMM_STOCK_REPORT",
+      "VARIANT": "ALL_PLANTS",
+      "ENAME": "LWONG",
+      "AEDAT": "20251003",
+      "VALUES": {
+        "S_WERKS": "1000-1400"
+      }
+    },
+    {
+      "REPORT": "RMMRP000",
+      "VARIANT": "NIGHTLY",
+      "ENAME": "PRAO",
+      "AEDAT": "20250820",
+      "VALUES": {
+        "P_WERKS": "*",
+        "P_PLMOD": "1"
+      }
+    },
+    {
+      "REPORT": "ZWM_SETTLE_57",
+      "VARIANT": "MEC_2025",
+      "ENAME": "TBAKER",
+      "AEDAT": "20250110",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2025",
+        "P_TEST": ""
+      }
+    },
+    {
+      "REPORT": "ZCO_CLOSE_84",
+      "VARIANT": "RUN_2025",
+      "ENAME": "TBAKER",
+      "AEDAT": "20250110",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2025",
+        "P_TEST": ""
+      }
+    },
+    {
+      "REPORT": "ZMM_REVAL_58",
+      "VARIANT": "RUN_2025",
+      "ENAME": "TBAKER",
+      "AEDAT": "20250110",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2025",
+        "P_TEST": ""
+      }
+    },
+    {
+      "REPORT": "ZQM_REVAL_29",
+      "VARIANT": "YEC_2025",
+      "ENAME": "TBAKER",
+      "AEDAT": "20250110",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2025",
+        "P_TEST": ""
+      }
+    },
+    {
+      "REPORT": "ZQM_CLOSE_20",
+      "VARIANT": "RUN_2025",
+      "ENAME": "TBAKER",
+      "AEDAT": "20250110",
+      "VALUES": {
+        "P_BUKRS": "1000",
+        "P_GJAHR": "2025",
+        "P_TEST": ""
+      }
+    }
+  ]
+}

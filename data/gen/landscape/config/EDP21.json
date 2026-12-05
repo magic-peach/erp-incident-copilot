@@ -1,0 +1,195 @@
+{
+  "table": "EDP21",
+  "description": "Inbound partner profiles",
+  "key": [
+    "SNDPRN",
+    "SNDPRT",
+    "MESTYP"
+  ],
+  "rows": [
+    {
+      "SNDPRN": "CUST_200099",
+      "SNDPRT": "KU",
+      "SNDPFC": "SP",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_200120",
+      "SNDPRT": "KU",
+      "SNDPFC": "SP",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "SNDPFC": "LF",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVL",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_100771",
+      "SNDPRT": "LI",
+      "SNDPFC": "LF",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVL",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "SNDPFC": "LF",
+      "MESTYP": "DESADV",
+      "EVCODE": "DELS",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "SNDPFC": "",
+      "MESTYP": "REMADV",
+      "EVCODE": "REMA",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "SNDPFC": "",
+      "MESTYP": "BOMMAT",
+      "EVCODE": "BOMM",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_186693",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVL",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_127620",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVL",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_360592",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "INVRPT",
+      "EVCODE": "INVR",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_300975",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "SHPCON",
+      "EVCODE": "SHPC",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_372347",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_330504",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_380651",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "DELINS",
+      "EVCODE": "DELI",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_133309",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INV1",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_144288",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVX",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_112910",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVX",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_323724",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_127850",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVF",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_324424",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_324872",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "PROACT",
+      "EVCODE": "PROA",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_333844",
+      "SNDPRT": "KU",
+      "SNDPFC": "",
+      "MESTYP": "WMMBXY",
+      "EVCODE": "WMMB",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_107658",
+      "SNDPRT": "LI",
+      "SNDPFC": "",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVF",
+      "INMOD": "1"
+    }
+  ]
+}

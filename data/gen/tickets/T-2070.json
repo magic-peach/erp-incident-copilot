@@ -1,0 +1,9 @@
+{
+  "id": "T-2070",
+  "title": "Goods receipt failing in new plant 1538",
+  "description": "Our new Ludhiana plant 1538 went live. Goods receipts in MIGO fail with an error about the plant and company code.",
+  "reported_by": "HBOSE",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-11-30T11:04:39+05:30"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T-2092",
+  "title": "ZMM_EXTRACT_41 failed - memory issue on the server again?",
+  "description": "Job ZMM_EXTRACT_41 did not finish last night. The IT channel said there were memory problems on the application server, probably that. The downstream reports are empty this morning.",
+  "reported_by": "ANAIDU",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-23T08:43:15+05:30"
+}

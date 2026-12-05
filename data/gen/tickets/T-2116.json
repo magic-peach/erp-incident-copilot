@@ -1,0 +1,9 @@
+{
+  "id": "T-2116",
+  "title": "Sales orders for FG-805 have no price",
+  "description": "New sales orders for customer 220133, material FG-805 come out with no price and are incomplete.",
+  "reported_by": "VKHAN",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T15:07:34+05:30"
+}

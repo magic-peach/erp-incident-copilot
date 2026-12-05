@@ -1,0 +1,9 @@
+{
+  "id": "T-2065",
+  "title": "Number range error in 5885",
+  "description": "Posting vendor invoices in company code 5885 fails with a number range error since this morning.",
+  "reported_by": "DNAIDU",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T10:43:32+05:30"
+}

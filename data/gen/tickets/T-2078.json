@@ -1,0 +1,9 @@
+{
+  "id": "T-2078",
+  "title": "MIGO broken since the upgrade",
+  "description": "MIGO stopped working for me when I post goods movements with movement type 311. It must be a system bug from the weekend upgrade because nothing changed on my side.",
+  "reported_by": "SKAPOOR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-22T16:43:55+05:30"
+}

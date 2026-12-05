@@ -1,0 +1,9 @@
+{
+  "id": "T-2035",
+  "title": "Goods issue blocked for valuation class 3909",
+  "description": "Goods issues to cost centres fail for materials with valuation class 3909 with an account determination error.",
+  "reported_by": "ARAO",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T11:33:34+05:30"
+}

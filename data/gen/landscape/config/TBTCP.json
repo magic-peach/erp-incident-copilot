@@ -1,0 +1,242 @@
+{
+  "table": "TBTCP",
+  "description": "Background job step definitions",
+  "key": [
+    "JOBNAME",
+    "STEPCOUNT"
+  ],
+  "rows": [
+    {
+      "JOBNAME": "ZFI_PERIOD_CLOSE",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_PERIOD_CLOSE",
+      "VARIANT": "MEC_2026",
+      "AUTHCKNAM": "BATCH_FI",
+      "SCHEDULE": "last day of month 23:00"
+    },
+    {
+      "JOBNAME": "ZSD_BILLING_DAILY",
+      "STEPCOUNT": "1",
+      "PROGNAME": "SDBILLDL",
+      "VARIANT": "DAILY_1000",
+      "AUTHCKNAM": "JSMITH",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZMM_STOCK_REPORT",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_STOCK_REPORT",
+      "VARIANT": "ALL_PLANTS",
+      "AUTHCKNAM": "BATCH_MM",
+      "SCHEDULE": "daily 03:00"
+    },
+    {
+      "JOBNAME": "ZMM_MRP_NIGHTLY",
+      "STEPCOUNT": "1",
+      "PROGNAME": "RMMRP000",
+      "VARIANT": "NIGHTLY",
+      "AUTHCKNAM": "BATCH_MM",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "SAP_REORG_SPOOL",
+      "STEPCOUNT": "1",
+      "PROGNAME": "RSPO1041",
+      "VARIANT": "",
+      "AUTHCKNAM": "BASIS01",
+      "SCHEDULE": "weekly Sun 04:00 (inactive)"
+    },
+    {
+      "JOBNAME": "ZHR_PAYROLL_SIM",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZHR_PAYROLL_SIM",
+      "VARIANT": "NOV26",
+      "AUTHCKNAM": "BATCH_HR",
+      "SCHEDULE": "on request"
+    },
+    {
+      "JOBNAME": "F110-20261201-1000",
+      "STEPCOUNT": "1",
+      "PROGNAME": "SAPF110S",
+      "VARIANT": "",
+      "AUTHCKNAM": "AFERNANDES",
+      "SCHEDULE": "once"
+    },
+    {
+      "JOBNAME": "ZSD_BATCH_46",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZSD_BATCH_46",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_HR89",
+      "SCHEDULE": "hourly"
+    },
+    {
+      "JOBNAME": "ZWM_SETTLE_57",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZWM_SETTLE_57",
+      "VARIANT": "MEC_2026",
+      "AUTHCKNAM": "BATCH_HR22",
+      "SCHEDULE": "monthly"
+    },
+    {
+      "JOBNAME": "ZMM_SETTLE_37",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_SETTLE_37",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_QM93",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "ZWM_RECON_34",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZWM_RECON_34",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_FI50",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "ZCO_CLOSE_84",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZCO_CLOSE_84",
+      "VARIANT": "RUN_2026",
+      "AUTHCKNAM": "BATCH_WM49",
+      "SCHEDULE": "monthly"
+    },
+    {
+      "JOBNAME": "ZPP_INTERFACE_16",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZPP_INTERFACE_16",
+      "VARIANT": "STANDARD",
+      "AUTHCKNAM": "SPILLAI",
+      "SCHEDULE": "daily 03:30"
+    },
+    {
+      "JOBNAME": "ZHR_POSTING_85",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZHR_POSTING_85",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_SD80",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "ZFI_PACK_81",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_PACK_81",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_PP98",
+      "SCHEDULE": "hourly"
+    },
+    {
+      "JOBNAME": "ZQM_LOG_15",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZQM_LOG_15",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_SD98",
+      "SCHEDULE": "hourly"
+    },
+    {
+      "JOBNAME": "ZHR_EXTRACT_18",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZHR_EXTRACT_18",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_FI42",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "ZMM_REVAL_58",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_REVAL_58",
+      "VARIANT": "RUN_2026",
+      "AUTHCKNAM": "BATCH_CO73",
+      "SCHEDULE": "monthly"
+    },
+    {
+      "JOBNAME": "ZMM_SHIP_55",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_SHIP_55",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_SD81",
+      "SCHEDULE": "hourly"
+    },
+    {
+      "JOBNAME": "ZMM_INTERFACE_80",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_INTERFACE_80",
+      "VARIANT": "STANDARD",
+      "AUTHCKNAM": "JSHARMA",
+      "SCHEDULE": "daily 03:30"
+    },
+    {
+      "JOBNAME": "ZQM_REVAL_29",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZQM_REVAL_29",
+      "VARIANT": "YEC_2026",
+      "AUTHCKNAM": "BATCH_PP66",
+      "SCHEDULE": "monthly"
+    },
+    {
+      "JOBNAME": "ZQM_EXP_10",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZQM_EXP_10",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_PP90",
+      "SCHEDULE": "hourly"
+    },
+    {
+      "JOBNAME": "ZHR_CLEARING_35",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZHR_CLEARING_35",
+      "VARIANT": "STANDARD",
+      "AUTHCKNAM": "KVERMA",
+      "SCHEDULE": "daily 03:30"
+    },
+    {
+      "JOBNAME": "ZFI_INTERFACE_10",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_INTERFACE_10",
+      "VARIANT": "STANDARD",
+      "AUTHCKNAM": "HDUTTA",
+      "SCHEDULE": "daily 03:30"
+    },
+    {
+      "JOBNAME": "ZWM_DUNNING_90",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZWM_DUNNING_90",
+      "VARIANT": "STANDARD",
+      "AUTHCKNAM": "KDESAI",
+      "SCHEDULE": "daily 03:30"
+    },
+    {
+      "JOBNAME": "ZMM_EXTRACT_41",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_EXTRACT_41",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_PP79",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "ZSD_DUNNING_21",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZSD_DUNNING_21",
+      "VARIANT": "STANDARD",
+      "AUTHCKNAM": "PNAIDU",
+      "SCHEDULE": "daily 03:30"
+    },
+    {
+      "JOBNAME": "ZFI_POSTING_11",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_POSTING_11",
+      "VARIANT": "DEFAULT",
+      "AUTHCKNAM": "BATCH_MM9",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "ZQM_CLOSE_20",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZQM_CLOSE_20",
+      "VARIANT": "RUN_2026",
+      "AUTHCKNAM": "BATCH_SD24",
+      "SCHEDULE": "monthly"
+    }
+  ]
+}

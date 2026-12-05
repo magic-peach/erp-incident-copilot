@@ -1,0 +1,364 @@
+{
+  "description": "Last failed authorization check per user (SU53 snapshots)",
+  "entries": [
+    {
+      "user": "MPATEL",
+      "timestamp": "2026-11-30T10:08:41",
+      "tcode": "ME29N",
+      "object": "M_EINK_FRG",
+      "checked": {
+        "FRGGR": "01",
+        "FRGCO": "02"
+      },
+      "rc": 4
+    },
+    {
+      "user": "RKUMAR",
+      "timestamp": "2026-11-27T15:31:02",
+      "tcode": "FK10N",
+      "object": "F_BKPF_BUK",
+      "checked": {
+        "BUKRS": "2000",
+        "ACTVT": "03"
+      },
+      "rc": 4
+    },
+    {
+      "user": "SGUPTA",
+      "timestamp": "2026-12-03T09:11:55",
+      "tcode": "VA01",
+      "object": "V_VBAK_AAT",
+      "checked": {
+        "AUART": "ZOR",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "LWONG",
+      "timestamp": "2026-12-01T12:58:20",
+      "tcode": "MIGO",
+      "object": "M_MSEG_BWA",
+      "checked": {
+        "BWART": "311",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "ANAIR",
+      "timestamp": "2026-11-30T16:22:10",
+      "tcode": "S_ALR_87013611",
+      "object": "K_CCA",
+      "checked": {
+        "KOKRS": "2000",
+        "CO_ACTION": "0003"
+      },
+      "rc": 4
+    },
+    {
+      "user": "HSCHULZ",
+      "timestamp": "2026-11-12T09:01:33",
+      "tcode": "MB52",
+      "object": "M_MSEG_WWA",
+      "checked": {
+        "WERKS": "2100",
+        "ACTVT": "03"
+      },
+      "rc": 4
+    },
+    {
+      "user": "KMEHTA",
+      "timestamp": "2026-11-18T14:44:02",
+      "tcode": "VK11",
+      "object": "V_KONH_VKS",
+      "checked": {
+        "KSCHL": "PR00",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "GSETHI",
+      "timestamp": "2026-12-02T15:13:01",
+      "tcode": "FB60",
+      "object": "F_BKPF_BUK",
+      "checked": {
+        "BUKRS": "2200",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "PMENON",
+      "timestamp": "2026-12-02T05:49:28",
+      "tcode": "FB60",
+      "object": "F_BKPF_BUK",
+      "checked": {
+        "BUKRS": "3200",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "GIYER",
+      "timestamp": "2026-11-30T14:10:43",
+      "tcode": "ME21N",
+      "object": "M_BEST_WRK",
+      "checked": {
+        "WERKS": "1410",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "MDAS",
+      "timestamp": "2026-11-30T16:34:01",
+      "tcode": "MIGO",
+      "object": "M_MSEG_BWA",
+      "checked": {
+        "BWART": "261",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "DBOSE",
+      "timestamp": "2026-11-28T16:37:01",
+      "tcode": "SU01",
+      "object": "S_USER_GRP",
+      "checked": {
+        "CLASS": "SUPER"
+      },
+      "rc": 4
+    },
+    {
+      "user": "LSETHI",
+      "timestamp": "2026-12-02T06:32:34",
+      "tcode": "VA01",
+      "object": "V_VBAK_AAT",
+      "checked": {
+        "AUART": "ZSO",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "VSINGH",
+      "timestamp": "2026-11-25T06:16:00",
+      "tcode": "FK02",
+      "object": "F_LFA1_BUK",
+      "checked": {
+        "BUKRS": "2300",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "VDUTTA",
+      "timestamp": "2026-11-24T18:51:02",
+      "tcode": "VA01",
+      "object": "V_VBAK_AAT",
+      "checked": {
+        "AUART": "ZRE",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "DDAS",
+      "timestamp": "2026-11-22T19:08:02",
+      "tcode": "SU01",
+      "object": "S_USER_GRP",
+      "checked": {
+        "CLASS": "SUPER"
+      },
+      "rc": 4
+    },
+    {
+      "user": "SDUTTA",
+      "timestamp": "2026-12-03T17:38:25",
+      "tcode": "ME21N",
+      "object": "M_BEST_WRK",
+      "checked": {
+        "WERKS": "1420",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "AKHAN",
+      "timestamp": "2026-11-25T14:46:18",
+      "tcode": "FK02",
+      "object": "F_LFA1_BUK",
+      "checked": {
+        "BUKRS": "3300",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "NDUTTA",
+      "timestamp": "2026-11-30T10:50:15",
+      "tcode": "ME21N",
+      "object": "M_BEST_WRK",
+      "checked": {
+        "WERKS": "1310",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "GSINGH",
+      "timestamp": "2026-11-29T09:41:17",
+      "tcode": "ME21N",
+      "object": "M_BEST_WRK",
+      "checked": {
+        "WERKS": "1420",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "SKAPOOR",
+      "timestamp": "2026-11-22T16:32:55",
+      "tcode": "MIGO",
+      "object": "M_MSEG_BWA",
+      "checked": {
+        "BWART": "311",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "LRAO",
+      "timestamp": "2026-11-20T16:43:55",
+      "tcode": "SU01",
+      "object": "S_USER_GRP",
+      "checked": {
+        "CLASS": "SUPER"
+      },
+      "rc": 4
+    },
+    {
+      "user": "TKHAN",
+      "timestamp": "2026-11-30T17:09:06",
+      "tcode": "VA01",
+      "object": "V_VBAK_AAT",
+      "checked": {
+        "AUART": "ZEX",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "SMALIK",
+      "timestamp": "2026-11-22T15:20:04",
+      "tcode": "FK02",
+      "object": "F_LFA1_BUK",
+      "checked": {
+        "BUKRS": "2300",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "GMALIK",
+      "timestamp": "2026-11-24T08:47:50",
+      "tcode": "MM02",
+      "object": "M_MATE_WRK",
+      "checked": {
+        "WERKS": "1340",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "VREDDY",
+      "timestamp": "2026-11-28T17:00:46",
+      "tcode": "MM02",
+      "object": "M_MATE_WRK",
+      "checked": {
+        "WERKS": "1340",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "ADUTTA",
+      "timestamp": "2026-11-22T16:02:40",
+      "tcode": "VF01",
+      "object": "V_VBRK_FKA",
+      "checked": {
+        "FKART": "ZRK",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "VBOSE",
+      "timestamp": "2026-12-03T18:51:19",
+      "tcode": "FB60",
+      "object": "F_BKPF_BUK",
+      "checked": {
+        "BUKRS": "2100",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "KSHARMA",
+      "timestamp": "2026-11-24T13:19:11",
+      "tcode": "MIGO",
+      "object": "M_MSEG_BWA",
+      "checked": {
+        "BWART": "201",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "GVERMA",
+      "timestamp": "2026-11-30T12:06:42",
+      "tcode": "MM02",
+      "object": "M_MATE_WRK",
+      "checked": {
+        "WERKS": "1430",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "DVERMA",
+      "timestamp": "2026-11-24T09:11:09",
+      "tcode": "MM02",
+      "object": "M_MATE_WRK",
+      "checked": {
+        "WERKS": "1440",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    },
+    {
+      "user": "PVERMA",
+      "timestamp": "2026-11-22T09:14:09",
+      "tcode": "SU01",
+      "object": "S_USER_GRP",
+      "checked": {
+        "CLASS": "SUPER"
+      },
+      "rc": 4
+    },
+    {
+      "user": "NRAO",
+      "timestamp": "2026-11-30T13:55:11",
+      "tcode": "FB60",
+      "object": "F_BKPF_BUK",
+      "checked": {
+        "BUKRS": "3200",
+        "ACTVT": "01"
+      },
+      "rc": 4
+    }
+  ]
+}

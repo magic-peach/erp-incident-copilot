@@ -1,0 +1,24 @@
+{
+  "table": "T003",
+  "description": "Document types and number range assignment",
+  "key": [
+    "BLART"
+  ],
+  "rows": [
+    {
+      "BLART": "KR",
+      "LTEXT": "Vendor invoice",
+      "NUMKR": "51"
+    },
+    {
+      "BLART": "SA",
+      "LTEXT": "G/L account document",
+      "NUMKR": "01"
+    },
+    {
+      "BLART": "DR",
+      "LTEXT": "Customer invoice",
+      "NUMKR": "18"
+    }
+  ]
+}

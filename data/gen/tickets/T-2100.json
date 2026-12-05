@@ -1,0 +1,9 @@
+{
+  "id": "T-2100",
+  "title": "New PROACT interface not working",
+  "description": "We set up PROACT with customer 324872 this week, but every IDoc fails (e.g. 6019).",
+  "reported_by": "RGHOSH",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-26T18:02:17+05:30"
+}

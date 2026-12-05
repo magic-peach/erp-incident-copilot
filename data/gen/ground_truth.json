@@ -1,0 +1,3010 @@
+{
+  "_note": "Synthetic labels for the generated dev/test tickets. Only eval/ may read this file.",
+  "seed": 20261205,
+  "tickets": {
+    "T-2001": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_186693,SNDPRT=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "VEND_186693",
+            "SNDPRT": "LI",
+            "MESTYP": "INVOIC"
+          },
+          "field": "EVCODE",
+          "old": "INVL",
+          "new": "INVF"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_wrong_process_code",
+      "key_evidence": [
+        "config:EDP21/MESTYP=INVOIC,SNDPRN=VEND_186693,SNDPRT=LI",
+        "config:CDHDR/CHANGENR=0000780001",
+        "config:E070/TRKORR=DEVK901001",
+        "idoc:0000000000006001/EDIDC",
+        "idoc:0000000000006001/EDIDS#1",
+        "idoc:0000000000006001/EDIDS#2"
+      ]
+    },
+    "T-2002": {
+      "root_cause_category": "config",
+      "root_cause_object": "T030/BKLAS=3605,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T030",
+          "key": {
+            "KTOPL": "INT",
+            "KTOSL": "GBB",
+            "BWMOD": "0001",
+            "KOMOK": "VBR",
+            "BKLAS": "3605"
+          },
+          "values": {
+            "KONTS": "400199"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_account_determination",
+      "key_evidence": [
+        "config:T030/BKLAS=3605,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB#absent",
+        "config:CDHDR/CHANGENR=0000780002",
+        "config:E070/TRKORR=DEVK901002",
+        "log:SM21/2026-12-02#L32"
+      ]
+    },
+    "T-2003": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=SF-9899,WERKS=1100",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "SF-9899",
+            "WERKS": "1100"
+          },
+          "values": {
+            "DISMM": "VB",
+            "BESKZ": "E",
+            "BKLAS": "3001",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_plant_extension",
+      "key_evidence": [
+        "md:MARC/MATNR=SF-9899,WERKS=1100#absent",
+        "log:SM21/2026-12-01#L17"
+      ]
+    },
+    "T-2004": {
+      "root_cause_category": "job",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=ZBATCH_NR,SUBOBJECT=,TOYEAR=9999",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "ZBATCH_NR",
+            "SUBOBJECT": "",
+            "NRRANGENR": "01",
+            "TOYEAR": "9999"
+          },
+          "field": "TONUMBER",
+          "old": "99999",
+          "new": "9999999"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_number_range",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=01,OBJECT=ZBATCH_NR,SUBOBJECT=,TOYEAR=9999",
+        "dump:ST22/20261129160500-BATCH_HR89",
+        "config:CDHDR/CHANGENR=0000780003",
+        "log:SM37/ZSD_BATCH_46/2026-11-29#L2"
+      ]
+    },
+    "T-2005": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=105283",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFB1",
+          "key": {
+            "LIFNR": "105283",
+            "BUKRS": "1000"
+          },
+          "field": "ZAHLS",
+          "old": "A",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_payment_block",
+      "key_evidence": [
+        "md:LFB1/BUKRS=1000,LIFNR=105283",
+        "config:CDHDR/CHANGENR=0000780004",
+        "log:SM37/F110-20261125-1000/2026-11-25#L2"
+      ]
+    },
+    "T-2006": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFA1/LIFNR=110765",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFA1",
+          "key": {
+            "LIFNR": "110765"
+          },
+          "field": "SPERR",
+          "old": "X",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_central_block",
+      "key_evidence": [
+        "md:LFA1/LIFNR=110765",
+        "config:CDHDR/CHANGENR=0000780006",
+        "log:SM21/2026-11-28#L10"
+      ]
+    },
+    "T-2007": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_AP_57,FIELD=BUKRS,OBJECT=F_BKPF_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_AP_57",
+          "object": "F_BKPF_BUK",
+          "field": "BUKRS",
+          "value": "2200"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/GSETHI/2026-12-02T15:13:01",
+        "auth:AGR_1251/AGR_NAME=Z_FI_AP_57,FIELD=BUKRS,OBJECT=F_BKPF_BUK"
+      ]
+    },
+    "T-2008": {
+      "root_cause_category": "job",
+      "root_cause_object": "VARID/REPORT=ZWM_SETTLE_57,VARIANT=MEC_2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "VARID",
+          "key": {
+            "REPORT": "ZWM_SETTLE_57",
+            "VARIANT": "MEC_2026"
+          },
+          "values": {
+            "ENAME": "HJOSHI",
+            "AEDAT": "20260112",
+            "VALUES": {
+              "P_BUKRS": "1000",
+              "P_GJAHR": "2026",
+              "P_TEST": ""
+            }
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_missing_variant",
+      "key_evidence": [
+        "config:VARID/REPORT=ZWM_SETTLE_57,VARIANT=MEC_2026#absent",
+        "log:SM37/ZWM_SETTLE_57/2026-11-26#L2",
+        "config:CDHDR/CHANGENR=0000780007"
+      ]
+    },
+    "T-2009": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=SF-8070,WERKS=1100",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "SF-8070",
+            "WERKS": "1100"
+          },
+          "values": {
+            "DISMM": "VB",
+            "BESKZ": "E",
+            "BKLAS": "7920",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_plant_extension",
+      "key_evidence": [
+        "md:MARC/MATNR=SF-8070,WERKS=1100#absent",
+        "log:SM21/2026-12-03#L30"
+      ]
+    },
+    "T-2010": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=106492",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFB1",
+          "key": {
+            "LIFNR": "106492",
+            "BUKRS": "1000"
+          },
+          "field": "ZAHLS",
+          "old": "A",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_payment_block",
+      "key_evidence": [
+        "md:LFB1/BUKRS=1000,LIFNR=106492",
+        "config:CDHDR/CHANGENR=0000780008",
+        "log:SM37/F110-20261129-1000/2026-11-29#L2"
+      ]
+    },
+    "T-2011": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_AP_23,FIELD=BUKRS,OBJECT=F_BKPF_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_AP_23",
+          "object": "F_BKPF_BUK",
+          "field": "BUKRS",
+          "value": "3200"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/PMENON/2026-12-02T05:49:28",
+        "auth:AGR_1251/AGR_NAME=Z_FI_AP_23,FIELD=BUKRS,OBJECT=F_BKPF_BUK"
+      ]
+    },
+    "T-2012": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_127620,SNDPRT=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "VEND_127620",
+            "SNDPRT": "LI",
+            "MESTYP": "INVOIC"
+          },
+          "field": "EVCODE",
+          "old": "INVL",
+          "new": "INVF"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_wrong_process_code",
+      "key_evidence": [
+        "config:EDP21/MESTYP=INVOIC,SNDPRN=VEND_127620,SNDPRT=LI",
+        "config:CDHDR/CHANGENR=0000780010",
+        "config:E070/TRKORR=DEVK901003",
+        "idoc:0000000000006002/EDIDC",
+        "idoc:0000000000006002/EDIDS#1",
+        "idoc:0000000000006002/EDIDS#2"
+      ]
+    },
+    "T-2013": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_QM93",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_QM93"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_locked_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=BATCH_QM93",
+        "log:SM37/ZMM_SETTLE_37/2026-11-26#L2",
+        "log:SM21/2026-11-26#L2",
+        "config:CDHDR/CHANGENR=0000780011"
+      ]
+    },
+    "T-2014": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDIMSG/IDOCTYP=PROACT02,MESTYP=INVRPT",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDIMSG",
+          "key": {
+            "MESTYP": "INVRPT",
+            "IDOCTYP": "PROACT02"
+          },
+          "values": {
+            "RELEASED": "740"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_message_type",
+      "key_evidence": [
+        "config:EDIMSG/IDOCTYP=PROACT02,MESTYP=INVRPT#absent",
+        "idoc:0000000000006003/EDIDC",
+        "idoc:0000000000006003/EDIDS#1",
+        "idoc:0000000000006003/EDIDS#2"
+      ]
+    },
+    "T-2015": {
+      "root_cause_category": "config",
+      "root_cause_object": "NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5771,TOYEAR=2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "RF_BELEG",
+            "SUBOBJECT": "5771",
+            "NRRANGENR": "51",
+            "TOYEAR": "2026"
+          },
+          "values": {
+            "FROMNUMBER": "5100000000",
+            "TONUMBER": "5199999999",
+            "NRLEVEL": "5100000000"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_number_range_year",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5771,TOYEAR=2026#absent",
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5771,TOYEAR=2025",
+        "log:SM21/2026-11-28#L7"
+      ]
+    },
+    "T-2016": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=SF-2261,WERKS=1000",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "SF-2261",
+            "WERKS": "1000"
+          },
+          "values": {
+            "DISMM": "VB",
+            "BESKZ": "E",
+            "BKLAS": "3000",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_plant_extension",
+      "key_evidence": [
+        "md:MARC/MATNR=SF-2261,WERKS=1000#absent",
+        "log:SM21/2026-11-23#L14"
+      ]
+    },
+    "T-2017": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDIMSG/IDOCTYP=SHPCON06,MESTYP=SHPCON",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDIMSG",
+          "key": {
+            "MESTYP": "SHPCON",
+            "IDOCTYP": "SHPCON06"
+          },
+          "values": {
+            "RELEASED": "740"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_message_type",
+      "key_evidence": [
+        "config:EDIMSG/IDOCTYP=SHPCON06,MESTYP=SHPCON#absent",
+        "idoc:0000000000006004/EDIDC",
+        "idoc:0000000000006004/EDIDS#1",
+        "idoc:0000000000006004/EDIDS#2"
+      ]
+    },
+    "T-2018": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_FI50",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_FI50"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "job_locked_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=BATCH_FI50",
+        "log:SM37/ZWM_RECON_34/2026-11-30#L2",
+        "log:SM21/2026-11-30#L8",
+        "config:CDHDR/CHANGENR=0000780012"
+      ]
+    },
+    "T-2019": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=RM-8650,WERKS=1100",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "RM-8650",
+            "WERKS": "1100"
+          },
+          "values": {
+            "DISMM": "VB",
+            "BESKZ": "F",
+            "BKLAS": "3001",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_plant_extension",
+      "key_evidence": [
+        "md:MARC/MATNR=RM-8650,WERKS=1100#absent",
+        "log:SM21/2026-11-25#L33"
+      ]
+    },
+    "T-2020": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_business_question",
+      "key_evidence": []
+    },
+    "T-2021": {
+      "root_cause_category": "config",
+      "root_cause_object": "T007A/KALSM=TAXINN,MWSKZ=P8",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T007A",
+          "key": {
+            "KALSM": "TAXINN",
+            "MWSKZ": "P8"
+          },
+          "values": {
+            "TEXT1": "GST 5%"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "cfg_tax_code",
+      "key_evidence": [
+        "config:T007A/KALSM=TAXINN,MWSKZ=P8#absent",
+        "config:E070/TRKORR=DEVK901004",
+        "log:SM21/2026-11-29#L27"
+      ]
+    },
+    "T-2022": {
+      "root_cause_category": "job",
+      "root_cause_object": "VARID/REPORT=ZCO_CLOSE_84,VARIANT=RUN_2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "VARID",
+          "key": {
+            "REPORT": "ZCO_CLOSE_84",
+            "VARIANT": "RUN_2026"
+          },
+          "values": {
+            "ENAME": "KJOSHI",
+            "AEDAT": "20260112",
+            "VALUES": {
+              "P_BUKRS": "1000",
+              "P_GJAHR": "2026",
+              "P_TEST": ""
+            }
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_missing_variant",
+      "key_evidence": [
+        "config:VARID/REPORT=ZCO_CLOSE_84,VARIANT=RUN_2026#absent",
+        "log:SM37/ZCO_CLOSE_84/2026-11-27#L2",
+        "config:CDHDR/CHANGENR=0000780013"
+      ]
+    },
+    "T-2023": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_BUY_65,FIELD=WERKS,OBJECT=M_BEST_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_BUY_65",
+          "object": "M_BEST_WRK",
+          "field": "WERKS",
+          "value": "1410"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/GIYER/2026-11-30T14:10:43",
+        "auth:AGR_1251/AGR_NAME=Z_MM_BUY_65,FIELD=WERKS,OBJECT=M_BEST_WRK"
+      ]
+    },
+    "T-2024": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_173925,SNDPRT=LI",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "VEND_173925",
+            "SNDPRT": "LI",
+            "MESTYP": "INVOIC"
+          },
+          "values": {
+            "SNDPFC": "LF",
+            "EVCODE": "INVL",
+            "INMOD": "1"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_missing_inbound",
+      "key_evidence": [
+        "config:EDP21/MESTYP=INVOIC,SNDPRN=VEND_173925,SNDPRT=LI#absent",
+        "idoc:0000000000006005/EDIDC",
+        "idoc:0000000000006005/EDIDS#1",
+        "idoc:0000000000006005/EDIDS#2"
+      ]
+    },
+    "T-2025": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=RM-1089,WERKS=1100",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "RM-1089",
+            "WERKS": "1100"
+          },
+          "values": {
+            "DISMM": "VB",
+            "BESKZ": "E",
+            "BKLAS": "3001",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_plant_extension",
+      "key_evidence": [
+        "md:MARC/MATNR=RM-1089,WERKS=1100#absent",
+        "log:SM21/2026-11-28#L24"
+      ]
+    },
+    "T-2026": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001K/BWKEY=1791",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T001K",
+          "key": {
+            "BWKEY": "1791"
+          },
+          "values": {
+            "BUKRS": "1000",
+            "BWMOD": "0001"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "cfg_valuation_area",
+      "key_evidence": [
+        "config:T001K/BWKEY=1791#absent",
+        "config:E070/TRKORR=DEVK901006",
+        "log:SM21/2026-12-03#L20"
+      ]
+    },
+    "T-2027": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=CUST_372347,PARTYP=KU",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDPP1",
+          "key": {
+            "PARNUM": "CUST_372347",
+            "PARTYP": "KU"
+          },
+          "field": "STATUS",
+          "old": "I",
+          "new": "A"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_partner_inactive",
+      "key_evidence": [
+        "config:EDPP1/PARNUM=CUST_372347,PARTYP=KU",
+        "config:CDHDR/CHANGENR=0000780014",
+        "idoc:0000000000006006/EDIDC",
+        "idoc:0000000000006006/EDIDS#1",
+        "idoc:0000000000006006/EDIDS#2"
+      ]
+    },
+    "T-2028": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001K/BWKEY=1783",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T001K",
+          "key": {
+            "BWKEY": "1783"
+          },
+          "values": {
+            "BUKRS": "1000",
+            "BWMOD": "0001"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_valuation_area",
+      "key_evidence": [
+        "config:T001K/BWKEY=1783#absent",
+        "config:E070/TRKORR=DEVK901008",
+        "log:SM21/2026-12-03#L9"
+      ]
+    },
+    "T-2029": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=SPILLAI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "SPILLAI"
+          },
+          "field": "GLTGB",
+          "old": "20261128",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "job_expired_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=SPILLAI",
+        "log:SM37/ZPP_INTERFACE_16/2026-11-30#L2",
+        "config:CDHDR/CHANGENR=0000780015"
+      ]
+    },
+    "T-2030": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_WM_OPS_57,FIELD=BWART,OBJECT=M_MSEG_BWA",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_WM_OPS_57",
+          "object": "M_MSEG_BWA",
+          "field": "BWART",
+          "value": "261"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/MDAS/2026-11-30T16:34:01",
+        "auth:AGR_1251/AGR_NAME=Z_WM_OPS_57,FIELD=BWART,OBJECT=M_MSEG_BWA"
+      ]
+    },
+    "T-2031": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_SD_ORD_57,FIELD=AUART,OBJECT=V_VBAK_AAT",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_SD_ORD_57",
+          "object": "V_VBAK_AAT",
+          "field": "AUART",
+          "value": "ZSO"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/LSETHI/2026-12-02T06:32:34",
+        "auth:AGR_1251/AGR_NAME=Z_SD_ORD_57,FIELD=AUART,OBJECT=V_VBAK_AAT"
+      ]
+    },
+    "T-2032": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFA1/LIFNR=111217",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFA1",
+          "key": {
+            "LIFNR": "111217"
+          },
+          "field": "SPERR",
+          "old": "X",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_central_block",
+      "key_evidence": [
+        "md:LFA1/LIFNR=111217",
+        "config:CDHDR/CHANGENR=0000780016",
+        "log:SM21/2026-11-24#L36"
+      ]
+    },
+    "T-2033": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_business_question",
+      "key_evidence": []
+    },
+    "T-2034": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_MDM_89,FIELD=BUKRS,OBJECT=F_LFA1_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_MDM_89",
+          "object": "F_LFA1_BUK",
+          "field": "BUKRS",
+          "value": "2300"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/VSINGH/2026-11-25T06:16:00",
+        "auth:AGR_1251/AGR_NAME=Z_FI_MDM_89,FIELD=BUKRS,OBJECT=F_LFA1_BUK"
+      ]
+    },
+    "T-2035": {
+      "root_cause_category": "config",
+      "root_cause_object": "T030/BKLAS=3909,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T030",
+          "key": {
+            "KTOPL": "INT",
+            "KTOSL": "GBB",
+            "BWMOD": "0001",
+            "KOMOK": "VBR",
+            "BKLAS": "3909"
+          },
+          "values": {
+            "KONTS": "400549"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_account_determination",
+      "key_evidence": [
+        "config:T030/BKLAS=3909,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB#absent",
+        "config:CDHDR/CHANGENR=0000780017",
+        "config:E070/TRKORR=DEVK901010",
+        "log:SM21/2026-11-27#L24"
+      ]
+    },
+    "T-2036": {
+      "root_cause_category": "config",
+      "root_cause_object": "T007A/KALSM=TAXINN,MWSKZ=W4",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T007A",
+          "key": {
+            "KALSM": "TAXINN",
+            "MWSKZ": "W4"
+          },
+          "values": {
+            "TEXT1": "GST 5%"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_tax_code",
+      "key_evidence": [
+        "config:T007A/KALSM=TAXINN,MWSKZ=W4#absent",
+        "config:E070/TRKORR=DEVK901011",
+        "log:SM21/2026-12-03#L22"
+      ]
+    },
+    "T-2037": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_SD80",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_SD80"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "job_locked_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=BATCH_SD80",
+        "log:SM37/ZHR_POSTING_85/2026-11-24#L2",
+        "log:SM21/2026-11-24#L6",
+        "config:CDHDR/CHANGENR=0000780018"
+      ]
+    },
+    "T-2038": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_performance",
+      "key_evidence": []
+    },
+    "T-2039": {
+      "root_cause_category": "job",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=ZPACK_NUM,SUBOBJECT=,TOYEAR=9999",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "ZPACK_NUM",
+            "SUBOBJECT": "",
+            "NRRANGENR": "01",
+            "TOYEAR": "9999"
+          },
+          "field": "TONUMBER",
+          "old": "49999",
+          "new": "9999999"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "job_number_range",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=01,OBJECT=ZPACK_NUM,SUBOBJECT=,TOYEAR=9999",
+        "dump:ST22/20261125110500-BATCH_PP98",
+        "config:CDHDR/CHANGENR=0000780019",
+        "log:SM37/ZFI_PACK_81/2026-11-25#L2"
+      ]
+    },
+    "T-2040": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_SD_ORD_98,FIELD=AUART,OBJECT=V_VBAK_AAT",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_SD_ORD_98",
+          "object": "V_VBAK_AAT",
+          "field": "AUART",
+          "value": "ZRE"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/VDUTTA/2026-11-24T18:51:02",
+        "auth:AGR_1251/AGR_NAME=Z_SD_ORD_98,FIELD=AUART,OBJECT=V_VBAK_AAT"
+      ]
+    },
+    "T-2041": {
+      "root_cause_category": "job",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=ZLOG_NUM,SUBOBJECT=,TOYEAR=9999",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "ZLOG_NUM",
+            "SUBOBJECT": "",
+            "NRRANGENR": "01",
+            "TOYEAR": "9999"
+          },
+          "field": "TONUMBER",
+          "old": "49999",
+          "new": "9999999"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_number_range",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=01,OBJECT=ZLOG_NUM,SUBOBJECT=,TOYEAR=9999",
+        "dump:ST22/20261202100500-BATCH_SD98",
+        "config:CDHDR/CHANGENR=0000780020",
+        "log:SM37/ZQM_LOG_15/2026-12-02#L2"
+      ]
+    },
+    "T-2042": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=CUST_330504,PARTYP=KU",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDPP1",
+          "key": {
+            "PARNUM": "CUST_330504",
+            "PARTYP": "KU"
+          },
+          "field": "STATUS",
+          "old": "I",
+          "new": "A"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_partner_inactive",
+      "key_evidence": [
+        "config:EDPP1/PARNUM=CUST_330504,PARTYP=KU",
+        "config:CDHDR/CHANGENR=0000780021",
+        "idoc:0000000000006007/EDIDC",
+        "idoc:0000000000006007/EDIDS#1",
+        "idoc:0000000000006007/EDIDS#2"
+      ]
+    },
+    "T-2043": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_no_trace",
+      "key_evidence": []
+    },
+    "T-2044": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDIMSG/IDOCTYP=DELFOR02,MESTYP=DELINS",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDIMSG",
+          "key": {
+            "MESTYP": "DELINS",
+            "IDOCTYP": "DELFOR02"
+          },
+          "values": {
+            "RELEASED": "740"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_message_type",
+      "key_evidence": [
+        "config:EDIMSG/IDOCTYP=DELFOR02,MESTYP=DELINS#absent",
+        "idoc:0000000000006008/EDIDC",
+        "idoc:0000000000006008/EDIDS#1",
+        "idoc:0000000000006008/EDIDS#2"
+      ]
+    },
+    "T-2045": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_FI42",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_FI42"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_locked_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=BATCH_FI42",
+        "log:SM37/ZHR_EXTRACT_18/2026-11-24#L2",
+        "log:SM21/2026-11-24#L5",
+        "config:CDHDR/CHANGENR=0000780022"
+      ]
+    },
+    "T-2046": {
+      "root_cause_category": "config",
+      "root_cause_object": "T030/BKLAS=3214,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T030",
+          "key": {
+            "KTOPL": "INT",
+            "KTOSL": "GBB",
+            "BWMOD": "0001",
+            "KOMOK": "VBR",
+            "BKLAS": "3214"
+          },
+          "values": {
+            "KONTS": "400568"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_account_determination",
+      "key_evidence": [
+        "config:T030/BKLAS=3214,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB#absent",
+        "config:CDHDR/CHANGENR=0000780023",
+        "config:E070/TRKORR=DEVK901012",
+        "log:SM21/2026-12-02#L27"
+      ]
+    },
+    "T-2047": {
+      "root_cause_category": "job",
+      "root_cause_object": "VARID/REPORT=ZMM_REVAL_58,VARIANT=RUN_2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "VARID",
+          "key": {
+            "REPORT": "ZMM_REVAL_58",
+            "VARIANT": "RUN_2026"
+          },
+          "values": {
+            "ENAME": "VDESAI",
+            "AEDAT": "20260112",
+            "VALUES": {
+              "P_BUKRS": "1000",
+              "P_GJAHR": "2026",
+              "P_TEST": ""
+            }
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "job_missing_variant",
+      "key_evidence": [
+        "config:VARID/REPORT=ZMM_REVAL_58,VARIANT=RUN_2026#absent",
+        "log:SM37/ZMM_REVAL_58/2026-11-27#L2",
+        "config:CDHDR/CHANGENR=0000780024"
+      ]
+    },
+    "T-2048": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=ORDERS,SNDPRN=CUST_319752,SNDPRT=KU",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "CUST_319752",
+            "SNDPRT": "KU",
+            "MESTYP": "ORDERS"
+          },
+          "values": {
+            "SNDPFC": "SP",
+            "EVCODE": "ORDE",
+            "INMOD": "1"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_missing_inbound",
+      "key_evidence": [
+        "config:EDP21/MESTYP=ORDERS,SNDPRN=CUST_319752,SNDPRT=KU#absent",
+        "idoc:0000000000006009/EDIDC",
+        "idoc:0000000000006009/EDIDS#1",
+        "idoc:0000000000006009/EDIDS#2"
+      ]
+    },
+    "T-2049": {
+      "root_cause_category": "job",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=ZSHIP_NUM,SUBOBJECT=,TOYEAR=9999",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "ZSHIP_NUM",
+            "SUBOBJECT": "",
+            "NRRANGENR": "01",
+            "TOYEAR": "9999"
+          },
+          "field": "TONUMBER",
+          "old": "99999",
+          "new": "9999999"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_number_range",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=01,OBJECT=ZSHIP_NUM,SUBOBJECT=,TOYEAR=9999",
+        "dump:ST22/20261124130500-BATCH_SD81",
+        "config:CDHDR/CHANGENR=0000780025",
+        "log:SM37/ZMM_SHIP_55/2026-11-24#L2"
+      ]
+    },
+    "T-2050": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "KNVV/KUNNR=389201,SPART=00,VKORG=1000,VTWEG=10",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "KNVV",
+          "key": {
+            "KUNNR": "389201",
+            "VKORG": "1000",
+            "VTWEG": "10",
+            "SPART": "00"
+          },
+          "values": {
+            "KDGRP": "02",
+            "WAERS": "INR",
+            "ZTERM": "NT45"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_sales_area",
+      "key_evidence": [
+        "md:KNVV/KUNNR=389201,SPART=00,VKORG=1000,VTWEG=10#absent",
+        "log:SM21/2026-11-25#L16"
+      ]
+    },
+    "T-2051": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=JSHARMA",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "JSHARMA"
+          },
+          "field": "GLTGB",
+          "old": "20261128",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_expired_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=JSHARMA",
+        "log:SM37/ZMM_INTERFACE_80/2026-11-29#L2",
+        "config:CDHDR/CHANGENR=0000780026"
+      ]
+    },
+    "T-2052": {
+      "root_cause_category": "config",
+      "root_cause_object": "A305/KNUMH=0000049353",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "A305",
+          "key": {
+            "KNUMH": "0000049353"
+          },
+          "field": "DATBI",
+          "old": "20261129",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_pricing_validity",
+      "key_evidence": [
+        "config:A305/KNUMH=0000049353",
+        "config:CDHDR/CHANGENR=0000780027",
+        "log:SM21/2026-11-30#L19"
+      ]
+    },
+    "T-2053": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=ORDERS,SNDPRN=CUST_307978,SNDPRT=KU",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "CUST_307978",
+            "SNDPRT": "KU",
+            "MESTYP": "ORDERS"
+          },
+          "values": {
+            "SNDPFC": "SP",
+            "EVCODE": "ORDE",
+            "INMOD": "1"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_missing_inbound",
+      "key_evidence": [
+        "config:EDP21/MESTYP=ORDERS,SNDPRN=CUST_307978,SNDPRT=KU#absent",
+        "idoc:0000000000006010/EDIDC",
+        "idoc:0000000000006010/EDIDS#1",
+        "idoc:0000000000006010/EDIDS#2"
+      ]
+    },
+    "T-2054": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_performance",
+      "key_evidence": []
+    },
+    "T-2055": {
+      "root_cause_category": "config",
+      "root_cause_object": "T030/BKLAS=3705,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T030",
+          "key": {
+            "KTOPL": "INT",
+            "KTOSL": "GBB",
+            "BWMOD": "0001",
+            "KOMOK": "VBR",
+            "BKLAS": "3705"
+          },
+          "values": {
+            "KONTS": "400744"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_account_determination",
+      "key_evidence": [
+        "config:T030/BKLAS=3705,BWMOD=0001,KOMOK=VBR,KTOPL=INT,KTOSL=GBB#absent",
+        "config:CDHDR/CHANGENR=0000780028",
+        "config:E070/TRKORR=DEVK901013",
+        "log:SM21/2026-11-30#L37"
+      ]
+    },
+    "T-2056": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_133309,SNDPRT=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "VEND_133309",
+            "SNDPRT": "LI",
+            "MESTYP": "INVOIC"
+          },
+          "field": "EVCODE",
+          "old": "INV1",
+          "new": "INVF"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_wrong_process_code",
+      "key_evidence": [
+        "config:EDP21/MESTYP=INVOIC,SNDPRN=VEND_133309,SNDPRT=LI",
+        "config:CDHDR/CHANGENR=0000780029",
+        "config:E070/TRKORR=DEVK901014",
+        "idoc:0000000000006011/EDIDC",
+        "idoc:0000000000006011/EDIDS#1",
+        "idoc:0000000000006011/EDIDS#2"
+      ]
+    },
+    "T-2057": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=ORDERS,SNDPRN=CUST_307543,SNDPRT=KU",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "CUST_307543",
+            "SNDPRT": "KU",
+            "MESTYP": "ORDERS"
+          },
+          "values": {
+            "SNDPFC": "SP",
+            "EVCODE": "ORDE",
+            "INMOD": "1"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_missing_inbound",
+      "key_evidence": [
+        "config:EDP21/MESTYP=ORDERS,SNDPRN=CUST_307543,SNDPRT=KU#absent",
+        "idoc:0000000000006012/EDIDC",
+        "idoc:0000000000006012/EDIDS#1",
+        "idoc:0000000000006012/EDIDS#2"
+      ]
+    },
+    "T-2058": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_BUY_46,FIELD=WERKS,OBJECT=M_BEST_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_BUY_46",
+          "object": "M_BEST_WRK",
+          "field": "WERKS",
+          "value": "1420"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/SDUTTA/2026-12-03T17:38:25",
+        "auth:AGR_1251/AGR_NAME=Z_MM_BUY_46,FIELD=WERKS,OBJECT=M_BEST_WRK"
+      ]
+    },
+    "T-2059": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=RM-6432,WERKS=1200",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "RM-6432",
+            "WERKS": "1200"
+          },
+          "values": {
+            "DISMM": "PD",
+            "BESKZ": "E",
+            "BKLAS": "3000",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "md_plant_extension",
+      "key_evidence": [
+        "md:MARC/MATNR=RM-6432,WERKS=1200#absent",
+        "log:SM21/2026-12-01#L14"
+      ]
+    },
+    "T-2060": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_144288,SNDPRT=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "VEND_144288",
+            "SNDPRT": "LI",
+            "MESTYP": "INVOIC"
+          },
+          "field": "EVCODE",
+          "old": "INVX",
+          "new": "INVF"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_wrong_process_code",
+      "key_evidence": [
+        "config:EDP21/MESTYP=INVOIC,SNDPRN=VEND_144288,SNDPRT=LI",
+        "config:CDHDR/CHANGENR=0000780030",
+        "config:E070/TRKORR=DEVK901015",
+        "idoc:0000000000006013/EDIDC",
+        "idoc:0000000000006013/EDIDS#1",
+        "idoc:0000000000006013/EDIDS#2"
+      ]
+    },
+    "T-2061": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_performance",
+      "key_evidence": []
+    },
+    "T-2062": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_no_trace",
+      "key_evidence": []
+    },
+    "T-2063": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_MDM_96,FIELD=BUKRS,OBJECT=F_LFA1_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_MDM_96",
+          "object": "F_LFA1_BUK",
+          "field": "BUKRS",
+          "value": "3300"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/AKHAN/2026-11-25T14:46:18",
+        "auth:AGR_1251/AGR_NAME=Z_FI_MDM_96,FIELD=BUKRS,OBJECT=F_LFA1_BUK"
+      ]
+    },
+    "T-2064": {
+      "root_cause_category": "config",
+      "root_cause_object": "NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5476,TOYEAR=2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "RF_BELEG",
+            "SUBOBJECT": "5476",
+            "NRRANGENR": "51",
+            "TOYEAR": "2026"
+          },
+          "values": {
+            "FROMNUMBER": "5100000000",
+            "TONUMBER": "5199999999",
+            "NRLEVEL": "5100000000"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_number_range_year",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5476,TOYEAR=2026#absent",
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5476,TOYEAR=2025",
+        "log:SM21/2026-11-25#L28"
+      ]
+    },
+    "T-2065": {
+      "root_cause_category": "config",
+      "root_cause_object": "NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5885,TOYEAR=2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "RF_BELEG",
+            "SUBOBJECT": "5885",
+            "NRRANGENR": "51",
+            "TOYEAR": "2026"
+          },
+          "values": {
+            "FROMNUMBER": "5100000000",
+            "TONUMBER": "5199999999",
+            "NRLEVEL": "5100000000"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_number_range_year",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5885,TOYEAR=2026#absent",
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5885,TOYEAR=2025",
+        "log:SM21/2026-11-27#L19"
+      ]
+    },
+    "T-2066": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_BUY_14,FIELD=WERKS,OBJECT=M_BEST_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_BUY_14",
+          "object": "M_BEST_WRK",
+          "field": "WERKS",
+          "value": "1310"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/NDUTTA/2026-11-30T10:50:15",
+        "auth:AGR_1251/AGR_NAME=Z_MM_BUY_14,FIELD=WERKS,OBJECT=M_BEST_WRK"
+      ]
+    },
+    "T-2067": {
+      "root_cause_category": "config",
+      "root_cause_object": "T007A/KALSM=TAXINN,MWSKZ=J1",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T007A",
+          "key": {
+            "KALSM": "TAXINN",
+            "MWSKZ": "J1"
+          },
+          "values": {
+            "TEXT1": "GST 5%"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_tax_code",
+      "key_evidence": [
+        "config:T007A/KALSM=TAXINN,MWSKZ=J1#absent",
+        "config:E070/TRKORR=DEVK901016",
+        "log:SM21/2026-11-25#L24"
+      ]
+    },
+    "T-2068": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=103195",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFB1",
+          "key": {
+            "LIFNR": "103195",
+            "BUKRS": "1000"
+          },
+          "field": "ZAHLS",
+          "old": "A",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_payment_block",
+      "key_evidence": [
+        "md:LFB1/BUKRS=1000,LIFNR=103195",
+        "config:CDHDR/CHANGENR=0000780031",
+        "log:SM37/F110-20261129-1000/2026-11-29#L5"
+      ]
+    },
+    "T-2069": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "KNVV/KUNNR=320987,SPART=00,VKORG=1000,VTWEG=10",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "KNVV",
+          "key": {
+            "KUNNR": "320987",
+            "VKORG": "1000",
+            "VTWEG": "10",
+            "SPART": "00"
+          },
+          "values": {
+            "KDGRP": "02",
+            "WAERS": "INR",
+            "ZTERM": "NT45"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_sales_area",
+      "key_evidence": [
+        "md:KNVV/KUNNR=320987,SPART=00,VKORG=1000,VTWEG=10#absent",
+        "log:SM21/2026-11-23#L13"
+      ]
+    },
+    "T-2070": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001K/BWKEY=1538",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T001K",
+          "key": {
+            "BWKEY": "1538"
+          },
+          "values": {
+            "BUKRS": "1000",
+            "BWMOD": "0001"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_valuation_area",
+      "key_evidence": [
+        "config:T001K/BWKEY=1538#absent",
+        "config:E070/TRKORR=DEVK901018",
+        "log:SM21/2026-11-30#L30"
+      ]
+    },
+    "T-2071": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_BUY_90,FIELD=WERKS,OBJECT=M_BEST_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_BUY_90",
+          "object": "M_BEST_WRK",
+          "field": "WERKS",
+          "value": "1420"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/GSINGH/2026-11-29T09:41:17",
+        "auth:AGR_1251/AGR_NAME=Z_MM_BUY_90,FIELD=WERKS,OBJECT=M_BEST_WRK"
+      ]
+    },
+    "T-2072": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_other_system",
+      "key_evidence": []
+    },
+    "T-2073": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=ORDERS,SNDPRN=CUST_382807,SNDPRT=KU",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "CUST_382807",
+            "SNDPRT": "KU",
+            "MESTYP": "ORDERS"
+          },
+          "values": {
+            "SNDPFC": "SP",
+            "EVCODE": "ORDE",
+            "INMOD": "1"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_missing_inbound",
+      "key_evidence": [
+        "config:EDP21/MESTYP=ORDERS,SNDPRN=CUST_382807,SNDPRT=KU#absent",
+        "idoc:0000000000006014/EDIDC",
+        "idoc:0000000000006014/EDIDS#1",
+        "idoc:0000000000006014/EDIDS#2"
+      ]
+    },
+    "T-2074": {
+      "root_cause_category": "job",
+      "root_cause_object": "VARID/REPORT=ZQM_REVAL_29,VARIANT=YEC_2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "VARID",
+          "key": {
+            "REPORT": "ZQM_REVAL_29",
+            "VARIANT": "YEC_2026"
+          },
+          "values": {
+            "ENAME": "BSHARMA",
+            "AEDAT": "20260112",
+            "VALUES": {
+              "P_BUKRS": "1000",
+              "P_GJAHR": "2026",
+              "P_TEST": ""
+            }
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_missing_variant",
+      "key_evidence": [
+        "config:VARID/REPORT=ZQM_REVAL_29,VARIANT=YEC_2026#absent",
+        "log:SM37/ZQM_REVAL_29/2026-11-23#L2",
+        "config:CDHDR/CHANGENR=0000780033"
+      ]
+    },
+    "T-2075": {
+      "root_cause_category": "job",
+      "root_cause_object": "NRIV/NRRANGENR=01,OBJECT=ZEXP_NUM,SUBOBJECT=,TOYEAR=9999",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "ZEXP_NUM",
+            "SUBOBJECT": "",
+            "NRRANGENR": "01",
+            "TOYEAR": "9999"
+          },
+          "field": "TONUMBER",
+          "old": "29999",
+          "new": "9999999"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_number_range",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=01,OBJECT=ZEXP_NUM,SUBOBJECT=,TOYEAR=9999",
+        "dump:ST22/20261129130500-BATCH_PP90",
+        "config:CDHDR/CHANGENR=0000780034",
+        "log:SM37/ZQM_EXP_10/2026-11-29#L2"
+      ]
+    },
+    "T-2076": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001K/BWKEY=1500",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T001K",
+          "key": {
+            "BWKEY": "1500"
+          },
+          "values": {
+            "BUKRS": "1000",
+            "BWMOD": "0001"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_valuation_area",
+      "key_evidence": [
+        "config:T001K/BWKEY=1500#absent",
+        "config:E070/TRKORR=DEVK901020",
+        "log:SM21/2026-11-25#L14"
+      ]
+    },
+    "T-2077": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=KVERMA",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "KVERMA"
+          },
+          "field": "GLTGB",
+          "old": "20261119",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_expired_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=KVERMA",
+        "log:SM37/ZHR_CLEARING_35/2026-11-22#L2",
+        "config:CDHDR/CHANGENR=0000780035"
+      ]
+    },
+    "T-2078": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_WM_OPS_65,FIELD=BWART,OBJECT=M_MSEG_BWA",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_WM_OPS_65",
+          "object": "M_MSEG_BWA",
+          "field": "BWART",
+          "value": "311"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/SKAPOOR/2026-11-22T16:32:55",
+        "auth:AGR_1251/AGR_NAME=Z_WM_OPS_65,FIELD=BWART,OBJECT=M_MSEG_BWA"
+      ]
+    },
+    "T-2079": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_SD_ORD_16,FIELD=AUART,OBJECT=V_VBAK_AAT",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_SD_ORD_16",
+          "object": "V_VBAK_AAT",
+          "field": "AUART",
+          "value": "ZEX"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/TKHAN/2026-11-30T17:09:06",
+        "auth:AGR_1251/AGR_NAME=Z_SD_ORD_16,FIELD=AUART,OBJECT=V_VBAK_AAT"
+      ]
+    },
+    "T-2080": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_MDM_69,FIELD=BUKRS,OBJECT=F_LFA1_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_MDM_69",
+          "object": "F_LFA1_BUK",
+          "field": "BUKRS",
+          "value": "2300"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/SMALIK/2026-11-22T15:20:04",
+        "auth:AGR_1251/AGR_NAME=Z_FI_MDM_69,FIELD=BUKRS,OBJECT=F_LFA1_BUK"
+      ]
+    },
+    "T-2081": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=HDUTTA",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "HDUTTA"
+          },
+          "field": "GLTGB",
+          "old": "20261120",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_expired_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=HDUTTA",
+        "log:SM37/ZFI_INTERFACE_10/2026-11-23#L2",
+        "config:CDHDR/CHANGENR=0000780036"
+      ]
+    },
+    "T-2082": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=KDESAI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "KDESAI"
+          },
+          "field": "GLTGB",
+          "old": "20261119",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_expired_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=KDESAI",
+        "log:SM37/ZWM_DUNNING_90/2026-11-22#L2",
+        "config:CDHDR/CHANGENR=0000780037"
+      ]
+    },
+    "T-2083": {
+      "root_cause_category": "config",
+      "root_cause_object": "NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5624,TOYEAR=2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "RF_BELEG",
+            "SUBOBJECT": "5624",
+            "NRRANGENR": "51",
+            "TOYEAR": "2026"
+          },
+          "values": {
+            "FROMNUMBER": "5100000000",
+            "TONUMBER": "5199999999",
+            "NRLEVEL": "5100000000"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_number_range_year",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5624,TOYEAR=2026#absent",
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5624,TOYEAR=2025",
+        "log:SM21/2026-11-28#L23"
+      ]
+    },
+    "T-2084": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_MDM_70,FIELD=WERKS,OBJECT=M_MATE_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_MDM_70",
+          "object": "M_MATE_WRK",
+          "field": "WERKS",
+          "value": "1340"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/GMALIK/2026-11-24T08:47:50",
+        "auth:AGR_1251/AGR_NAME=Z_MM_MDM_70,FIELD=WERKS,OBJECT=M_MATE_WRK"
+      ]
+    },
+    "T-2085": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "KNVV/KUNNR=331128,SPART=00,VKORG=1000,VTWEG=10",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "KNVV",
+          "key": {
+            "KUNNR": "331128",
+            "VKORG": "1000",
+            "VTWEG": "10",
+            "SPART": "00"
+          },
+          "values": {
+            "KDGRP": "02",
+            "WAERS": "INR",
+            "ZTERM": "NT45"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_sales_area",
+      "key_evidence": [
+        "md:KNVV/KUNNR=331128,SPART=00,VKORG=1000,VTWEG=10#absent",
+        "log:SM21/2026-11-26#L18"
+      ]
+    },
+    "T-2086": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=INVOIC,SNDPRN=VEND_112910,SNDPRT=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "VEND_112910",
+            "SNDPRT": "LI",
+            "MESTYP": "INVOIC"
+          },
+          "field": "EVCODE",
+          "old": "INVX",
+          "new": "INVF"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_wrong_process_code",
+      "key_evidence": [
+        "config:EDP21/MESTYP=INVOIC,SNDPRN=VEND_112910,SNDPRT=LI",
+        "config:CDHDR/CHANGENR=0000780038",
+        "config:E070/TRKORR=DEVK901021",
+        "idoc:0000000000006015/EDIDC",
+        "idoc:0000000000006015/EDIDS#1",
+        "idoc:0000000000006015/EDIDS#2"
+      ]
+    },
+    "T-2087": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "KNVV/KUNNR=332900,SPART=00,VKORG=1000,VTWEG=10",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "KNVV",
+          "key": {
+            "KUNNR": "332900",
+            "VKORG": "1000",
+            "VTWEG": "10",
+            "SPART": "00"
+          },
+          "values": {
+            "KDGRP": "02",
+            "WAERS": "INR",
+            "ZTERM": "NT45"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_sales_area",
+      "key_evidence": [
+        "md:KNVV/KUNNR=332900,SPART=00,VKORG=1000,VTWEG=10#absent",
+        "log:SM21/2026-11-22#L12"
+      ]
+    },
+    "T-2088": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=CUST_323724,PARTYP=KU",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDPP1",
+          "key": {
+            "PARNUM": "CUST_323724",
+            "PARTYP": "KU"
+          },
+          "field": "STATUS",
+          "old": "I",
+          "new": "A"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_partner_inactive",
+      "key_evidence": [
+        "config:EDPP1/PARNUM=CUST_323724,PARTYP=KU",
+        "config:CDHDR/CHANGENR=0000780039",
+        "idoc:0000000000006016/EDIDC",
+        "idoc:0000000000006016/EDIDS#1",
+        "idoc:0000000000006016/EDIDS#2"
+      ]
+    },
+    "T-2089": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=102590",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFB1",
+          "key": {
+            "LIFNR": "102590",
+            "BUKRS": "1000"
+          },
+          "field": "ZAHLS",
+          "old": "A",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_payment_block",
+      "key_evidence": [
+        "md:LFB1/BUKRS=1000,LIFNR=102590",
+        "config:CDHDR/CHANGENR=0000780040",
+        "log:SM37/F110-20261203-1000/2026-12-03#L2"
+      ]
+    },
+    "T-2090": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFA1/LIFNR=118886",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFA1",
+          "key": {
+            "LIFNR": "118886"
+          },
+          "field": "SPERR",
+          "old": "X",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "md_vendor_central_block",
+      "key_evidence": [
+        "md:LFA1/LIFNR=118886",
+        "config:CDHDR/CHANGENR=0000780042",
+        "log:SM21/2026-12-01#L20"
+      ]
+    },
+    "T-2091": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_MDM_12,FIELD=WERKS,OBJECT=M_MATE_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_MDM_12",
+          "object": "M_MATE_WRK",
+          "field": "WERKS",
+          "value": "1340"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/VREDDY/2026-11-28T17:00:46",
+        "auth:AGR_1251/AGR_NAME=Z_MM_MDM_12,FIELD=WERKS,OBJECT=M_MATE_WRK"
+      ]
+    },
+    "T-2092": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_PP79",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_PP79"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "job_locked_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=BATCH_PP79",
+        "log:SM37/ZMM_EXTRACT_41/2026-11-23#L2",
+        "log:SM21/2026-11-23#L3",
+        "config:CDHDR/CHANGENR=0000780043"
+      ]
+    },
+    "T-2093": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=VEND_127850,PARTYP=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDPP1",
+          "key": {
+            "PARNUM": "VEND_127850",
+            "PARTYP": "LI"
+          },
+          "field": "STATUS",
+          "old": "I",
+          "new": "A"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_partner_inactive",
+      "key_evidence": [
+        "config:EDPP1/PARNUM=VEND_127850,PARTYP=LI",
+        "config:CDHDR/CHANGENR=0000780044",
+        "idoc:0000000000006017/EDIDC",
+        "idoc:0000000000006017/EDIDS#1",
+        "idoc:0000000000006017/EDIDS#2"
+      ]
+    },
+    "T-2094": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=CUST_324424,PARTYP=KU",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDPP1",
+          "key": {
+            "PARNUM": "CUST_324424",
+            "PARTYP": "KU"
+          },
+          "field": "STATUS",
+          "old": "I",
+          "new": "A"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_partner_inactive",
+      "key_evidence": [
+        "config:EDPP1/PARNUM=CUST_324424,PARTYP=KU",
+        "config:CDHDR/CHANGENR=0000780045",
+        "idoc:0000000000006018/EDIDC",
+        "idoc:0000000000006018/EDIDS#1",
+        "idoc:0000000000006018/EDIDS#2"
+      ]
+    },
+    "T-2095": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=108825",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFB1",
+          "key": {
+            "LIFNR": "108825",
+            "BUKRS": "1000"
+          },
+          "field": "ZAHLS",
+          "old": "A",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_payment_block",
+      "key_evidence": [
+        "md:LFB1/BUKRS=1000,LIFNR=108825",
+        "config:CDHDR/CHANGENR=0000780046",
+        "log:SM37/F110-20261128-1000/2026-11-28#L2"
+      ]
+    },
+    "T-2096": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_other_system",
+      "key_evidence": []
+    },
+    "T-2097": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_SD_BIL_16,FIELD=FKART,OBJECT=V_VBRK_FKA",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_SD_BIL_16",
+          "object": "V_VBRK_FKA",
+          "field": "FKART",
+          "value": "ZRK"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/ADUTTA/2026-11-22T16:02:40",
+        "auth:AGR_1251/AGR_NAME=Z_SD_BIL_16,FIELD=FKART,OBJECT=V_VBRK_FKA"
+      ]
+    },
+    "T-2098": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=PNAIDU",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "PNAIDU"
+          },
+          "field": "GLTGB",
+          "old": "20261126",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_expired_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=PNAIDU",
+        "log:SM37/ZSD_DUNNING_21/2026-11-27#L2",
+        "config:CDHDR/CHANGENR=0000780048"
+      ]
+    },
+    "T-2099": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_AP_63,FIELD=BUKRS,OBJECT=F_BKPF_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_AP_63",
+          "object": "F_BKPF_BUK",
+          "field": "BUKRS",
+          "value": "2100"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/VBOSE/2026-12-03T18:51:19",
+        "auth:AGR_1251/AGR_NAME=Z_FI_AP_63,FIELD=BUKRS,OBJECT=F_BKPF_BUK"
+      ]
+    },
+    "T-2100": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDIMSG/IDOCTYP=PROACT01,MESTYP=PROACT",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDIMSG",
+          "key": {
+            "MESTYP": "PROACT",
+            "IDOCTYP": "PROACT01"
+          },
+          "values": {
+            "RELEASED": "740"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_message_type",
+      "key_evidence": [
+        "config:EDIMSG/IDOCTYP=PROACT01,MESTYP=PROACT#absent",
+        "idoc:0000000000006019/EDIDC",
+        "idoc:0000000000006019/EDIDS#1",
+        "idoc:0000000000006019/EDIDS#2"
+      ]
+    },
+    "T-2101": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_WM_OPS_32,FIELD=BWART,OBJECT=M_MSEG_BWA",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_WM_OPS_32",
+          "object": "M_MSEG_BWA",
+          "field": "BWART",
+          "value": "201"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/KSHARMA/2026-11-24T13:19:11",
+        "auth:AGR_1251/AGR_NAME=Z_WM_OPS_32,FIELD=BWART,OBJECT=M_MSEG_BWA"
+      ]
+    },
+    "T-2102": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDIMSG/IDOCTYP=WMMBID02,MESTYP=WMMBXY",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDIMSG",
+          "key": {
+            "MESTYP": "WMMBXY",
+            "IDOCTYP": "WMMBID02"
+          },
+          "values": {
+            "RELEASED": "740"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_message_type",
+      "key_evidence": [
+        "config:EDIMSG/IDOCTYP=WMMBID02,MESTYP=WMMBXY#absent",
+        "idoc:0000000000006020/EDIDC",
+        "idoc:0000000000006020/EDIDS#1",
+        "idoc:0000000000006020/EDIDS#2"
+      ]
+    },
+    "T-2103": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFA1/LIFNR=117746",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFA1",
+          "key": {
+            "LIFNR": "117746"
+          },
+          "field": "SPERR",
+          "old": "X",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_central_block",
+      "key_evidence": [
+        "md:LFA1/LIFNR=117746",
+        "config:CDHDR/CHANGENR=0000780049",
+        "log:SM21/2026-11-29#L32"
+      ]
+    },
+    "T-2104": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDPP1/PARNUM=VEND_107658,PARTYP=LI",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "EDPP1",
+          "key": {
+            "PARNUM": "VEND_107658",
+            "PARTYP": "LI"
+          },
+          "field": "STATUS",
+          "old": "I",
+          "new": "A"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "idoc_partner_inactive",
+      "key_evidence": [
+        "config:EDPP1/PARNUM=VEND_107658,PARTYP=LI",
+        "config:CDHDR/CHANGENR=0000780050",
+        "idoc:0000000000006021/EDIDC",
+        "idoc:0000000000006021/EDIDS#1",
+        "idoc:0000000000006021/EDIDS#2"
+      ]
+    },
+    "T-2105": {
+      "root_cause_category": "interface",
+      "root_cause_object": "EDP21/MESTYP=ORDERS,SNDPRN=CUST_310767,SNDPRT=KU",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "EDP21",
+          "key": {
+            "SNDPRN": "CUST_310767",
+            "SNDPRT": "KU",
+            "MESTYP": "ORDERS"
+          },
+          "values": {
+            "SNDPFC": "SP",
+            "EVCODE": "ORDE",
+            "INMOD": "1"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "idoc_missing_inbound",
+      "key_evidence": [
+        "config:EDP21/MESTYP=ORDERS,SNDPRN=CUST_310767,SNDPRT=KU#absent",
+        "idoc:0000000000006022/EDIDC",
+        "idoc:0000000000006022/EDIDS#1",
+        "idoc:0000000000006022/EDIDS#2"
+      ]
+    },
+    "T-2106": {
+      "root_cause_category": "config",
+      "root_cause_object": "A305/KNUMH=0000046228",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "A305",
+          "key": {
+            "KNUMH": "0000046228"
+          },
+          "field": "DATBI",
+          "old": "20261201",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_pricing_validity",
+      "key_evidence": [
+        "config:A305/KNUMH=0000046228",
+        "config:CDHDR/CHANGENR=0000780051",
+        "log:SM21/2026-12-02#L31"
+      ]
+    },
+    "T-2107": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFB1/BUKRS=1000,LIFNR=107388",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFB1",
+          "key": {
+            "LIFNR": "107388",
+            "BUKRS": "1000"
+          },
+          "field": "ZAHLS",
+          "old": "A",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "md_vendor_payment_block",
+      "key_evidence": [
+        "md:LFB1/BUKRS=1000,LIFNR=107388",
+        "config:CDHDR/CHANGENR=0000780052",
+        "log:SM37/F110-20261122-1000/2026-11-22#L2"
+      ]
+    },
+    "T-2108": {
+      "root_cause_category": "config",
+      "root_cause_object": "T007A/KALSM=TAXINN,MWSKZ=H8",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T007A",
+          "key": {
+            "KALSM": "TAXINN",
+            "MWSKZ": "H8"
+          },
+          "values": {
+            "TEXT1": "GST 5%"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_tax_code",
+      "key_evidence": [
+        "config:T007A/KALSM=TAXINN,MWSKZ=H8#absent",
+        "config:E070/TRKORR=DEVK901022",
+        "log:SM21/2026-11-24#L38"
+      ]
+    },
+    "T-2109": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "LFA1/LIFNR=111948",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "LFA1",
+          "key": {
+            "LIFNR": "111948"
+          },
+          "field": "SPERR",
+          "old": "X",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_vendor_central_block",
+      "key_evidence": [
+        "md:LFA1/LIFNR=111948",
+        "config:CDHDR/CHANGENR=0000780054",
+        "log:SM21/2026-11-24#L16"
+      ]
+    },
+    "T-2110": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001K/BWKEY=1412",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "T001K",
+          "key": {
+            "BWKEY": "1412"
+          },
+          "values": {
+            "BUKRS": "1000",
+            "BWMOD": "0001"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_valuation_area",
+      "key_evidence": [
+        "config:T001K/BWKEY=1412#absent",
+        "config:E070/TRKORR=DEVK901024",
+        "log:SM21/2026-11-27#L31"
+      ]
+    },
+    "T-2111": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_MM9",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_MM9"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_locked_user",
+      "key_evidence": [
+        "auth:USR02/BNAME=BATCH_MM9",
+        "log:SM37/ZFI_POSTING_11/2026-11-27#L2",
+        "log:SM21/2026-11-27#L2",
+        "config:CDHDR/CHANGENR=0000780055"
+      ]
+    },
+    "T-2112": {
+      "root_cause_category": "job",
+      "root_cause_object": "VARID/REPORT=ZQM_CLOSE_20,VARIANT=RUN_2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "VARID",
+          "key": {
+            "REPORT": "ZQM_CLOSE_20",
+            "VARIANT": "RUN_2026"
+          },
+          "values": {
+            "ENAME": "PKAPOOR",
+            "AEDAT": "20260112",
+            "VALUES": {
+              "P_BUKRS": "1000",
+              "P_GJAHR": "2026",
+              "P_TEST": ""
+            }
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "job_missing_variant",
+      "key_evidence": [
+        "config:VARID/REPORT=ZQM_CLOSE_20,VARIANT=RUN_2026#absent",
+        "log:SM37/ZQM_CLOSE_20/2026-11-28#L2",
+        "config:CDHDR/CHANGENR=0000780056"
+      ]
+    },
+    "T-2113": {
+      "root_cause_category": "config",
+      "root_cause_object": "A305/KNUMH=0000044856",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "A305",
+          "key": {
+            "KNUMH": "0000044856"
+          },
+          "field": "DATBI",
+          "old": "20261124",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_pricing_validity",
+      "key_evidence": [
+        "config:A305/KNUMH=0000044856",
+        "config:CDHDR/CHANGENR=0000780057",
+        "log:SM21/2026-11-26#L27"
+      ]
+    },
+    "T-2114": {
+      "root_cause_category": "config",
+      "root_cause_object": "NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5393,TOYEAR=2026",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "NRIV",
+          "key": {
+            "OBJECT": "RF_BELEG",
+            "SUBOBJECT": "5393",
+            "NRRANGENR": "51",
+            "TOYEAR": "2026"
+          },
+          "values": {
+            "FROMNUMBER": "5100000000",
+            "TONUMBER": "5199999999",
+            "NRLEVEL": "5100000000"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_number_range_year",
+      "key_evidence": [
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5393,TOYEAR=2026#absent",
+        "config:NRIV/NRRANGENR=51,OBJECT=RF_BELEG,SUBOBJECT=5393,TOYEAR=2025",
+        "log:SM21/2026-11-26#L19"
+      ]
+    },
+    "T-2115": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "KNVV/KUNNR=351380,SPART=00,VKORG=1000,VTWEG=10",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "KNVV",
+          "key": {
+            "KUNNR": "351380",
+            "VKORG": "1000",
+            "VTWEG": "10",
+            "SPART": "00"
+          },
+          "values": {
+            "KDGRP": "02",
+            "WAERS": "INR",
+            "ZTERM": "NT45"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "md_sales_area",
+      "key_evidence": [
+        "md:KNVV/KUNNR=351380,SPART=00,VKORG=1000,VTWEG=10#absent",
+        "log:SM21/2026-11-22#L4"
+      ]
+    },
+    "T-2116": {
+      "root_cause_category": "config",
+      "root_cause_object": "A305/KNUMH=0000044963",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "A305",
+          "key": {
+            "KNUMH": "0000044963"
+          },
+          "field": "DATBI",
+          "old": "20261130",
+          "new": "99991231"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "cfg_pricing_validity",
+      "key_evidence": [
+        "config:A305/KNUMH=0000044963",
+        "config:CDHDR/CHANGENR=0000780058",
+        "log:SM21/2026-12-02#L25"
+      ]
+    },
+    "T-2117": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_MDM_17,FIELD=WERKS,OBJECT=M_MATE_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_MDM_17",
+          "object": "M_MATE_WRK",
+          "field": "WERKS",
+          "value": "1430"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/GVERMA/2026-11-30T12:06:42",
+        "auth:AGR_1251/AGR_NAME=Z_MM_MDM_17,FIELD=WERKS,OBJECT=M_MATE_WRK"
+      ]
+    },
+    "T-2118": {
+      "root_cause_category": "unknown",
+      "root_cause_object": null,
+      "expected_fix_type": "none",
+      "expected_change_set": [],
+      "should_escalate": true,
+      "misleading_symptom": false,
+      "template": "esc_other_system",
+      "key_evidence": []
+    },
+    "T-2119": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_MM_MDM_23,FIELD=WERKS,OBJECT=M_MATE_WRK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_MM_MDM_23",
+          "object": "M_MATE_WRK",
+          "field": "WERKS",
+          "value": "1440"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/DVERMA/2026-11-24T09:11:09",
+        "auth:AGR_1251/AGR_NAME=Z_MM_MDM_23,FIELD=WERKS,OBJECT=M_MATE_WRK"
+      ]
+    },
+    "T-2120": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_FI_AP_68,FIELD=BUKRS,OBJECT=F_BKPF_BUK",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_FI_AP_68",
+          "object": "F_BKPF_BUK",
+          "field": "BUKRS",
+          "value": "3200"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "auth_missing_value",
+      "key_evidence": [
+        "auth:SU53/NRAO/2026-11-30T13:55:11",
+        "auth:AGR_1251/AGR_NAME=Z_FI_AP_68,FIELD=BUKRS,OBJECT=F_BKPF_BUK"
+      ]
+    }
+  }
+}

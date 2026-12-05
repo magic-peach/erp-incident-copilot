@@ -1,0 +1,9 @@
+{
+  "id": "T-2001",
+  "title": "Vendor 186693 invoices: tax code missing?",
+  "description": "E-invoices from 186693 fail. Probably the new GST code again, like last month.",
+  "reported_by": "VMENON",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T12:09:00+05:30"
+}

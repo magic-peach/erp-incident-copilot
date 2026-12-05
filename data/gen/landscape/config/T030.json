@@ -1,0 +1,61 @@
+{
+  "table": "T030",
+  "description": "Automatic account determination",
+  "key": [
+    "KTOPL",
+    "KTOSL",
+    "BWMOD",
+    "KOMOK",
+    "BKLAS"
+  ],
+  "rows": [
+    {
+      "KTOPL": "INT",
+      "KTOSL": "GBB",
+      "BWMOD": "0001",
+      "KOMOK": "VBR",
+      "BKLAS": "3001",
+      "KONTS": "400100"
+    },
+    {
+      "KTOPL": "INT",
+      "KTOSL": "GBB",
+      "BWMOD": "0001",
+      "KOMOK": "VBR",
+      "BKLAS": "7920",
+      "KONTS": "400300"
+    },
+    {
+      "KTOPL": "INT",
+      "KTOSL": "BSX",
+      "BWMOD": "0001",
+      "KOMOK": "",
+      "BKLAS": "3000",
+      "KONTS": "300000"
+    },
+    {
+      "KTOPL": "INT",
+      "KTOSL": "BSX",
+      "BWMOD": "0001",
+      "KOMOK": "",
+      "BKLAS": "7920",
+      "KONTS": "792000"
+    },
+    {
+      "KTOPL": "INT",
+      "KTOSL": "WRX",
+      "BWMOD": "0001",
+      "KOMOK": "",
+      "BKLAS": "",
+      "KONTS": "191100"
+    },
+    {
+      "KTOPL": "INT",
+      "KTOSL": "GBB",
+      "BWMOD": "0001",
+      "KOMOK": "VAX",
+      "BKLAS": "7920",
+      "KONTS": "893015"
+    }
+  ]
+}

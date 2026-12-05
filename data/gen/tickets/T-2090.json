@@ -1,0 +1,9 @@
+{
+  "id": "T-2090",
+  "title": "MIRO error for 118886 - tax code?",
+  "description": "The invoice for 118886 won't post. Maybe the tax code on the PO is wrong.",
+  "reported_by": "JSETHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T17:07:36+05:30"
+}

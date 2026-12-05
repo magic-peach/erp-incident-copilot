@@ -1,0 +1,58 @@
+{
+  "table": "T001",
+  "description": "Company codes",
+  "key": [
+    "BUKRS"
+  ],
+  "rows": [
+    {
+      "BUKRS": "1000",
+      "BUTXT": "Kestrel Manufacturing India Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "2000",
+      "BUTXT": "Kestrel Manufacturing GmbH",
+      "LAND1": "DE",
+      "WAERS": "EUR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "5771",
+      "BUTXT": "Kestrel Ludhiana Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "5476",
+      "BUTXT": "Kestrel Hosur Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "5885",
+      "BUTXT": "Kestrel Jaipur Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "5624",
+      "BUTXT": "Kestrel Guntur Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "5393",
+      "BUTXT": "Kestrel Kochi Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    }
+  ]
+}

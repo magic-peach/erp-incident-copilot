@@ -1,0 +1,114 @@
+{
+  "table": "MARA",
+  "description": "Material master: general data",
+  "key": [
+    "MATNR"
+  ],
+  "rows": [
+    {
+      "MATNR": "FG-220",
+      "MTART": "FERT",
+      "MAKTX": "Hydraulic pump HP-220",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-310",
+      "MTART": "FERT",
+      "MAKTX": "Gear motor GM-310",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1001",
+      "MTART": "ROH",
+      "MAKTX": "Steel sheet 2mm",
+      "MEINS": "KG",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1002",
+      "MTART": "ROH",
+      "MAKTX": "Copper wire 1.5mm",
+      "MEINS": "M",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-090",
+      "MTART": "HALB",
+      "MAKTX": "Motor housing",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-9899",
+      "MTART": "FERT",
+      "MAKTX": "Shaft SF-9899",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-8070",
+      "MTART": "FERT",
+      "MAKTX": "Seal kit SK-8070",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-2261",
+      "MTART": "FERT",
+      "MAKTX": "Shaft SF-2261",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-8650",
+      "MTART": "ROH",
+      "MAKTX": "Gear box GB-8650",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1089",
+      "MTART": "ROH",
+      "MAKTX": "Gear box GB-1089",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-589",
+      "MTART": "FERT",
+      "MAKTX": "Filter cartridge FC-589",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-6432",
+      "MTART": "ROH",
+      "MAKTX": "Motor mount MM-6432",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-776",
+      "MTART": "FERT",
+      "MAKTX": "Bearing unit BU-776",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-629",
+      "MTART": "FERT",
+      "MAKTX": "Pump housing PH-629",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-805",
+      "MTART": "FERT",
+      "MAKTX": "Seal kit SK-805",
+      "MEINS": "EA",
+      "LVORM": ""
+    }
+  ]
+}

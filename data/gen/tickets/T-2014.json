@@ -1,0 +1,9 @@
+{
+  "id": "T-2014",
+  "title": "INVRPT from 360592: partner profile missing?",
+  "description": "IDoc 6003 from 360592 fails. I guess the partner profile wasn't created.",
+  "reported_by": "KMENON",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-03T17:38:35+05:30"
+}

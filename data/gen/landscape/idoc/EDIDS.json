@@ -1,0 +1,674 @@
+{
+  "table": "EDIDS",
+  "description": "IDoc status records",
+  "key": [
+    "DOCNUM",
+    "COUNTR"
+  ],
+  "rows": [
+    {
+      "DOCNUM": "0000000000004702",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "09:14:02",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004702",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "09:14:03",
+      "STATUS": "64",
+      "STATXT": "IDoc ready to be transferred to application"
+    },
+    {
+      "DOCNUM": "0000000000004702",
+      "COUNTR": "3",
+      "LOGDAT": "20261126",
+      "LOGTIM": "09:14:05",
+      "STATUS": "51",
+      "STATXT": "Material RM-9999 does not exist"
+    },
+    {
+      "DOCNUM": "0000000000004709",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "10:01:11",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004709",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "10:01:13",
+      "STATUS": "53",
+      "STATXT": "Sales order 0010045822 saved"
+    },
+    {
+      "DOCNUM": "0000000000004711",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "11:20:40",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004711",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "11:20:41",
+      "STATUS": "51",
+      "STATXT": "EDI: Partner profile inbound not available (partner CUST_200017, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000004712",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "14:02:10",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004712",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "14:02:11",
+      "STATUS": "51",
+      "STATXT": "EDI: Partner profile inbound not available (partner CUST_200017, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000004715",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "16:45:33",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004715",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "16:45:34",
+      "STATUS": "51",
+      "STATXT": "EDI: Partner profile inbound not available (partner CUST_200017, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000004730",
+      "COUNTR": "1",
+      "LOGDAT": "20261125",
+      "LOGTIM": "08:50:00",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004730",
+      "COUNTR": "2",
+      "LOGDAT": "20261125",
+      "LOGTIM": "08:50:02",
+      "STATUS": "53",
+      "STATXT": "Invoice document 5105600122 posted"
+    },
+    {
+      "DOCNUM": "0000000000004733",
+      "COUNTR": "1",
+      "LOGDAT": "20261125",
+      "LOGTIM": "12:11:09",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004733",
+      "COUNTR": "2",
+      "LOGDAT": "20261125",
+      "LOGTIM": "12:11:10",
+      "STATUS": "64",
+      "STATXT": "IDoc ready to be transferred to application"
+    },
+    {
+      "DOCNUM": "0000000000004733",
+      "COUNTR": "3",
+      "LOGDAT": "20261125",
+      "LOGTIM": "12:11:12",
+      "STATUS": "51",
+      "STATXT": "Purchase order number missing in item 000010 (process code INVL expects a PO reference)"
+    },
+    {
+      "DOCNUM": "0000000000004739",
+      "COUNTR": "1",
+      "LOGDAT": "20261127",
+      "LOGTIM": "09:30:44",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004739",
+      "COUNTR": "2",
+      "LOGDAT": "20261127",
+      "LOGTIM": "09:30:45",
+      "STATUS": "64",
+      "STATXT": "IDoc ready to be transferred to application"
+    },
+    {
+      "DOCNUM": "0000000000004739",
+      "COUNTR": "3",
+      "LOGDAT": "20261127",
+      "LOGTIM": "09:30:47",
+      "STATUS": "51",
+      "STATXT": "Purchase order number missing in item 000010 (process code INVL expects a PO reference)"
+    },
+    {
+      "DOCNUM": "0000000000004650",
+      "COUNTR": "1",
+      "LOGDAT": "20261121",
+      "LOGTIM": "10:02:01",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004650",
+      "COUNTR": "2",
+      "LOGDAT": "20261121",
+      "LOGTIM": "10:02:04",
+      "STATUS": "53",
+      "STATXT": "FI document 1900023311 posted"
+    },
+    {
+      "DOCNUM": "0000000000004750",
+      "COUNTR": "1",
+      "LOGDAT": "20261130",
+      "LOGTIM": "07:12:20",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004750",
+      "COUNTR": "2",
+      "LOGDAT": "20261130",
+      "LOGTIM": "07:12:21",
+      "STATUS": "51",
+      "STATXT": "Basic type DELVRY07 is not assigned to message type DESADV"
+    },
+    {
+      "DOCNUM": "0000000000004752",
+      "COUNTR": "1",
+      "LOGDAT": "20261130",
+      "LOGTIM": "15:40:03",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004752",
+      "COUNTR": "2",
+      "LOGDAT": "20261130",
+      "LOGTIM": "15:40:04",
+      "STATUS": "51",
+      "STATXT": "Basic type DELVRY07 is not assigned to message type DESADV"
+    },
+    {
+      "DOCNUM": "0000000000004690",
+      "COUNTR": "1",
+      "LOGDAT": "20261125",
+      "LOGTIM": "11:00:00",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004690",
+      "COUNTR": "2",
+      "LOGDAT": "20261125",
+      "LOGTIM": "11:00:02",
+      "STATUS": "53",
+      "STATXT": "Inbound delivery 0180004431 created"
+    },
+    {
+      "DOCNUM": "0000000000004761",
+      "COUNTR": "1",
+      "LOGDAT": "20261201",
+      "LOGTIM": "17:05:51",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004761",
+      "COUNTR": "2",
+      "LOGDAT": "20261201",
+      "LOGTIM": "17:05:52",
+      "STATUS": "51",
+      "STATXT": "EDI: Partner profile inbound not available (partner PLMCLNT100, type LS, message MATMAS)"
+    },
+    {
+      "DOCNUM": "0000000000004762",
+      "COUNTR": "1",
+      "LOGDAT": "20261201",
+      "LOGTIM": "17:05:55",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004762",
+      "COUNTR": "2",
+      "LOGDAT": "20261201",
+      "LOGTIM": "17:05:56",
+      "STATUS": "51",
+      "STATXT": "EDI: Partner profile inbound not available (partner PLMCLNT100, type LS, message MATMAS)"
+    },
+    {
+      "DOCNUM": "0000000000004763",
+      "COUNTR": "1",
+      "LOGDAT": "20261201",
+      "LOGTIM": "17:06:10",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004763",
+      "COUNTR": "2",
+      "LOGDAT": "20261201",
+      "LOGTIM": "17:06:12",
+      "STATUS": "53",
+      "STATXT": "BOM 00001233 changed"
+    },
+    {
+      "DOCNUM": "0000000000004640",
+      "COUNTR": "1",
+      "LOGDAT": "20261119",
+      "LOGTIM": "06:00:10",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004640",
+      "COUNTR": "2",
+      "LOGDAT": "20261119",
+      "LOGTIM": "06:00:12",
+      "STATUS": "53",
+      "STATXT": "Payment advice 0000881 created"
+    },
+    {
+      "DOCNUM": "0000000000004671",
+      "COUNTR": "1",
+      "LOGDAT": "20261121",
+      "LOGTIM": "06:00:08",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004671",
+      "COUNTR": "2",
+      "LOGDAT": "20261121",
+      "LOGTIM": "06:00:09",
+      "STATUS": "51",
+      "STATXT": "Partner BANK_NB01 (type B) is not active"
+    },
+    {
+      "DOCNUM": "0000000000004699",
+      "COUNTR": "1",
+      "LOGDAT": "20261124",
+      "LOGTIM": "06:00:11",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000004699",
+      "COUNTR": "2",
+      "LOGDAT": "20261124",
+      "LOGTIM": "06:00:12",
+      "STATUS": "51",
+      "STATXT": "Partner BANK_NB01 (type B) is not active"
+    },
+    {
+      "DOCNUM": "0000000000006001",
+      "COUNTR": "1",
+      "LOGDAT": "20261128",
+      "LOGTIM": "09:09:02",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006001",
+      "COUNTR": "2",
+      "LOGDAT": "20261128",
+      "LOGTIM": "09:09:04",
+      "STATUS": "51",
+      "STATXT": "Process code INVL is not defined for inbound processing"
+    },
+    {
+      "DOCNUM": "0000000000006002",
+      "COUNTR": "1",
+      "LOGDAT": "20261201",
+      "LOGTIM": "04:58:01",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006002",
+      "COUNTR": "2",
+      "LOGDAT": "20261201",
+      "LOGTIM": "04:58:03",
+      "STATUS": "51",
+      "STATXT": "Process code INVL is not defined for inbound processing"
+    },
+    {
+      "DOCNUM": "0000000000006003",
+      "COUNTR": "1",
+      "LOGDAT": "20261203",
+      "LOGTIM": "15:38:37",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006003",
+      "COUNTR": "2",
+      "LOGDAT": "20261203",
+      "LOGTIM": "15:38:39",
+      "STATUS": "56",
+      "STATXT": "Message type INVRPT with basic type PROACT02 is not released"
+    },
+    {
+      "DOCNUM": "0000000000006004",
+      "COUNTR": "1",
+      "LOGDAT": "20261202",
+      "LOGTIM": "13:19:19",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006004",
+      "COUNTR": "2",
+      "LOGDAT": "20261202",
+      "LOGTIM": "13:19:21",
+      "STATUS": "56",
+      "STATXT": "Message type SHPCON with basic type SHPCON06 is not released"
+    },
+    {
+      "DOCNUM": "0000000000006005",
+      "COUNTR": "1",
+      "LOGDAT": "20261128",
+      "LOGTIM": "04:24:50",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006005",
+      "COUNTR": "2",
+      "LOGDAT": "20261128",
+      "LOGTIM": "04:24:52",
+      "STATUS": "56",
+      "STATXT": "EDI: partner profile not available (partner VEND_173925, type LI, message INVOIC)"
+    },
+    {
+      "DOCNUM": "0000000000006006",
+      "COUNTR": "1",
+      "LOGDAT": "20261129",
+      "LOGTIM": "18:13:26",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006006",
+      "COUNTR": "2",
+      "LOGDAT": "20261129",
+      "LOGTIM": "18:13:28",
+      "STATUS": "56",
+      "STATXT": "EDI: partner CUST_372347 is not active"
+    },
+    {
+      "DOCNUM": "0000000000006007",
+      "COUNTR": "1",
+      "LOGDAT": "20261127",
+      "LOGTIM": "12:13:46",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006007",
+      "COUNTR": "2",
+      "LOGDAT": "20261127",
+      "LOGTIM": "12:13:48",
+      "STATUS": "56",
+      "STATXT": "EDI: partner CUST_330504 is not active"
+    },
+    {
+      "DOCNUM": "0000000000006008",
+      "COUNTR": "1",
+      "LOGDAT": "20261130",
+      "LOGTIM": "13:19:31",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006008",
+      "COUNTR": "2",
+      "LOGDAT": "20261130",
+      "LOGTIM": "13:19:33",
+      "STATUS": "56",
+      "STATXT": "Message type DELINS with basic type DELFOR02 is not released"
+    },
+    {
+      "DOCNUM": "0000000000006009",
+      "COUNTR": "1",
+      "LOGDAT": "20261122",
+      "LOGTIM": "12:13:47",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006009",
+      "COUNTR": "2",
+      "LOGDAT": "20261122",
+      "LOGTIM": "12:13:49",
+      "STATUS": "56",
+      "STATXT": "EDI: partner profile not available (partner CUST_319752, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000006010",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "09:04:28",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006010",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "09:04:30",
+      "STATUS": "56",
+      "STATXT": "EDI: partner profile not available (partner CUST_307978, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000006011",
+      "COUNTR": "1",
+      "LOGDAT": "20261124",
+      "LOGTIM": "03:44:06",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006011",
+      "COUNTR": "2",
+      "LOGDAT": "20261124",
+      "LOGTIM": "03:44:08",
+      "STATUS": "51",
+      "STATXT": "Process code INV1 is not defined for inbound processing"
+    },
+    {
+      "DOCNUM": "0000000000006012",
+      "COUNTR": "1",
+      "LOGDAT": "20261122",
+      "LOGTIM": "06:42:52",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006012",
+      "COUNTR": "2",
+      "LOGDAT": "20261122",
+      "LOGTIM": "06:42:54",
+      "STATUS": "56",
+      "STATXT": "EDI: partner profile not available (partner CUST_307543, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000006013",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "16:01:52",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006013",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "16:01:54",
+      "STATUS": "51",
+      "STATXT": "Process code INVX is not defined for inbound processing"
+    },
+    {
+      "DOCNUM": "0000000000006014",
+      "COUNTR": "1",
+      "LOGDAT": "20261128",
+      "LOGTIM": "12:21:44",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006014",
+      "COUNTR": "2",
+      "LOGDAT": "20261128",
+      "LOGTIM": "12:21:46",
+      "STATUS": "56",
+      "STATXT": "EDI: partner profile not available (partner CUST_382807, type KU, message ORDERS)"
+    },
+    {
+      "DOCNUM": "0000000000006015",
+      "COUNTR": "1",
+      "LOGDAT": "20261124",
+      "LOGTIM": "07:15:39",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006015",
+      "COUNTR": "2",
+      "LOGDAT": "20261124",
+      "LOGTIM": "07:15:41",
+      "STATUS": "51",
+      "STATXT": "Process code INVX is not defined for inbound processing"
+    },
+    {
+      "DOCNUM": "0000000000006016",
+      "COUNTR": "1",
+      "LOGDAT": "20261201",
+      "LOGTIM": "07:32:59",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006016",
+      "COUNTR": "2",
+      "LOGDAT": "20261201",
+      "LOGTIM": "07:33:01",
+      "STATUS": "56",
+      "STATXT": "EDI: partner CUST_323724 is not active"
+    },
+    {
+      "DOCNUM": "0000000000006017",
+      "COUNTR": "1",
+      "LOGDAT": "20261125",
+      "LOGTIM": "06:49:10",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006017",
+      "COUNTR": "2",
+      "LOGDAT": "20261125",
+      "LOGTIM": "06:49:12",
+      "STATUS": "56",
+      "STATXT": "EDI: partner VEND_127850 is not active"
+    },
+    {
+      "DOCNUM": "0000000000006018",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "12:25:05",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006018",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "12:25:07",
+      "STATUS": "56",
+      "STATXT": "EDI: partner CUST_324424 is not active"
+    },
+    {
+      "DOCNUM": "0000000000006019",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "16:02:19",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006019",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "16:02:21",
+      "STATUS": "56",
+      "STATXT": "Message type PROACT with basic type PROACT01 is not released"
+    },
+    {
+      "DOCNUM": "0000000000006020",
+      "COUNTR": "1",
+      "LOGDAT": "20261201",
+      "LOGTIM": "11:26:29",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006020",
+      "COUNTR": "2",
+      "LOGDAT": "20261201",
+      "LOGTIM": "11:26:31",
+      "STATUS": "56",
+      "STATXT": "Message type WMMBXY with basic type WMMBID02 is not released"
+    },
+    {
+      "DOCNUM": "0000000000006021",
+      "COUNTR": "1",
+      "LOGDAT": "20261130",
+      "LOGTIM": "07:48:40",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006021",
+      "COUNTR": "2",
+      "LOGDAT": "20261130",
+      "LOGTIM": "07:48:42",
+      "STATUS": "56",
+      "STATXT": "EDI: partner VEND_107658 is not active"
+    },
+    {
+      "DOCNUM": "0000000000006022",
+      "COUNTR": "1",
+      "LOGDAT": "20261126",
+      "LOGTIM": "13:21:20",
+      "STATUS": "50",
+      "STATXT": "IDoc added"
+    },
+    {
+      "DOCNUM": "0000000000006022",
+      "COUNTR": "2",
+      "LOGDAT": "20261126",
+      "LOGTIM": "13:21:22",
+      "STATUS": "56",
+      "STATXT": "EDI: partner profile not available (partner CUST_310767, type KU, message ORDERS)"
+    }
+  ]
+}

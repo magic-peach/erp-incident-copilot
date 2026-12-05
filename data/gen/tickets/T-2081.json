@@ -1,0 +1,9 @@
+{
+  "id": "T-2081",
+  "title": "ZFI_INTERFACE_10 stopped running",
+  "description": "Job ZFI_INTERFACE_10 has been cancelled for the last runs. Nobody changed the job as far as I know.",
+  "reported_by": "HKAPOOR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-23T09:28:29+05:30"
+}

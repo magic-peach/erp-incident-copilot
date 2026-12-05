@@ -1,0 +1,9 @@
+{
+  "id": "T-2013",
+  "title": "Background job ZMM_SETTLE_37 cancelled",
+  "description": "Our MM batch job ZMM_SETTLE_37 shows status cancelled in SM37 since this morning. Can you look?",
+  "reported_by": "KDAS",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-26T08:40:01+05:30"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T-2059",
+  "title": "PO for RM-6432 blocked - vendor issue?",
+  "description": "I can't create the PO for RM-6432 (plant 1200). The vendor must be blocked again.",
+  "reported_by": "BKAPOOR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T08:47:23+05:30"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T-2067",
+  "title": "GST 5% code J1 gives an error",
+  "description": "We were told to use the new tax code J1 for 5% GST from this week, but invoices with it fail.",
+  "reported_by": "LPILLAI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T11:34:38+05:30"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T-2024",
+  "title": "IDoc 6005 in error",
+  "description": "Our new vendor 173925 started sending invoices by EDI today, but nothing gets created. IDoc 6005 is red.",
+  "reported_by": "DSINGH",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T06:24:48+05:30"
+}

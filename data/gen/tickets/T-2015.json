@@ -1,0 +1,9 @@
+{
+  "id": "T-2015",
+  "title": "Cannot post invoices in company code 5771",
+  "description": "Posting vendor invoices in company code 5771 fails with a number range error since this morning.",
+  "reported_by": "DREDDY",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T06:42:46+05:30"
+}

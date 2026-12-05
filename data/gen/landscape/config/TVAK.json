@@ -1,0 +1,21 @@
+{
+  "table": "TVAK",
+  "description": "Sales document types",
+  "key": [
+    "AUART"
+  ],
+  "rows": [
+    {
+      "AUART": "OR",
+      "BEZEI": "Standard order"
+    },
+    {
+      "AUART": "ZRE",
+      "BEZEI": "Returns"
+    },
+    {
+      "AUART": "ZOR",
+      "BEZEI": "Export order"
+    }
+  ]
+}

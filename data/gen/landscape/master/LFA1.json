@@ -1,0 +1,135 @@
+{
+  "table": "LFA1",
+  "description": "Vendor master: general data",
+  "key": [
+    "LIFNR"
+  ],
+  "rows": [
+    {
+      "LIFNR": "100234",
+      "NAME1": "Sahyadri Services LLP",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100388",
+      "NAME1": "Rheinland Antriebe GmbH",
+      "LAND1": "DE",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100512",
+      "NAME1": "Deccan Castings Pvt Ltd",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": "X"
+    },
+    {
+      "LIFNR": "100513",
+      "NAME1": "Deccan Castings Pvt Ltd (dup)",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": "X"
+    },
+    {
+      "LIFNR": "100771",
+      "NAME1": "Konkan Logistics",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100877",
+      "NAME1": "Malabar Packaging Co",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100990",
+      "NAME1": "Nilgiri Tools",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "105283",
+      "NAME1": "Madurai Tech Services",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "110765",
+      "NAME1": "Madurai Electricals",
+      "LAND1": "IN",
+      "SPERR": "X",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "106492",
+      "NAME1": "Jaipur Fluid Systems",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "111217",
+      "NAME1": "Kochi Agro Tools",
+      "LAND1": "IN",
+      "SPERR": "X",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "103195",
+      "NAME1": "Indore Electricals",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "102590",
+      "NAME1": "Indore Precision Castings",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "118886",
+      "NAME1": "Nagpur Steel Works",
+      "LAND1": "IN",
+      "SPERR": "X",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "108825",
+      "NAME1": "Kochi Tech Services",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "117746",
+      "NAME1": "Raipur Logistics",
+      "LAND1": "IN",
+      "SPERR": "X",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "107388",
+      "NAME1": "Bhopal Electricals",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "111948",
+      "NAME1": "Bhopal Agro Tools",
+      "LAND1": "IN",
+      "SPERR": "X",
+      "SPERM": ""
+    }
+  ]
+}

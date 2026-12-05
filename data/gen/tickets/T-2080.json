@@ -1,0 +1,9 @@
+{
+  "id": "T-2080",
+  "title": "FK02 says I am not authorized",
+  "description": "I need to change vendor master data for company code 2300 but FK02 says I have no authorization. My colleague can do it.",
+  "reported_by": "SMALIK",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-22T15:45:04+05:30"
+}

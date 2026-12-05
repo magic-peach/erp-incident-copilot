@@ -1,0 +1,9 @@
+{
+  "id": "T-2102",
+  "title": "WMMBXY messages from 333844 rejected",
+  "description": "We set up WMMBXY with customer 333844 this week, but every IDoc fails (e.g. 6020).",
+  "reported_by": "TBOSE",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T13:26:27+05:30"
+}

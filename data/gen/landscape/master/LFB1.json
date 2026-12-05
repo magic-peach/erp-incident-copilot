@@ -1,0 +1,136 @@
+{
+  "table": "LFB1",
+  "description": "Vendor master: company code data",
+  "key": [
+    "LIFNR",
+    "BUKRS"
+  ],
+  "rows": [
+    {
+      "LIFNR": "100234",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100234",
+      "BUKRS": "2000",
+      "AKONT": "160000",
+      "ZWELS": "U",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100388",
+      "BUKRS": "2000",
+      "AKONT": "160000",
+      "ZWELS": "U",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100512",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100771",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "100877",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "100990",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "105283",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "110765",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "106492",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "111217",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "103195",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "102590",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "118886",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "108825",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "117746",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    },
+    {
+      "LIFNR": "107388",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": "A"
+    },
+    {
+      "LIFNR": "111948",
+      "BUKRS": "1000",
+      "AKONT": "160000",
+      "ZWELS": "T",
+      "ZAHLS": ""
+    }
+  ]
+}

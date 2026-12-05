@@ -8,7 +8,7 @@ PYTHON  ?= python3.11
 RUNS    ?= 1
 PROVIDER ?= $(or $(LLM_PROVIDER),mock)
 
-.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean
+.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -35,7 +35,7 @@ test: ## Run the backend tests
 	cd backend && .venv/bin/pytest -q
 
 lint: ## Ruff (backend) and ESLint (frontend)
-	cd backend && .venv/bin/ruff check app tests ../eval && .venv/bin/ruff format --check app tests ../eval
+	cd backend && .venv/bin/ruff check app tests ../eval ../data && .venv/bin/ruff format --check app tests ../eval ../data
 	cd frontend && npm run lint
 
 typecheck: ## mypy (backend) and tsc (frontend)
@@ -55,3 +55,9 @@ build: ## Production build of the console
 
 clean: reset ## Remove runtime state, caches and build output
 	rm -rf frontend/.next backend/.pytest_cache backend/.mypy_cache backend/.ruff_cache
+
+data: ## Regenerate the dev/test tickets and landscape in data/gen (deterministic)
+	$(PY) data/generate.py
+
+data-check: ## Fail if data/gen differs from what data/generate.py produces
+	$(PY) data/generate.py && git diff --exit-code --stat -- data/gen data/splits.json

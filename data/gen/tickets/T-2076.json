@@ -1,0 +1,9 @@
+{
+  "id": "T-2076",
+  "title": "MIGO error for plant 1500 (Mysuru)",
+  "description": "Our new Mysuru plant 1500 went live. Goods receipts in MIGO fail with an error about the plant and company code.",
+  "reported_by": "HGHOSH",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T06:40:10+05:30"
+}

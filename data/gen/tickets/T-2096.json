@@ -1,0 +1,9 @@
+{
+  "id": "T-2096",
+  "title": "Report shows wrong totals",
+  "description": "In CRM-PRD the margin figures for November look wrong since the weekend load.",
+  "reported_by": "TGHOSH",
+  "priority": "P2",
+  "system": "CRM-PRD",
+  "created_at": "2026-11-25T17:41:28+05:30"
+}

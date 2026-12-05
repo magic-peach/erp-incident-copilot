@@ -1,0 +1,29 @@
+{
+  "table": "T001K",
+  "description": "Valuation area to company code assignment",
+  "key": [
+    "BWKEY"
+  ],
+  "rows": [
+    {
+      "BWKEY": "1000",
+      "BUKRS": "1000",
+      "BWMOD": "0001"
+    },
+    {
+      "BWKEY": "1200",
+      "BUKRS": "1000",
+      "BWMOD": "0001"
+    },
+    {
+      "BWKEY": "1400",
+      "BUKRS": "1000",
+      "BWMOD": "0001"
+    },
+    {
+      "BWKEY": "2100",
+      "BUKRS": "2000",
+      "BWMOD": "0001"
+    }
+  ]
+}

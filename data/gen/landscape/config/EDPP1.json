@@ -1,0 +1,190 @@
+{
+  "table": "EDPP1",
+  "description": "Partner master for EDI partners",
+  "key": [
+    "PARNUM",
+    "PARTYP"
+  ],
+  "rows": [
+    {
+      "PARNUM": "CUST_200099",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_200120",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_200017",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_100234",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "VEND_100771",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "VEND_100388",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "MMEDI"
+    },
+    {
+      "PARNUM": "BANK_NB01",
+      "PARTYP": "B",
+      "STATUS": "I",
+      "AGENT": "TREASURY"
+    },
+    {
+      "PARNUM": "PLMCLNT100",
+      "PARTYP": "LS",
+      "STATUS": "A",
+      "AGENT": "PLMEDI"
+    },
+    {
+      "PARNUM": "VEND_186693",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "VEND_127620",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_360592",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_300975",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_173925",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_372347",
+      "PARTYP": "KU",
+      "STATUS": "I",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_330504",
+      "PARTYP": "KU",
+      "STATUS": "I",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_380651",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_319752",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_307978",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_133309",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_307543",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_144288",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_382807",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_112910",
+      "PARTYP": "LI",
+      "STATUS": "A",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_323724",
+      "PARTYP": "KU",
+      "STATUS": "I",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_127850",
+      "PARTYP": "LI",
+      "STATUS": "I",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_324424",
+      "PARTYP": "KU",
+      "STATUS": "I",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_324872",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "CUST_333844",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    },
+    {
+      "PARNUM": "VEND_107658",
+      "PARTYP": "LI",
+      "STATUS": "I",
+      "AGENT": "APEDI"
+    },
+    {
+      "PARNUM": "CUST_310767",
+      "PARTYP": "KU",
+      "STATUS": "A",
+      "AGENT": "SDEDI"
+    }
+  ]
+}

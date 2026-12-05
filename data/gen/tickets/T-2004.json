@@ -1,0 +1,9 @@
+{
+  "id": "T-2004",
+  "title": "ZSD_BATCH_46 cancelled with a short dump",
+  "description": "The hourly job ZSD_BATCH_46 is cancelled each run since this morning, SM37 shows a dump.",
+  "reported_by": "NKAPOOR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T16:06:02+05:30"
+}
