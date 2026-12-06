@@ -298,6 +298,63 @@ The verifier never sees a fix that failed the dry run, never raises confidence a
 way to approve anything. The report scores its verdicts against the labels (in `eval/` only):
 its catch rate (wrong fixes rejected) and false-rejection rate (correct fixes rejected).
 
+## Phase 4 features
+
+Each feature is behind a flag that is off by default (see [PROPOSAL.md](PROPOSAL.md) for the
+reasoning and [DEMO.md](DEMO.md) for a walkthrough). None of them touches the validation path
+except to add a check.
+
+```mermaid
+flowchart LR
+    subgraph In["Ticket sources"]
+        CON[Console]
+        MAIL["Email<br/>POST /intake/email · .eml folder · Mailpit API"]
+        SLACK["Slack events<br/>v0 HMAC, 300 s window"]
+        AUD["Config auditor<br/>6 rule families, no model"]
+    end
+    MAIL & SLACK -. "INTAKE=on" .-> RTK[(runtime_tickets<br/>T-8001 up, one per message)]
+    AUD -. "AUDITOR=on · one click" .-> RTK
+    CON --> INV
+    RTK --> INV[Investigator]
+
+    LIB[(fix library<br/>approved + rolled back)] --> MEM["BM25 memory<br/>top 3, ≥2 shared terms"]
+    MEM -. "MEMORY=on: memory:FIX-… records" .-> INV
+    INV --> CHK{"Citation checks<br/>+ every sentence needs<br/>current evidence"}
+    CHK --> DRY{Dry run}
+    DRY --> BR["Blast radius<br/>dependency map · rules TOML"]
+    BR -. "BLAST_RADIUS=on" .-> GATE{"High risk?<br/>typed APPROVE T-… + comment"}
+    GATE --> APPLY[Applier]
+    APPLY --> LOG[(append-only audit log)]
+    APPLY --> LIB
+    LOG --> OUT["/dashboard · /outcomes.csv<br/>simulated rows flagged"]
+
+    subgraph Land["Landscape (synthetic)"]
+        S4[S/4 tables]
+        PLAN["PLAN_* · lookup_planning"]
+        WMS["WMS_* · lookup_wms"]
+    end
+    INV -. read .-> Land
+```
+
+| Piece | Where | Guardrail |
+|---|---|---|
+| Memory | [`backend/app/memory.py`](../backend/app/memory.py) | a sentence citing only memory, or evidence made only of memory, is rejected |
+| Blast radius | [`backend/app/deps.py`](../backend/app/deps.py), [`config/blast_radius.toml`](../config/blast_radius.toml) | the API returns 422 for a high-risk approval without the phrase and a comment |
+| Dependency map | [`data/deps_map.py`](../data/deps_map.py) | validated against the rows; a reference must point at a key field |
+| Outcomes | [`backend/app/outcomes.py`](../backend/app/outcomes.py), [`config/outcomes.toml`](../config/outcomes.toml) | read-only; hours saved is labelled an estimate; simulated rows are counted and bannered |
+| Auditor | [`backend/app/auditor.py`](../backend/app/auditor.py), [`config/auditor.toml`](../config/auditor.toml) | findings only cite rows; fixes are dry-run checked and applied only through a ticket |
+| Cross-system | [`backend/app/agent/tools.py`](../backend/app/agent/tools.py), [`data/cross_gen.py`](../data/cross_gen.py) | tools exist only when the data does; run logs are read-only |
+| Intake | [`backend/app/intake.py`](../backend/app/intake.py) | Slack signature checked; duplicates by Message-ID / event ID; secrets from env only |
+
+**Eval for these features.**
+- Memory is rebuilt from nothing in each run. A simulated approver
+  ([`eval/oracle_approver.py`](../eval/oracle_approver.py)) approves correct fixes and rolls back
+  wrong ones.
+- The auditor is scored for precision and recall on a seeded landscape with planted problems and
+  decoys ([`eval/auditor_eval.py`](../eval/auditor_eval.py)).
+- The cross-system and high-risk tickets have their own splits (`cross_dev`, `cross_test`,
+  `risk_dev`) in `data/gen-phase4/`, so the phase 3 dev and test comparisons are unchanged.
+
 ## Evaluation design
 
 - **Three splits.** `legacy` is the original 25 hand-written tickets. `dev` and `test` are 60

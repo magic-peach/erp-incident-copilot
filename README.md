@@ -187,6 +187,25 @@ How to read this:
   tickets, and it overwrote this run's full report (details in the report file). A complete
   rerun on a paid tier, or on OpenAI or Anthropic, is the next thing to do.
 
+## Phase 4 features (off by default)
+
+Each is behind a flag and stays off until a real run measures it. Details are in
+[docs/PROPOSAL.md](docs/PROPOSAL.md), and a ten-minute walkthrough is in
+[docs/DEMO.md](docs/DEMO.md).
+
+| Flag | What it adds | Console |
+|---|---|---|
+| `MEMORY=on` | similar past fixes (rolled-back ones as negatives) as citable `memory:FIX-…` records; current evidence is still required in every sentence | "Similar past fixes", `/fixes` |
+| `BLAST_RADIUS=on` | processes, dependent rows, jobs, users and the rollback plan above each diff; high-risk approvals need a typed phrase and a comment | ticket page |
+| `AUDITOR=on` | config findings with no ticket (QAS drift, SoD, locked job users, number ranges, …); one click makes a ticket | `/findings` |
+| `INTAKE=on` | tickets from email (raw, `.eml` folder or a Mailpit API) and signed Slack events, with one reply each | source badge |
+| (always) | outcomes from the audit log, with CSV export; hours saved is labelled an estimate | `/dashboard` |
+| (data) | planning and WMS systems with their own tools, for incidents whose cause is in another system | — |
+
+Measured so far: the auditor finds 8 of 8 planted problems and none of the 10 decoys on the
+seeded dev variant ([report](eval/reports/20261206T072429Z-4a0d426-auditor-dev.md)). The
+other features have no model runs yet.
+
 ## How it's built
 
 | Part | Where |
