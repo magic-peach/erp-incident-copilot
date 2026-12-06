@@ -277,13 +277,22 @@ gives accuracy by agreement level. All samples count against the call budget.
 
 ### Fix verifier (`VERIFIER`)
 
-After a change set passes the dry run, one more call sees the diagnosis, the cited error
-records (those that look like errors, else all cited records, at most eight, numbered V1..Vn)
-and the dry-run diff, and must say for each error whether the change explains it. The fix is
-rejected if the reply isn't valid JSON, misses an error, or marks one unexplained. A rejected
-attempt is recorded as failed with the reviewer's notes, and the notes are fed into one more
-fix attempt (within `FIX_ATTEMPTS`). A second rejection escalates with the notes in the
-handover.
+After a change set passes the dry run, one more call sees the diagnosis, the cited records
+(error-like ones first, at most eight, numbered V1..Vn) and the dry-run diff. For each
+record it says whether it is an *error* (a failure message, a cancelled job, an error status,
+a failed authorization check) or *context* (reference data), and for each error whether the
+change removes its cause, so that repeating the failed step wouldn't produce it again. The
+fix is rejected if the reply isn't valid JSON, skips a record, leaves an error unexplained,
+or finds no error at all. A rejected attempt is recorded as failed with the reviewer's notes,
+and the notes are fed into one more fix attempt (within `FIX_ATTEMPTS`). A second rejection
+escalates with the notes in the handover.
+
+The first version asked whether the change touched the row each cited record was about. On
+the first 20 Gemini dev tickets it rejected 8 of the 15 correct fixes it reviewed and caught
+no wrong one (`eval/reports/20261206T041938Z-418285a-gemini-gemini-3.5-flash-lite-partial.md`):
+an IDoc status or a cancelled job is logged on a different row from the configuration or
+variant the fix changes. The current version separates errors from context and asks about
+causes instead.
 
 The verifier never sees a fix that failed the dry run, never raises confidence and has no
 way to approve anything. The report scores its verdicts against the labels (in `eval/` only):

@@ -160,9 +160,12 @@ def test_no_majority_escalates_with_competing_hypotheses(tools: ToolBox) -> None
 # --------------------------------------------------------------------------- verifier
 
 
-def _verdict(explained: bool, verdict: str = "accept") -> str:
+def _verdict(explained: bool, verdict: str = "accept", kind: str = "error") -> str:
     return json.dumps(
-        {"checks": [{"ref": "V1", "explained": explained, "why": "x"}], "verdict": verdict}
+        {
+            "checks": [{"ref": "V1", "kind": kind, "explained": explained, "why": "x"}],
+            "verdict": verdict,
+        }
     )
 
 
@@ -233,3 +236,28 @@ def test_verifier_never_sees_a_fix_that_failed_the_dry_run(tools: ToolBox) -> No
     provider = MockProvider(scripted=[answer] * 6)
     out = _run(_reasoner(provider, tools, verifier=True).diagnose(_ticket("T-1102"), RESULTS))
     assert out.diagnosis.escalate and all(p.purpose != "verify" for p in seen)
+
+
+def test_verifier_needs_at_least_one_error_but_ignores_context(tools: ToolBox) -> None:
+    # Every cited record marked context: nothing for the fix to address, so it's rejected.
+    only_context = _verdict(True, kind="context")
+    provider = MockProvider(
+        scripted=[json.dumps(GOOD), json.dumps(FIX), only_context, json.dumps(FIX), only_context]
+    )
+    out = _run(_reasoner(provider, tools, verifier=True).diagnose(_ticket("T-1102"), RESULTS))
+    assert out.diagnosis.escalate
+    assert "no error among the cited records" in out.fix_attempts[0].problems[0]
+    # A context record left "unexplained" doesn't reject when an error is explained.
+    two = {**GOOD, "evidence": [*GOOD["evidence"], {"id": DECOY, "why": "plant"}]}
+    reply = json.dumps(
+        {
+            "checks": [
+                {"ref": "V1", "kind": "error", "explained": True, "why": "x"},
+                {"ref": "V2", "kind": "context", "explained": False, "why": "x"},
+            ],
+            "verdict": "accept",
+        }
+    )
+    provider = MockProvider(scripted=[json.dumps(two), json.dumps(FIX), reply])
+    out = _run(_reasoner(provider, tools, verifier=True).diagnose(_ticket("T-1102"), RESULTS2))
+    assert not out.diagnosis.escalate and out.fix_attempts[0].verifier["verdict"] == "accept"

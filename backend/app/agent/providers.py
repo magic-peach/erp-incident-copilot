@@ -556,7 +556,9 @@ class MockProvider(Provider):
             refs = prompt.context.get("refs", [])
             text = json.dumps(
                 {
-                    "checks": [{"ref": r, "explained": True, "why": "mock"} for r in refs],
+                    "checks": [
+                        {"ref": r, "kind": "error", "explained": True, "why": "mock"} for r in refs
+                    ],
                     "verdict": "accept",
                 }
             )

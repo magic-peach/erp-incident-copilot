@@ -614,11 +614,17 @@ class Reasoner:
         out: ReasonerResult,
         attempt: int,
     ) -> dict[str, Any]:
-        """Does the dry-run diff explain every cited error? Can only reject."""
+        """Does the change remove the cause of every cited error? Can only reject.
+
+        v1 asked whether the change touched the row each cited record was about. On the
+        first 20 Gemini dev tickets it rejected 8 of 15 correct fixes (and no wrong one):
+        a cancelled job or an IDoc status is logged on a different row from the one the fix
+        changes. v2 asks the review to mark each record error or context and to judge
+        whether the change removes each error's cause."""
         assert self.tools.preview is not None
         cited = [pool[c.id] for c in draft.evidence if c.id in pool]
-        errors = [r for r in cited if SEVERE.search(r.text)] or cited
-        errors = errors[:8]
+        # Every cited record, error-like ones first; the review says which are errors.
+        errors = sorted(cited, key=lambda r: not SEVERE.search(r.text))[:8]
         refs = [f"V{i}" for i in range(1, len(errors) + 1)]
         error_lines = [f"{v} [{r.id}] {r.text[:200]}" for v, r in zip(refs, errors, strict=True)]
         diff_lines = [_render_diff(d) for d in self.tools.preview(fix.change_set)]
@@ -642,12 +648,22 @@ class Reasoner:
                 checks[ref] = c
         notes = []
         unexplained = []
+        error_count = 0
         for v, r in zip(refs, errors, strict=True):
             c = checks.get(v)
-            if c is None or c.get("explained") is not True:
+            if c is None:
                 unexplained.append(r.id)
-                why = str(c.get("why", "")) if c else "the review did not cover this error"
-                notes.append(f"{r.id}: not explained by the change ({why[:200]})")
+                notes.append(f"{r.id}: the review did not cover this record")
+                continue
+            if c.get("kind") == "context":
+                continue
+            # Anything not marked context counts as an error (a missing kind included).
+            error_count += 1
+            if c.get("explained") is not True:
+                unexplained.append(r.id)
+                notes.append(f"{r.id}: not explained by the change ({str(c.get('why', ''))[:200]})")
+        if raw and checks and not error_count and not notes:
+            notes.append("the review found no error among the cited records for the fix to address")
         if not raw:
             notes.append("the review reply was not valid JSON, so the fix was not accepted")
         verdict = "accept" if raw and not notes and raw.get("verdict") == "accept" else "reject"

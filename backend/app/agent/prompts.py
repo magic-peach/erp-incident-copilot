@@ -464,10 +464,11 @@ VERIFY_SCHEMA: dict[str, Any] = {
                 "type": "object",
                 "properties": {
                     "ref": {"type": "string"},
+                    "kind": {"type": "string", "enum": ["error", "context"]},
                     "explained": {"type": "boolean"},
                     "why": {"type": "string"},
                 },
-                "required": ["ref", "explained", "why"],
+                "required": ["ref", "kind", "explained", "why"],
             },
         },
         "verdict": {"type": "string", "enum": ["accept", "reject"]},
@@ -486,17 +487,24 @@ def verify_prompt(ticket: Ticket, root_cause: str, errors: list[str], diff: list
 
 Diagnosis: {root_cause}
 
-Errors the diagnosis cites (V1, V2, ...):
+Records the diagnosis cites (V1, V2, ...):
 {error_lines}
 
 What the fix would change (dry run, before -> after):
 {diff_lines}
 
-For EVERY error above, decide whether this change would make that error go away: the changed
-row must be the one the error is about, and the new value must remove the cause. Set
-"explained": false if the change touches a different row or field, leaves the cause in place,
-or you can't tell from the error text. In "why", quote what in the error or the diff decides it.
-verdict is "accept" only if every error is explained.
+Check EVERY record above:
+1. "kind": "error" if it records a failure or symptom (an error message, a cancelled job, an
+   error status, a failed authorization check); "context" if it is reference data shown to
+   support the diagnosis (a master-data or config row, a change document).
+2. For an error, "explained": true only if this change removes its cause, so that repeating
+   the failed step would not produce this error again. The change usually edits a different
+   row from the one the error is logged on (an IDoc error is fixed in its configuration, a
+   cancelled job by fixing what it needed); that is expected and is not a reason to reject.
+   Set "explained": false if the change leaves the cause in place, fixes something that would
+   not produce this error, or you can't tell. For context records set "explained": true.
+In "why", quote what in the record or the diff decides it.
+verdict is "accept" only if every error is explained and at least one record is an error.
 
 Reply with one JSON object and nothing else:
-{{"checks": [{{"ref": "V1", "explained": true, "why": "..."}}], "verdict": "accept"}}"""
+{{"checks": [{{"ref": "V1", "kind": "error", "explained": true, "why": "..."}}], "verdict": "accept"}}"""
