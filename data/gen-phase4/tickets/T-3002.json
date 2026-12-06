@@ -1,0 +1,9 @@
+{
+  "id": "T-3002",
+  "title": "No goods receipts in plant 3700 from the new warehouse 872",
+  "description": "Since go-live of warehouse 872 for plant 3700, inbound deliveries (e.g. 187988104) are put away in the warehouse but never get a goods receipt in S4.",
+  "reported_by": "AVERMA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T16:28:00+05:30"
+}

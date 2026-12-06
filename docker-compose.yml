@@ -13,6 +13,16 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       CORS_ORIGINS: http://localhost:3000
+      # Phase 4 flags (off by default; see .env.example)
+      MEMORY: ${MEMORY:-off}
+      BLAST_RADIUS: ${BLAST_RADIUS:-off}
+      AUDITOR: ${AUDITOR:-off}
+      INTAKE: ${INTAKE:-off}
+      # Empty by default: intake replies go to runtime/intake/outbox. To use the
+      # Mailpit service below, set SMTP_HOST=mailpit and MAILPIT_API=http://mailpit:8025.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      MAILPIT_API: ${MAILPIT_API:-}
     ports:
       - "8000:8000"
     volumes:
@@ -27,6 +37,17 @@ services:
       - "3000:3000"
     depends_on:
       - backend
+
+  # Local test mailbox for the email-intake demo. Opt-in only:
+  #   docker compose --profile email up
+  # Pinned version, ports bound to 127.0.0.1, and no relay configured, so
+  # nothing it receives leaves this machine. Web inbox: http://127.0.0.1:8025
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    profiles: ["email"]
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
 volumes:
   runtime:

@@ -110,6 +110,9 @@ def test_search_logs_all_words_across_sources(tools: ToolBox) -> None:
 def test_call_rejects_unknown_tool_and_bad_args(tools: ToolBox) -> None:
     assert "unknown tool" in (tools.call("delete_everything", {}).note or "")
     assert "invalid arguments" in (tools.call("get_job_log", {"job": "X"}).note or "")
+    # A string where an object belongs (seen from llama3.1:8b on the test split).
+    org = tools.call("get_master_data", {"object_type": "vendor", "key": "100512", "org": "1000"})
+    assert "invalid arguments" in (org.note or "")
 
 
 def test_resolve_round_trips_every_returned_id(tools: ToolBox) -> None:
@@ -167,3 +170,30 @@ def test_lookup_config_matches_inside_list_fields(tools: ToolBox) -> None:
     r = tools.lookup_config("E070", {"OBJECTS": "T001K/BWKEY=1100"})
     assert [x.data["TRKORR"] for x in r.records] == ["DEVK900806"]
     assert r.records[0].data["IMPORTED_PRD"] == ""
+
+
+def test_schema_for_lists_key_columns_and_a_real_row(tools: ToolBox) -> None:
+    schema = tools.ls.schema_for("T001K")
+    assert schema.key == ["BWKEY"]
+    assert {"BWKEY", "BUKRS", "BWMOD"} <= set(schema.columns)
+    assert schema.example is not None and schema.example["BWKEY"] in {
+        r["BWKEY"] for r in tools.ls.load_table("T001K").rows
+    }
+    assert "key fields BWKEY" in schema.render()
+
+
+def test_writable_tables_exclude_history_and_logs(tools: ToolBox) -> None:
+    from app.fixes.planner import writable_tables
+
+    names = writable_tables(tools.ls)
+    assert "T001K" in names and "AGR_1251" in names and "MARC" in names
+    assert not {"CDHDR", "E070", "EDIDC", "EDIDS"} & set(names)
+
+
+def test_only_a_full_key_lookup_proves_a_row_is_missing(tools: ToolBox) -> None:
+    partial = tools.lookup_config("T001K", {"LAND1": "IN", "ORT01": "1100"})
+    assert partial.records == [] and "full key of T001K: BWKEY" in (partial.note or "")
+    full = tools.lookup_config("T001K", {"BWKEY": "1100"})
+    assert [r.id for r in full.records] == ["config:T001K/BWKEY=1100#absent"]
+    assert tools.resolve("config:T001K/LAND1=IN,ORT01=1100#absent") is None
+    assert tools.resolve("config:T001K/BWKEY=1100#absent") is not None

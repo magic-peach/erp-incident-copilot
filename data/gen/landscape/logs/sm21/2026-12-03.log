@@ -1,0 +1,39 @@
+00:46:53 RFC destination PLMCLNT100 responded in 82 ms
+02:11:21 Work process 12 restarted after timeout (dialog step > 600s)
+02:13:32 Gateway: connection from 10.4.2.17 accepted
+05:53:23 Spool: 68 requests processed
+06:59:17 Memory: extended memory 10% used
+07:04:59 RFC destination PLMCLNT100 responded in 18 ms
+07:17:27 RFC destination PLM_HTTP: connection ok (230ms)
+07:28:58 RFC destination PLM_HTTP: connection ok (230ms)
+07:39:32 MIGO: plant 1783 is not assigned to a company code (user SIYER)
+08:01:12 Logon failed for user SGUPTA (reason: wrong password)
+08:03:40 Password changed for user SGUPTA
+08:03:41 Logon successful (type=A, method=password) user SGUPTA
+08:06:03 Enqueue: lock table 41% used
+08:47:47 Enqueue: lock table 41% used
+09:03:29 RFC destination PLMCLNT100 responded in 84 ms
+09:11:55 Authorization check failed: user SGUPTA object V_VBAK_AAT (VA01)
+09:52:30 Runtime error TIME_OUT in program ZFI_AGING_REPORT, user AFERNANDES
+11:50:27 Transaction Canceled 00 058 ( SE16N authority check )
+11:59:27 Enqueue: lock table 41% used
+12:14:20 MIGO: plant 1791 is not assigned to a company code (user NSETHI)
+12:42:09 Work process 94: restarted after timeout
+13:02:28 FB60: tax code W4 is not defined in procedure TAXINN (user BVERMA)
+13:08:35 Database: connection pool size 40/60
+14:29:32 RFC destination PLMCLNT100 responded in 91 ms
+15:03:58 Logon successful (type=A, method=password) user LWONG
+15:22:32 Memory: extended memory 85% used
+15:26:21 Enqueue: lock table 41% used
+16:49:38 Database: connection pool size 43/60
+17:35:13 Work process 12 restarted after timeout (dialog step > 600s)
+17:43:16 ME21N: material SF-8070 is not maintained in plant 1100 (user TVERMA)
+17:47:18 Database: connection pool size 46/60
+18:48:40 Spool: 65 requests processed
+20:15:19 Gateway: connection from 10.4.2.17 accepted
+21:25:07 Logon successful (type=A, method=password) user LWONG
+21:55:43 Spool: 29 requests processed
+22:03:01 Background processing: 64 jobs released
+22:40:02 RFC destination PLMCLNT100 responded in 74 ms
+23:00:57 Background processing: 63 jobs released
+23:26:28 Logon successful (type=A, method=password) user RKUMAR

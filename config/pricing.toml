@@ -1,0 +1,52 @@
+# USD per million tokens, used by eval/replay.py to cost each model call.
+# Checked on 2026-12-05. Prices change: check the source before relying on them.
+# A model that isn't listed is reported with an unknown cost, never a guessed one.
+
+[models."claude-sonnet-5-5"]
+input = 2.00
+output = 10.00
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+
+[models."gpt-5-mini"]
+input = 0.25
+output = 2.00
+source = "https://developers.openai.com/api/docs/pricing.md (model marked deprecated)"
+
+[models."openai/gpt-oss-120b"]
+input = 0.15
+output = 0.60
+source = "https://console.groq.com/docs/changelog (Groq; the model page listed 0.33/0.71 in older text)"
+
+[models."qwen/qwen3.8-27b"]
+input = 0.80
+output = 4.00
+source = "https://console.groq.com/docs/model/qwen/qwen3.8-27b (Groq)"
+
+[models."llama3.1:8b"]
+input = 0.0
+output = 0.0
+source = "runs locally on Ollama: no per-token price"
+
+[models."qwen2.5:7b"]
+input = 0.0
+output = 0.0
+source = "runs locally on Ollama: no per-token price"
+
+[models."rules-v1"]
+input = 0.0
+output = 0.0
+source = "the mock provider: no model is called"
+
+# Gemini API free tier. Checked 2026-12-05.
+# Price: https://ai.google.dev/gemini-api/docs/pricing lists Flash-Lite input and output as
+# "Free of charge" on the free tier (prompts may be used to improve Google's products).
+# Rate limits: https://ai.google.dev/gemini-api/docs/rate-limits says limits are per project and
+# shown in AI Studio; it does not publish the free-tier numbers. GEMINI_RPM=15 and GEMINI_RPD=500
+# (config.py defaults) follow AI Studio dashboards reported on discuss.ai.google.dev for
+# Flash-Lite in 2026; they are NOT verified for this key. Check AI Studio and override them.
+[models."gemini-3.5-flash-lite"]
+input = 0.0
+output = 0.0
+source = "https://ai.google.dev/gemini-api/docs/pricing (free tier)"
+free_tier_rpm = 15
+free_tier_rpd = 500

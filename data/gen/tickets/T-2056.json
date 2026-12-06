@@ -1,0 +1,9 @@
+{
+  "id": "T-2056",
+  "title": "Vendor 133309 invoices: tax code missing?",
+  "description": "E-invoices from 133309 fail. Probably the new GST code again, like last month.",
+  "reported_by": "VJOSHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T06:44:04+05:30"
+}

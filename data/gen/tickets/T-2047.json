@@ -1,0 +1,9 @@
+{
+  "id": "T-2047",
+  "title": "ZMM_REVAL_58: authorization problem in the job?",
+  "description": "Job ZMM_REVAL_58 was cancelled. I think the batch user lost authorizations after the role cleanup.",
+  "reported_by": "PMALIK",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T08:35:38+05:30"
+}

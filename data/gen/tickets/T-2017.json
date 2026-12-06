@@ -1,0 +1,9 @@
+{
+  "id": "T-2017",
+  "title": "SHPCON from 300975: partner profile missing?",
+  "description": "IDoc 6004 from 300975 fails. I guess the partner profile wasn't created.",
+  "reported_by": "BNAIDU",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T15:19:17+05:30"
+}

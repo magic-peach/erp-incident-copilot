@@ -1,0 +1,9 @@
+{
+  "id": "T-2019",
+  "title": "Cannot order RM-8650 for plant 1100",
+  "description": "Creating a purchase order for RM-8650 in plant 1100 fails, it works for plant 1200.",
+  "reported_by": "LSINGH",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T15:57:23+05:30"
+}

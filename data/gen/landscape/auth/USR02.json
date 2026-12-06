@@ -1,0 +1,1849 @@
+{
+  "table": "USR02",
+  "description": "User master logon data",
+  "key": [
+    "BNAME"
+  ],
+  "rows": [
+    {
+      "BNAME": "AFERNANDES",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "KMEHTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20210301",
+      "GLTGB": "99991231",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "LWONG",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20220101",
+      "GLTGB": "99991231",
+      "CLASS": "LOGISTICS"
+    },
+    {
+      "BNAME": "PRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20190901",
+      "GLTGB": "99991231",
+      "CLASS": "PLANNING"
+    },
+    {
+      "BNAME": "RKUMAR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20230115",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "SNAIR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200601",
+      "GLTGB": "99991231",
+      "CLASS": "PRODUCTION"
+    },
+    {
+      "BNAME": "HSCHULZ",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20180401",
+      "GLTGB": "99991231",
+      "CLASS": "LOGISTICS"
+    },
+    {
+      "BNAME": "MPATEL",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20210101",
+      "GLTGB": "99991231",
+      "CLASS": "PURCHASING"
+    },
+    {
+      "BNAME": "SGUPTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20240701",
+      "GLTGB": "99991231",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "ANAIR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20220801",
+      "GLTGB": "99991231",
+      "CLASS": "CONTROLLING"
+    },
+    {
+      "BNAME": "JSMITH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20170301",
+      "GLTGB": "20261130",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "TBAKER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20160101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "BATCH_FI",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20150101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "BATCH_SD",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20150101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "BATCH_MM",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20150101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "BATCH_HR",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20150101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "BASIS01",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20150101",
+      "GLTGB": "99991231",
+      "CLASS": "BASIS"
+    },
+    {
+      "BNAME": "ADESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "VMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "JBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "NDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_HR89",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "MBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "NKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "JMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "MRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "MDM"
+    },
+    {
+      "BNAME": "MVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "BATCH_HR22",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "HJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "VSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "TVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "LKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "MJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "TDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "NPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "JNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_QM93",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "DJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SECURITY"
+    },
+    {
+      "BNAME": "KDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "LJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_FI50",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "AREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SECURITY"
+    },
+    {
+      "BNAME": "RDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "LSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "LKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_WM49",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "KJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "LSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "DSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "NSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "VMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "SIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "SPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "20261128",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "HNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "HR"
+    },
+    {
+      "BNAME": "BIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "MDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "DBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "LSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "ASHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "MDM"
+    },
+    {
+      "BNAME": "RSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "NBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "ARAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "BVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_SD80",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "MDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SECURITY"
+    },
+    {
+      "BNAME": "GKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_PP98",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "JKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "RPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "DDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "BATCH_SD98",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "RIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "SVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "LIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "TREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_FI42",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "VVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SECURITY"
+    },
+    {
+      "BNAME": "RVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "NREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "SBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_CO73",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "VDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "PMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_SD81",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "TDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "HKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "JSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "20261128",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "DMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "HR"
+    },
+    {
+      "BNAME": "NNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "HPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "DKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "AMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "AGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "VIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "RMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "VJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "SDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "BKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "HSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "MKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "AKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "SKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "NDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "PSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "LPILLAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "GJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "ADAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "HBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "JDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_PP66",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "BSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "RSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_PP90",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "HMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "GRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "JDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "HGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "20261119",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "KSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "HR"
+    },
+    {
+      "BNAME": "BSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "SKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "LRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "TKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "SMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "HDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "20261120",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "RDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "HR"
+    },
+    {
+      "BNAME": "HKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "20261119",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "MGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "HR"
+    },
+    {
+      "BNAME": "PJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "JIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "SDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "BRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "RMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "HDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "JMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "MMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "AMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "MDM"
+    },
+    {
+      "BNAME": "JSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "BATCH_PP79",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "RKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SECURITY"
+    },
+    {
+      "BNAME": "ANAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "SJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "TSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "SRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "LMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "PKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "KDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "TGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "ADUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "PNAIDU",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "20261126",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "NJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "HR"
+    },
+    {
+      "BNAME": "HVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "VBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "RGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KSHARMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "TBOSE",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "HSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "MDM"
+    },
+    {
+      "BNAME": "LVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "BMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "RDAS",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "RREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "KRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "HMALIK",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "FINANCE"
+    },
+    {
+      "BNAME": "TDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GDESAI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "SREDDY",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "HIYER",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "MDM"
+    },
+    {
+      "BNAME": "TMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "TSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "DSETHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_MM9",
+      "USTYP": "B",
+      "UFLAG": "64",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "SSINGH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SECURITY"
+    },
+    {
+      "BNAME": "BKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BATCH_SD24",
+      "USTYP": "B",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "TECHNICAL"
+    },
+    {
+      "BNAME": "PKAPOOR",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "IT"
+    },
+    {
+      "BNAME": "PGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "BGHOSH",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "DDUTTA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "JJOSHI",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "NMENON",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "AVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "SALES"
+    },
+    {
+      "BNAME": "VKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "GVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "RKHAN",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "GENERAL"
+    },
+    {
+      "BNAME": "DVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "PVERMA",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    },
+    {
+      "BNAME": "NRAO",
+      "USTYP": "A",
+      "UFLAG": "0",
+      "GLTGV": "20200101",
+      "GLTGB": "99991231",
+      "CLASS": "BUSINESS"
+    }
+  ]
+}

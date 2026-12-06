@@ -1,0 +1,18 @@
+00:42:36 Database: connection pool size 12/60
+01:57:01 Memory: extended memory 94% used, heap allocation failed for work process 4
+02:00:02 Background job ZMM_EXTRACT_41 cancelled: step user BATCH_PP79 locked
+03:50:28 Work process 21: restarted after timeout
+05:16:26 Spool: 76 requests processed
+05:22:37 RFC destination PLMCLNT100 responded in 91 ms
+07:41:37 Spool: 87 requests processed
+07:49:31 Background processing: 10 jobs released
+07:57:17 RFC destination PLMCLNT100 responded in 40 ms
+10:31:16 Background processing: 72 jobs released
+10:46:58 Spool: 17 requests processed
+12:21:41 Memory: extended memory 32% used
+17:17:09 VA01: customer 320987 is not defined for sales area 1000/10/00 (user BSETHI)
+17:45:28 ME21N: material SF-2261 is not maintained in plant 1000 (user LJOSHI)
+17:48:19 Memory: extended memory 17% used
+18:35:59 Memory: extended memory 81% used
+20:04:52 Memory: extended memory 74% used
+22:34:03 Database: connection pool size 26/60

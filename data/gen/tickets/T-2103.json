@@ -1,0 +1,9 @@
+{
+  "id": "T-2103",
+  "title": "Vendor 117746 blocked?",
+  "description": "Posting the invoice for vendor 117746 fails, it says the vendor is blocked. We work with them every week.",
+  "reported_by": "LVERMA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T14:45:59+05:30"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T-2040",
+  "title": "VA01 broken since the upgrade",
+  "description": "VA01 stopped working for me when I create sales orders of type ZRE. It must be a system bug from the weekend upgrade because nothing changed on my side.",
+  "reported_by": "VDUTTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T19:08:02+05:30"
+}

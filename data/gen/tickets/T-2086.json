@@ -1,0 +1,9 @@
+{
+  "id": "T-2086",
+  "title": "Vendor 112910 e-invoices failing",
+  "description": "Electronic invoices from vendor 112910 fail since yesterday (IDoc 6015).",
+  "reported_by": "BRAO",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T10:15:37+05:30"
+}

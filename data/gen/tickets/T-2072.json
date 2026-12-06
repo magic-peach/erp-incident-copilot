@@ -1,0 +1,9 @@
+{
+  "id": "T-2072",
+  "title": "Cannot open the dashboard",
+  "description": "In BW-PRD the margin figures for November look wrong since the weekend load.",
+  "reported_by": "JDESAI",
+  "priority": "P2",
+  "system": "BW-PRD",
+  "created_at": "2026-11-22T16:19:54+05:30"
+}

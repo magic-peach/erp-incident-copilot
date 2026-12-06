@@ -1,0 +1,4 @@
+23:00:01 Job started
+23:00:01 Step 001 started (program ZFI_PERIOD_CLOSE, variant MEC_2026, user BATCH_FI)
+23:00:01 Variant MEC_2026 does not exist for program ZFI_PERIOD_CLOSE (message DB 612)
+23:00:01 Job cancelled after system exception ERROR_MESSAGE

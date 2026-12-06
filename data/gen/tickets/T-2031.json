@@ -1,0 +1,9 @@
+{
+  "id": "T-2031",
+  "title": "No authorization for VA01",
+  "description": "I need to create sales orders of type ZSO but VA01 says I have no authorization. My colleague can do it.",
+  "reported_by": "LSETHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T06:53:34+05:30"
+}

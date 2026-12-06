@@ -1,0 +1,38 @@
+00:43:25 Work process 58: restarted after timeout
+00:49:18 Memory: extended memory 81% used
+01:33:45 Database: connection pool size 40/60
+01:58:44 Runtime error TSV_TNEW_PAGE_ALLOC_FAILED in program ZHR_PAYROLL_SIM, user BATCH_HR
+01:58:45 Memory: extended memory 93% used, heap allocation failed for work process 7
+02:00:01 Background job ZMM_MRP_NIGHTLY cancelled: step user BATCH_MM locked
+02:07:58 Database: connection pool size 40/60
+02:16:17 Transaction Canceled 00 058 ( SE16N authority check )
+02:17:01 Work process 12 restarted after timeout (dialog step > 600s)
+02:17:03 Logon successful (type=A, method=password) user HSCHULZ
+02:38:54 Database: connection pool size 40/60
+02:42:41 Memory: extended memory 84% used
+03:50:47 Work process 74: restarted after timeout
+04:05:08 Database: connection pool size 95/60
+04:27:38 Work process 91: restarted after timeout
+05:16:03 Logon successful (type=A, method=password) user PRAO
+05:45:27 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+07:33:07 Spool: 81 requests processed
+07:34:39 Database: connection pool size 81/60
+08:48:08 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+08:55:07 Gateway: connection from 10.4.2.17 accepted
+09:05:08 Database: connection pool size 39/60
+09:40:19 Database: connection pool size 40/60
+10:27:31 Memory: extended memory 53% used
+10:33:39 Enqueue: lock table 41% used
+10:35:26 Enqueue: lock table 41% used
+10:48:08 FB60: tax code P8 is not defined in procedure TAXINN (user LKHAN)
+12:09:34 Gateway: connection from 10.4.2.17 accepted
+12:56:03 RFC destination PLMCLNT100 responded in 29 ms
+13:12:22 RFC destination PLM_HTTP: connection ok (230ms)
+14:28:45 Transaction Canceled 00 058 ( SE16N authority check )
+14:43:59 MIRO: vendor 117746 is blocked for posting (central block)
+15:30:51 RFC destination PLMCLNT100 responded in 41 ms
+18:28:52 Spool: 31 requests processed
+19:31:45 Database: connection pool size 61/60
+20:29:59 Spool: 82 requests processed
+22:37:21 Database: connection pool size 95/60
+23:23:01 RFC destination PLM_HTTP: connection ok (230ms)

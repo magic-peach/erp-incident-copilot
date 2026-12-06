@@ -1,0 +1,51 @@
+00:16:56 Work process 29: restarted after timeout
+01:14:02 Logon successful (type=A, method=password) user RKUMAR
+01:52:29 Spool: 11 requests processed
+01:57:01 Memory: extended memory 94% used, heap allocation failed for work process 4
+02:00:02 Background job ZHR_EXTRACT_18 cancelled: step user BATCH_FI42 locked
+02:00:02 Background job ZHR_POSTING_85 cancelled: step user BATCH_SD80 locked
+02:36:19 Gateway: connection from 10.4.2.17 accepted
+03:35:45 Work process 12 restarted after timeout (dialog step > 600s)
+06:00:12 IDoc 0000000000004699 status 51: Partner BANK_NB01 (type B) is not active
+08:33:16 Memory: extended memory 60% used
+09:15:50 Logon successful (type=A, method=password) user PRAO
+10:21:02 Work process 56: restarted after timeout
+10:27:28 Background processing: 85 jobs released
+12:04:44 Background processing: 10 jobs released
+12:35:02 RFC destination PLMCLNT100 responded in 36 ms
+12:42:28 MIRO: vendor 111948 is blocked for posting (central block)
+12:55:02 Spool: 29 requests processed
+13:03:52 Work process 12 restarted after timeout (dialog step > 600s)
+13:04:15 Work process 12 restarted after timeout (dialog step > 600s)
+13:09:34 Work process 12 restarted after timeout (dialog step > 600s)
+13:57:09 Background processing: 68 jobs released
+14:10:03 Database: connection pool size 70/60
+14:30:43 Spool: 76 requests processed
+14:37:59 Gateway: connection from 10.4.2.17 accepted
+14:52:22 Memory: extended memory 61% used
+14:59:13 Spool: 54 requests processed
+15:09:17 Spool: 90 requests processed
+15:34:55 Database: connection pool size 70/60
+16:13:02 Work process 12 restarted after timeout (dialog step > 600s)
+16:29:17 Background processing: 16 jobs released
+16:51:58 Work process 34: restarted after timeout
+17:52:43 Logon successful (type=A, method=password) user KMEHTA
+17:55:48 Work process 74: restarted after timeout
+18:02:52 RFC destination PLMCLNT100 responded in 17 ms
+18:36:40 Database: connection pool size 40/60
+19:04:14 MIRO: vendor 111217 is blocked for posting (central block)
+19:13:31 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+19:46:39 FB60: tax code H8 is not defined in procedure TAXINN (user SREDDY)
+20:16:10 Memory: extended memory 83% used
+20:34:28 Background processing: 60 jobs released
+20:40:37 Transaction Canceled 00 058 ( SE16N authority check )
+20:57:31 Memory: extended memory 79% used
+21:16:58 Background processing: 17 jobs released
+21:50:59 Memory: extended memory 86% used
+21:52:24 Memory: extended memory 44% used
+22:41:27 Spool: 85 requests processed
+22:43:56 Memory: extended memory 51% used
+22:57:47 RFC destination PLMCLNT100 responded in 81 ms
+23:03:27 Memory: extended memory 56% used
+23:28:18 Work process 12 restarted after timeout (dialog step > 600s)
+23:44:13 Work process 12: restarted after timeout

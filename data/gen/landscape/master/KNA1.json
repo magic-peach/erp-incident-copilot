@@ -1,0 +1,87 @@
+{
+  "table": "KNA1",
+  "description": "Customer master: general data",
+  "key": [
+    "KUNNR"
+  ],
+  "rows": [
+    {
+      "KUNNR": "200017",
+      "NAME1": "Vindhya Agro Equipment",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "200099",
+      "NAME1": "Coromandel Pumps",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "200120",
+      "NAME1": "Aravalli Irrigation",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "300045",
+      "NAME1": "Godavari Farm Supplies",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "389201",
+      "NAME1": "Vadodara Electricals",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "251293",
+      "NAME1": "Raipur Polymers",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "320987",
+      "NAME1": "Nagpur Steel Works",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "331128",
+      "NAME1": "Nagpur Logistics",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "332900",
+      "NAME1": "Ludhiana Precision Castings",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "242938",
+      "NAME1": "Raipur Packaging Co",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "285871",
+      "NAME1": "Raipur Electricals",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "351380",
+      "NAME1": "Kochi Agro Tools",
+      "LAND1": "IN",
+      "AUFSD": ""
+    },
+    {
+      "KUNNR": "220133",
+      "NAME1": "Raipur Tech Services",
+      "LAND1": "IN",
+      "AUFSD": ""
+    }
+  ]
+}

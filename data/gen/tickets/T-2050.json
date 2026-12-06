@@ -1,0 +1,9 @@
+{
+  "id": "T-2050",
+  "title": "Sales order for 389201 fails",
+  "description": "I want to create a domestic sales order (1000/10/00) for customer 389201, VA01 rejects the customer.",
+  "reported_by": "BREDDY",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T07:21:18+05:30"
+}

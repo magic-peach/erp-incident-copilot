@@ -1,0 +1,409 @@
+{
+  "table": "EDIDC",
+  "description": "IDoc control records",
+  "key": [
+    "DOCNUM"
+  ],
+  "rows": [
+    {
+      "DOCNUM": "0000000000004702",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200099",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004709",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200120",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004711",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200017",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004712",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200017",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004715",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200017",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004730",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100771",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004733",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004739",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261127",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004650",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261121",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004750",
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY07",
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261130",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004752",
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY07",
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261130",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004690",
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY03",
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004761",
+      "MESTYP": "MATMAS",
+      "IDOCTYP": "MATMAS05",
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004762",
+      "MESTYP": "MATMAS",
+      "IDOCTYP": "MATMAS05",
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004763",
+      "MESTYP": "BOMMAT",
+      "IDOCTYP": "BOMMAT04",
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004640",
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "DIRECT": "2",
+      "CREDAT": "20261119",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004671",
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "DIRECT": "2",
+      "CREDAT": "20261121",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004699",
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "DIRECT": "2",
+      "CREDAT": "20261124",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000006001",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_186693",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261128",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000006002",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_127620",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000006003",
+      "MESTYP": "INVRPT",
+      "IDOCTYP": "PROACT02",
+      "SNDPRN": "CUST_360592",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261203",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006004",
+      "MESTYP": "SHPCON",
+      "IDOCTYP": "SHPCON06",
+      "SNDPRN": "CUST_300975",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261202",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006005",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_173925",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261128",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006006",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_372347",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261129",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006007",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_330504",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261127",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006008",
+      "MESTYP": "DELINS",
+      "IDOCTYP": "DELFOR02",
+      "SNDPRN": "CUST_380651",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261130",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006009",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_319752",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261122",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006010",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_307978",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006011",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_133309",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261124",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000006012",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_307543",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261122",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006013",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_144288",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000006014",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_382807",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261128",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006015",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_112910",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261124",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000006016",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_323724",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006017",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_127850",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006018",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_324424",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006019",
+      "MESTYP": "PROACT",
+      "IDOCTYP": "PROACT01",
+      "SNDPRN": "CUST_324872",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006020",
+      "MESTYP": "WMMBXY",
+      "IDOCTYP": "WMMBID02",
+      "SNDPRN": "CUST_333844",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006021",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_107658",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261130",
+      "STATUS": "56"
+    },
+    {
+      "DOCNUM": "0000000000006022",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_310767",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "56"
+    }
+  ]
+}

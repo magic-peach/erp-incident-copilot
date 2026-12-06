@@ -1,0 +1,9 @@
+{
+  "id": "T-2084",
+  "title": "Cannot change materials in plant in 1340",
+  "description": "Since this week I'm responsible for 1340. When I try to change materials in plant 1340 in MM02 I get 'You are not authorized'.",
+  "reported_by": "GMALIK",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T08:51:50+05:30"
+}

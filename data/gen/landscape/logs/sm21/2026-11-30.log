@@ -1,0 +1,56 @@
+00:16:02 Transaction Canceled 00 058 ( SE16N authority check )
+01:09:22 Database: connection pool size 55/60
+01:13:56 Background processing: 59 jobs released
+01:17:35 Database: connection pool size 35/60
+01:19:21 Memory: extended memory 70% used
+01:29:11 Logon successful (type=A, method=password) user RKUMAR
+01:57:01 Memory: extended memory 94% used, heap allocation failed for work process 4
+02:00:02 Background job ZWM_RECON_34 cancelled: step user BATCH_FI50 locked
+02:40:47 Enqueue: lock table 41% used
+03:52:46 Background processing: 38 jobs released
+04:10:51 Memory: extended memory 44% used
+05:03:05 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+05:36:57 RFC destination PLMCLNT100 responded in 56 ms
+06:22:11 Transaction Canceled 00 058 ( SE16N authority check )
+06:31:14 RFC destination VEND388_AS2: connection timeout after 30s
+06:39:48 Memory: extended memory 70% used
+06:44:45 Spool: 20 requests processed
+06:45:02 RFC destination VEND388_AS2: connection ok (410ms)
+06:45:39 VA01: pricing error, mandatory condition PR00 missing for material FG-589 customer 251293
+06:53:56 Logon successful (type=A, method=password) user HSCHULZ
+07:08:17 Memory: extended memory 33% used
+08:36:41 Background processing: 89 jobs released
+08:52:05 Logon successful (type=A, method=password) user HSCHULZ
+09:05:08 Memory: extended memory 80% used
+09:05:26 Work process 94: restarted after timeout
+09:40:14 Work process 12 restarted after timeout (dialog step > 600s)
+09:44:13 Database: connection pool size 40/60
+09:47:42 Database: connection pool size 72/60
+09:56:58 Spool: 73 requests processed
+10:59:39 MIGO: plant 1538 is not assigned to a company code (user HBOSE)
+11:03:53 Logon successful (type=A, method=password) user AFERNANDES
+12:05:30 Enqueue: lock table 41% used
+13:41:31 Work process 52: restarted after timeout
+14:00:16 RFC destination PLM_HTTP: connection ok (230ms)
+14:54:38 Database: connection pool size 44/60
+15:15:59 Gateway: connection from 10.4.2.17 accepted
+15:40:04 MB1A: account determination for entry INT GBB 0001 VBR 3705 not possible (user VIYER)
+15:52:47 Work process 75: restarted after timeout
+16:19:17 Work process 31: restarted after timeout
+16:43:11 Enqueue: lock table 41% used
+17:20:15 Transaction Canceled 00 058 ( SE16N authority check )
+17:22:21 Memory: extended memory 63% used
+17:53:14 Spool: 30 requests processed
+17:53:56 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+18:02:25 Transaction Canceled 00 058 ( SE16N authority check )
+18:03:07 RFC destination PLMCLNT100 responded in 38 ms
+18:48:20 RFC destination PLMCLNT100 responded in 85 ms
+20:12:15 Transaction Canceled 00 058 ( SE16N authority check )
+20:32:05 Spool: 16 requests processed
+21:18:38 Database: connection pool size 40/60
+21:40:55 RFC destination PLMCLNT100 responded in 33 ms
+21:47:07 Background processing: 84 jobs released
+21:52:41 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+21:55:21 Database: connection pool size 24/60
+22:32:57 Spool: 83 requests processed
+23:32:35 Database: connection pool size 40/60

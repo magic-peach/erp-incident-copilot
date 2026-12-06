@@ -1,0 +1,9 @@
+{
+  "id": "T-2108",
+  "title": "Tax code H8 not working",
+  "description": "We were told to use the new tax code H8 for 5% GST from this week, but invoices with it fail.",
+  "reported_by": "SREDDY",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T19:49:39+05:30"
+}

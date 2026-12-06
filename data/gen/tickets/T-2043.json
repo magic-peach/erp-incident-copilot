@@ -1,0 +1,9 @@
+{
+  "id": "T-2043",
+  "title": "Interface job ZSD_FEED_84 sent wrong data",
+  "description": "The external system says the file from ZSD_FEED_84 on 2026-11-23 had wrong quantities. Please investigate.",
+  "reported_by": "MDUTTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-23T14:19:58+05:30"
+}

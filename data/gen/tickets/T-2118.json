@@ -1,0 +1,9 @@
+{
+  "id": "T-2118",
+  "title": "Cannot open the dashboard",
+  "description": "In ECC-PRD the inventory figures for November look wrong since the weekend load.",
+  "reported_by": "RKHAN",
+  "priority": "P2",
+  "system": "ECC-PRD",
+  "created_at": "2026-11-29T06:50:06+05:30"
+}

@@ -1,0 +1,19 @@
+00:52:13 Memory: extended memory 57% used
+03:12:09 RFC destination PLMCLNT100 responded in 57 ms
+05:49:50 Spool: 38 requests processed
+06:20:14 VA01: customer 351380 is not defined for sales area 1000/10/00 (user NMENON)
+07:42:50 RFC destination EDI_GATEWAY responded in 4100 ms
+08:16:08 Memory: extended memory 53% used
+08:28:04 RFC destination PLMCLNT100 responded in 17 ms
+10:15:42 RFC destination PLMCLNT100 responded in 66 ms
+10:31:00 Background processing: 94 jobs released
+10:54:39 RFC destination PLMCLNT100 responded in 57 ms
+11:18:40 Background processing: 20 jobs released
+14:49:36 VA01: customer 332900 is not defined for sales area 1000/10/00 (user RMALIK)
+16:13:39 Work process 75: restarted after timeout
+16:52:46 Memory: extended memory 85% used
+21:17:38 Database: connection pool size 30/60
+22:38:01 Memory: extended memory 44% used
+22:45:08 RFC destination PLMCLNT100 responded in 27 ms
+23:45:41 Work process 48: restarted after timeout
+23:57:10 Memory: extended memory 95% used

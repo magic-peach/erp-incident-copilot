@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 jobs:
@@ -22,15 +21,26 @@ jobs:
         run: pip install -e ".[dev]"
       - name: Ruff
         run: |
-          ruff check app tests ../eval
-          ruff format --check app tests ../eval
+          ruff check app tests ../eval ../data
+          ruff format --check app tests ../eval ../data
       - name: Mypy
         run: mypy
       - name: Tests
-        run: pytest -q
-      - name: Replay eval (mock provider smoke test)
+        run: pytest -q tests ../eval
+      - name: Generated tickets are reproducible
         working-directory: .
-        run: python eval/replay.py --provider mock --out /tmp/report.md && cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+        run: python data/generate.py && git diff --exit-code --stat -- data/gen data/splits.json
+      - name: Replay eval (mock provider, legacy and dev splits)
+        working-directory: .
+        run: |
+          python eval/replay.py --split legacy --no-report
+          python eval/replay.py --split dev --no-report
+      - name: Replay the recorded llama run (cassette) against the baseline
+        working-directory: .
+        run: >
+          python eval/replay.py --split legacy --no-report
+          --cassette backend/tests/cassettes/legacy-router-llama3.1-8b.json.gz
+          --check eval/baseline.json
 
   frontend:
     runs-on: ubuntu-latest

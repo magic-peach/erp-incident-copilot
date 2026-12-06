@@ -1,0 +1,9 @@
+{
+  "id": "T-3011",
+  "title": "S4 not posting goods receipts for plant 2300?",
+  "description": "Goods receipts for plant 2300 are missing in S4 again. I think the S4 interface is down like last time. Delivery 185516078 for example.",
+  "reported_by": "MGUPTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T10:57:00+05:30"
+}

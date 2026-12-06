@@ -1,0 +1,9 @@
+{
+  "id": "T-2028",
+  "title": "Goods receipt failing in new plant 1783",
+  "description": "Our new Bhopal plant 1783 went live. Goods receipts in MIGO fail with an error about the plant and company code.",
+  "reported_by": "SIYER",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-12-03T07:44:32+05:30"
+}

@@ -84,6 +84,56 @@ Without the router binary, `LLM_PROVIDER=router` falls back to `DirectProvider` 
 `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY` with `DIRECT_API=openai`) is set. Set
 `LLM_PROVIDER=direct` to use it explicitly. See [.env.example](.env.example) for every setting.
 
+## Free models
+
+Everything runs without a paid key. Three ways, from most to least private:
+
+**Local, through the router** (`config/router.ollama.toml`, llama 3.1 8B): see above. The
+router doesn't pass temperature, a reply schema or Ollama's context size yet
+([docs/ROUTER_FOLLOWUPS.md](docs/ROUTER_FOLLOWUPS.md)), so these runs use Ollama's defaults.
+
+**Local, direct** (qwen2.5 7B, or any Ollama model). The copilot talks to Ollama itself, with
+the reply schema as Ollama's `format`, temperature 0 and a fixed seed:
+
+```bash
+ollama pull qwen2.5:7b
+make qwen-eval SPLIT=dev RUNS=1     # DIRECT_API=ollama DIRECT_MODEL=qwen2.5:7b OLLAMA_NUM_CTX=8192
+```
+
+qwen2.5 7B was picked over 14B because 14B doesn't fit next to everything else in 18 GB of
+unified memory.
+
+**Gemini free tier** (`gemini-3.5-flash-lite` by default, `GEMINI_MODEL` to change). The copilot
+calls Gemini's OpenAI-compatible endpoint with a JSON schema
+([docs](https://ai.google.dev/gemini-api/docs/openai)):
+
+```bash
+export GEMINI_API_KEY=...   # from https://aistudio.google.com/apikey; never commit it
+python eval/replay.py --split dev --provider gemini --max-calls 220
+python eval/replay.py --resume <run-id> --max-calls 220     # the next day, at the same commit
+```
+
+The free tier limits requests per minute and per day. Google doesn't publish the numbers for
+every model, so `GEMINI_RPM` (15) and `GEMINI_RPD` (500) are unverified defaults (see
+`config/pricing.toml`); the client paces itself to them, waits out a per-minute 429 (using the
+delay Google sends), and stops cleanly on a per-day 429. A run that stops is checkpointed per
+ticket and resumed with `--resume`; its report lists each session, so a run spread over
+several days says so. Gemini runs aren't seeded: the endpoint has no seed parameter.
+
+**Feature flags.** `TOOL_HINTS`, `HYBRID`, `VOTES` and `VERIFIER` (all off by default) are
+described in [ARCHITECTURE.md](docs/ARCHITECTURE.md#optional-accuracy-features).
+`eval/ablation.py` measures them:
+
+```bash
+python eval/ablation.py run --provider direct --split dev        # with the qwen env above
+python eval/ablation.py run --provider mock --split dev --configs baseline hints hybrid
+python eval/ablation.py compare eval/reports/A.scores.json eval/reports/B.scores.json
+```
+
+> **Rules inflate legacy scores.** The rule set (the mock provider, and HYBRID=on) was
+> written while looking at the legacy tickets, so any score that uses it is inflated on the
+> legacy split. Compare on dev; test is run once, after the defaults are chosen.
+
 ## Evaluation
 
 `eval/replay.py` runs the agent over every ticket and compares the result with
@@ -136,6 +186,25 @@ How to read this:
   no more tool-call errors, but it reached the free tier's 200,000-token daily limit after 8
   tickets, and it overwrote this run's full report (details in the report file). A complete
   rerun on a paid tier, or on OpenAI or Anthropic, is the next thing to do.
+
+## Phase 4 features (off by default)
+
+Each is behind a flag and stays off until a real run measures it. Details are in
+[docs/PROPOSAL.md](docs/PROPOSAL.md), and a ten-minute walkthrough is in
+[docs/DEMO.md](docs/DEMO.md).
+
+| Flag | What it adds | Console |
+|---|---|---|
+| `MEMORY=on` | similar past fixes (rolled-back ones as negatives) as citable `memory:FIX-…` records; current evidence is still required in every sentence | "Similar past fixes", `/fixes` |
+| `BLAST_RADIUS=on` | processes, dependent rows, jobs, users and the rollback plan above each diff; high-risk approvals need a typed phrase and a comment | ticket page |
+| `AUDITOR=on` | config findings with no ticket (QAS drift, SoD, locked job users, number ranges, …); one click makes a ticket | `/findings` |
+| `INTAKE=on` | tickets from email (raw or an `.eml` folder) and signed Slack events, with one reply each, written to `runtime/intake/outbox/` by default; opt-in local inbox via `docker compose --profile email` (Mailpit, pinned, 127.0.0.1 only) and `SMTP_HOST` / `MAILPIT_API` | source badge |
+| (always) | outcomes from the audit log, with CSV export; hours saved is labelled an estimate | `/dashboard` |
+| (data) | planning and WMS systems with their own tools, for incidents whose cause is in another system | — |
+
+Measured so far: the auditor finds 8 of 8 planted problems and none of the 10 decoys on the
+seeded dev variant ([report](eval/reports/20261206T072429Z-4a0d426-auditor-dev.md)). The
+other features have no model runs yet.
 
 ## How it's built
 

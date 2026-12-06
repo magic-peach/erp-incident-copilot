@@ -1,0 +1,9 @@
+{
+  "id": "T-2091",
+  "title": "No authorization for MM02",
+  "description": "I need to change materials in plant 1340 but MM02 says I have no authorization. My colleague can do it.",
+  "reported_by": "VREDDY",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T17:17:46+05:30"
+}

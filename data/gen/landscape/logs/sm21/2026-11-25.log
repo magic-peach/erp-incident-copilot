@@ -1,0 +1,52 @@
+00:37:17 Background processing: 73 jobs released
+00:51:08 Background processing: 28 jobs released
+00:53:22 Memory: extended memory 14% used
+01:12:04 Database: connection pool size 40/60
+01:13:49 Enqueue: lock table 41% used
+02:10:28 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+02:12:28 Database: connection pool size 76/60
+02:19:26 Memory: extended memory 27% used
+02:53:05 Enqueue: lock table 41% used
+03:17:38 Memory: extended memory 66% used
+04:26:34 RFC destination PLM_HTTP: connection ok (230ms)
+04:44:54 Transaction Canceled 00 058 ( SE16N authority check )
+05:34:08 Database: connection pool size 65/60
+06:35:10 MIGO: plant 1500 is not assigned to a company code (user HGHOSH)
+07:09:05 Logon successful (type=A, method=password) user LWONG
+07:19:18 VA01: customer 389201 is not defined for sales area 1000/10/00 (user BREDDY)
+07:28:46 Memory: extended memory 92% used
+07:42:14 Transaction Canceled 00 058 ( SE16N authority check )
+08:45:26 RFC destination PLM_HTTP: connection ok (230ms)
+08:56:08 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+09:35:46 Spool: 93 requests processed
+10:42:02 Spool: 34 requests processed
+10:55:00 Database: tablespace PSAPSR3 89% used
+11:31:38 FB60: tax code J1 is not defined in procedure TAXINN (user LPILLAI)
+11:43:23 Memory: extended memory 67% used
+12:25:06 Gateway: connection from 10.4.2.17 accepted
+13:10:48 RFC destination PLM_HTTP: connection ok (230ms)
+13:22:48 FB60: no number range interval 51 for object RF_BELEG, company code 5476, year 2026
+13:28:42 Memory: extended memory 23% used
+14:22:10 Work process 12 restarted after timeout (dialog step > 600s)
+15:26:02 Work process 12 restarted after timeout (dialog step > 600s)
+15:42:23 Work process 76: restarted after timeout
+15:54:23 ME21N: material RM-8650 is not maintained in plant 1100 (user LSINGH)
+16:48:50 RFC destination PLMCLNT100 responded in 88 ms
+16:55:13 RFC destination PLMCLNT100 responded in 88 ms
+17:36:14 Memory: extended memory 73% used
+18:11:16 Enqueue: lock table 41% used
+18:50:56 RFC destination PLM_HTTP: connection ok (230ms)
+19:06:48 RFC destination PLMCLNT100 responded in 25 ms
+19:44:18 Spool: 78 requests processed
+20:16:36 Memory: extended memory 82% used
+20:36:43 Gateway: connection from 10.4.2.17 accepted
+21:00:03 Work process 35: restarted after timeout
+21:51:08 Spool: 69 requests processed
+21:51:35 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+22:22:38 Gateway: connection from 10.4.2.17 accepted
+22:24:56 RFC destination PLM_HTTP: connection ok (230ms)
+22:32:01 RFC destination PLMCLNT100 responded in 64 ms
+22:42:04 Transaction Canceled 00 058 ( SE16N authority check )
+22:48:43 Memory: extended memory 24% used
+23:01:46 Background processing: 56 jobs released
+23:15:25 Background job SAP_COLLECTOR_FOR_PERFMONITOR started

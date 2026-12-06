@@ -1,0 +1,9 @@
+{
+  "id": "T-2027",
+  "title": "EDI from 372347 stopped",
+  "description": "We stopped receiving EDI messages from 372347 a few days ago. IDoc 6006 has an error.",
+  "reported_by": "VMALIK",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T19:13:24+05:30"
+}

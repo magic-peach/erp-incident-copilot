@@ -1,0 +1,9 @@
+{
+  "id": "T-2106",
+  "title": "Sales orders for FG-776 have no price",
+  "description": "New sales orders for customer 242938, material FG-776 come out with no price and are incomplete.",
+  "reported_by": "RREDDY",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T18:13:09+05:30"
+}

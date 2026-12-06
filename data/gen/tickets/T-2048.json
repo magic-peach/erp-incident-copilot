@@ -1,0 +1,9 @@
+{
+  "id": "T-2048",
+  "title": "EDI orders from new partner 319752 not arriving",
+  "description": "Our new customer 319752 started sending orders by EDI today, but nothing gets created. IDoc 6009 is red.",
+  "reported_by": "MSETHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-22T14:13:45+05:30"
+}

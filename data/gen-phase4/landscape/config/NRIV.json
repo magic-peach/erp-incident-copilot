@@ -1,0 +1,93 @@
+{
+  "table": "NRIV",
+  "description": "Number range intervals",
+  "key": [
+    "OBJECT",
+    "SUBOBJECT",
+    "NRRANGENR",
+    "TOYEAR"
+  ],
+  "rows": [
+    {
+      "OBJECT": "RF_BELEG",
+      "SUBOBJECT": "1000",
+      "NRRANGENR": "51",
+      "TOYEAR": "2025",
+      "FROMNUMBER": "5100000000",
+      "TONUMBER": "5199999999",
+      "NRLEVEL": "5100184211"
+    },
+    {
+      "OBJECT": "RF_BELEG",
+      "SUBOBJECT": "1000",
+      "NRRANGENR": "51",
+      "TOYEAR": "2026",
+      "FROMNUMBER": "5100000000",
+      "TONUMBER": "5199999999",
+      "NRLEVEL": "5100201977"
+    },
+    {
+      "OBJECT": "RF_BELEG",
+      "SUBOBJECT": "1000",
+      "NRRANGENR": "01",
+      "TOYEAR": "2026",
+      "FROMNUMBER": "0100000000",
+      "TONUMBER": "0199999999",
+      "NRLEVEL": "0100098230"
+    },
+    {
+      "OBJECT": "RF_BELEG",
+      "SUBOBJECT": "1000",
+      "NRRANGENR": "01",
+      "TOYEAR": "2027",
+      "FROMNUMBER": "0100000000",
+      "TONUMBER": "0199999999",
+      "NRLEVEL": "0"
+    },
+    {
+      "OBJECT": "RF_BELEG",
+      "SUBOBJECT": "2000",
+      "NRRANGENR": "51",
+      "TOYEAR": "2026",
+      "FROMNUMBER": "5100000000",
+      "TONUMBER": "5199999999",
+      "NRLEVEL": "5100044120"
+    },
+    {
+      "OBJECT": "RF_BELEG",
+      "SUBOBJECT": "2000",
+      "NRRANGENR": "51",
+      "TOYEAR": "2027",
+      "FROMNUMBER": "5100000000",
+      "TONUMBER": "5199999999",
+      "NRLEVEL": "0"
+    },
+    {
+      "OBJECT": "RV_BELEG",
+      "SUBOBJECT": "",
+      "NRRANGENR": "19",
+      "TOYEAR": "9999",
+      "FROMNUMBER": "0090000000",
+      "TONUMBER": "0099999999",
+      "NRLEVEL": "0090412877"
+    },
+    {
+      "OBJECT": "SPO_NUM",
+      "SUBOBJECT": "",
+      "NRRANGENR": "01",
+      "TOYEAR": "9999",
+      "FROMNUMBER": "1",
+      "TONUMBER": "32000",
+      "NRLEVEL": "32000"
+    },
+    {
+      "OBJECT": "MATBELEG",
+      "SUBOBJECT": "",
+      "NRRANGENR": "02",
+      "TOYEAR": "2026",
+      "FROMNUMBER": "4900000000",
+      "TONUMBER": "4999999999",
+      "NRLEVEL": "4900733015"
+    }
+  ]
+}

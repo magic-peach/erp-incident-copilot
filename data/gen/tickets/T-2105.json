@@ -1,0 +1,9 @@
+{
+  "id": "T-2105",
+  "title": "EDI orders from 310767 stuck - network problem?",
+  "description": "The orders from 310767 aren't processed. I think the EDI connection to them is down again.",
+  "reported_by": "RDAS",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-26T15:21:18+05:30"
+}

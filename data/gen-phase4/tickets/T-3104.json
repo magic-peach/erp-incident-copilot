@@ -1,0 +1,9 @@
+{
+  "id": "T-3104",
+  "title": "All nightly settlement jobs cancelled",
+  "description": "None of the ZFI_SETTLE jobs ran last night; all seven show cancelled in SM37.",
+  "reported_by": "TJOSHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T19:53:00+05:30"
+}

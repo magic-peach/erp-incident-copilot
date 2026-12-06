@@ -1,0 +1,6 @@
+03:00:03 Job started
+03:00:03 Step 001 started (program ZMM_STOCK_REPORT, variant ALL_PLANTS, user BATCH_MM)
+03:11:57 Selection finished: 18,422 stock lines
+03:11:58 Spool request could not be created (no free number in range SPO_NUM)
+03:11:58 ABAP/4 processor: SPOOL_INTERNAL_ERROR
+03:11:58 Job cancelled

@@ -1,0 +1,9 @@
+{
+  "id": "T-2114",
+  "title": "Cannot post invoices in company code 5393",
+  "description": "Posting vendor invoices in company code 5393 fails with a number range error since this morning.",
+  "reported_by": "JJOSHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-26T09:30:51+05:30"
+}

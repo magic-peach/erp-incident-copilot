@@ -1,0 +1,9 @@
+{
+  "id": "T-2012",
+  "title": "IDoc 6002 status 51",
+  "description": "Electronic invoices from vendor 127620 fail since yesterday (IDoc 6002).",
+  "reported_by": "JNAIDU",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T07:57:59+05:30"
+}

@@ -1,0 +1,69 @@
+{
+  "table": "T001W",
+  "description": "Plants",
+  "key": [
+    "WERKS"
+  ],
+  "rows": [
+    {
+      "WERKS": "1000",
+      "NAME1": "Mumbai Plant",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1100",
+      "NAME1": "Pune Plant",
+      "BWKEY": "1100",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1200",
+      "NAME1": "Chennai Plant",
+      "BWKEY": "1200",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1400",
+      "NAME1": "Ahmedabad DC",
+      "BWKEY": "1400",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2100",
+      "NAME1": "Hamburg Plant",
+      "BWKEY": "2100",
+      "LAND1": "DE"
+    },
+    {
+      "WERKS": "1791",
+      "NAME1": "Vadodara Plant",
+      "BWKEY": "1791",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1783",
+      "NAME1": "Bhopal Plant",
+      "BWKEY": "1783",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1538",
+      "NAME1": "Ludhiana Plant",
+      "BWKEY": "1538",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1500",
+      "NAME1": "Mysuru Plant",
+      "BWKEY": "1500",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1412",
+      "NAME1": "Mysuru Plant",
+      "BWKEY": "1412",
+      "LAND1": "IN"
+    }
+  ]
+}

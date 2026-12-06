@@ -1,0 +1,69 @@
+{
+  "table": "WMS_WHSE",
+  "description": "Warehouse to S4 plant assignment (warehouse system WMS)",
+  "key": [
+    "LGNUM"
+  ],
+  "rows": [
+    {
+      "LGNUM": "100",
+      "WERKS": "1000",
+      "NAME": "Main store 1000"
+    },
+    {
+      "LGNUM": "110",
+      "WERKS": "1100",
+      "NAME": "Main store 1100"
+    },
+    {
+      "LGNUM": "120",
+      "WERKS": "1200",
+      "NAME": "Main store 1200"
+    },
+    {
+      "LGNUM": "696",
+      "WERKS": "1300",
+      "NAME": "Warehouse 696"
+    },
+    {
+      "LGNUM": "424",
+      "WERKS": "1500",
+      "NAME": "Warehouse 424"
+    },
+    {
+      "LGNUM": "586",
+      "WERKS": "2800",
+      "NAME": "Warehouse 586"
+    },
+    {
+      "LGNUM": "596",
+      "WERKS": "1800",
+      "NAME": "Warehouse 596"
+    },
+    {
+      "LGNUM": "644",
+      "WERKS": "3000",
+      "NAME": "Warehouse 644"
+    },
+    {
+      "LGNUM": "414",
+      "WERKS": "2400",
+      "NAME": "Warehouse 414"
+    },
+    {
+      "LGNUM": "496",
+      "WERKS": "3300",
+      "NAME": "Warehouse 496"
+    },
+    {
+      "LGNUM": "434",
+      "WERKS": "2900",
+      "NAME": "Warehouse 434"
+    },
+    {
+      "LGNUM": "594",
+      "WERKS": "3100",
+      "NAME": "Warehouse 594"
+    }
+  ]
+}

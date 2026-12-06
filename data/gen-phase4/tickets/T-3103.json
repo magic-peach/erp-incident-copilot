@@ -1,0 +1,9 @@
+{
+  "id": "T-3103",
+  "title": "FG-5955 blocked in plant 1100: flagged for deletion",
+  "description": "Sales orders and production orders for FG-5955 in plant 1100 fail with 'Material FG-5955 is flagged for deletion'. It is an active product.",
+  "reported_by": "MGUPTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T07:51:00+05:30"
+}

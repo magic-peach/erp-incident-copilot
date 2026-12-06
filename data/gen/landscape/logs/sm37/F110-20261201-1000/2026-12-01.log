@@ -1,0 +1,9 @@
+10:00:05 Job started
+10:00:05 Step 001 started (program SAPF110S, user AFERNANDES)
+10:00:40 Proposal run 20261201/1000 started
+10:01:12 Vendor 100990: no valid payment method in vendor master
+10:01:13 Vendor 100877: open items blocked for payment (block key A), items skipped
+10:01:30 Vendor 100234: 4 items paid, payment document 2000014422
+10:01:31 Vendor 100771: 2 items paid, payment document 2000014423
+10:02:02 Payment run finished: 14 vendors paid, 2 exceptions
+10:02:02 Job finished

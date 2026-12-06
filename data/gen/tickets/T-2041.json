@@ -1,0 +1,9 @@
+{
+  "id": "T-2041",
+  "title": "ZQM_LOG_15 cancelled with a short dump",
+  "description": "The hourly job ZQM_LOG_15 is cancelled each run since this morning, SM37 shows a dump.",
+  "reported_by": "SVERMA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T10:52:14+05:30"
+}

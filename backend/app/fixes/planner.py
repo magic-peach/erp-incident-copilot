@@ -10,7 +10,7 @@ import copy
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.landscape import Landscape, Table
+from app.landscape import Landscape, Table, system_of
 from app.models import (
     AddAuthValue,
     ChangeOp,
@@ -22,9 +22,15 @@ from app.models import (
 )
 
 # Folders whose tables a fix may change. IDocs and logs are history, not configuration.
-WRITABLE_FOLDERS = {"config", "auth", "master"}
+WRITABLE_FOLDERS = {"config", "auth", "master", "planning", "wms"}
 # Records of what happened (change documents, transports) are never changed by a fix.
-READ_ONLY_TABLES = {"CDHDR", "E070"}
+READ_ONLY_TABLES = {"CDHDR", "E070", "PLAN_RUNLOG", "WMS_MSGLOG"}
+
+
+def writable_tables(landscape: Landscape) -> list[str]:
+    """Tables a fix may change: everything in a writable folder except the history tables."""
+    names = {n for folder in WRITABLE_FOLDERS for n in landscape.tables_in(folder)}
+    return sorted(names - READ_ONLY_TABLES)
 
 
 class ChangeSetError(ValueError):
@@ -185,3 +191,28 @@ def check_change_set(change_set: list[ChangeOp], landscape: Landscape) -> list[s
     except ChangeSetError as exc:
         return exc.problems
     return []
+
+
+def op_table(op: ChangeOp) -> str:
+    """The table an operation changes (authorization ops change AGR_1251)."""
+    return getattr(op, "table", None) or "AGR_1251"
+
+
+def system_problems(root_cause_object: str | None, change_set: list[ChangeOp]) -> list[str]:
+    """A fix changes only the system the root cause is in."""
+    if not root_cause_object:
+        return []
+    want = system_of(root_cause_object.partition("/")[0])
+    wrong = sorted(
+        {
+            f"{op_table(op)} ({system_of(op_table(op))})"
+            for op in change_set
+            if system_of(op_table(op)) != want
+        }
+    )
+    if not wrong:
+        return []
+    return [
+        f"the root cause is in system {want}, but this fix also changes {', '.join(wrong)}: "
+        f"change only {want}"
+    ]

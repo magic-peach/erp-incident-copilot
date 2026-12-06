@@ -1,0 +1,9 @@
+{
+  "id": "T-2110",
+  "title": "Goods receipt failing in new plant 1412",
+  "description": "Our new Mysuru plant 1412 went live. Goods receipts in MIGO fail with an error about the plant and company code.",
+  "reported_by": "DSETHI",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T14:56:00+05:30"
+}

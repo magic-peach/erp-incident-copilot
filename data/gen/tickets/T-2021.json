@@ -1,0 +1,9 @@
+{
+  "id": "T-2021",
+  "title": "Invoice posting broken after upgrade (P8)",
+  "description": "Since the weekend upgrade invoices with tax code P8 don't post. The upgrade must have broken tax.",
+  "reported_by": "LKHAN",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T10:51:08+05:30"
+}

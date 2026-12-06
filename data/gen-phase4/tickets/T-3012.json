@@ -1,0 +1,9 @@
+{
+  "id": "T-3012",
+  "title": "Stock movements from the warehouse missing in plant 3000",
+  "description": "Goods issues and transfers done in the warehouse for plant 3000 have not shown up in S4 since 2026-11-28. Stock in S4 is wrong.",
+  "reported_by": "PDAS",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T12:22:00+05:30"
+}

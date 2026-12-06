@@ -1,0 +1,49 @@
+{
+  "table": "PLAN_LOCMAP",
+  "description": "Planning location to S4 plant (planning system PLAN)",
+  "key": [
+    "LOCID"
+  ],
+  "rows": [
+    {
+      "LOCID": "L-1000",
+      "WERKS": "1000",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-1100",
+      "WERKS": "1100",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-1200",
+      "WERKS": "1200",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-3200",
+      "WERKS": "1100",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-2100",
+      "WERKS": "1200",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-3400",
+      "WERKS": "1100",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-3500",
+      "WERKS": "1100",
+      "ACTIVE": "X"
+    },
+    {
+      "LOCID": "L-1600",
+      "WERKS": "1100",
+      "ACTIVE": "X"
+    }
+  ]
+}

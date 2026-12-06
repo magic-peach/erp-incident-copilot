@@ -1,0 +1,9 @@
+{
+  "id": "T-3009",
+  "title": "MRP in plant 3400 not working - material FG-220 not extended?",
+  "description": "MD04 for FG-220 in plant 3400 is empty. Is FG-220 maybe not extended to 3400?",
+  "reported_by": "SNAIR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-01T13:21:00+05:30"
+}

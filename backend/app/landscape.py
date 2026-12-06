@@ -1,7 +1,8 @@
 """Access to the mock SAP landscape on disk, and the evidence-ID scheme.
 
 Tables are JSON files: ``{"table", "description", "key", "rows"}`` under
-``config/``, ``auth/``, ``master/`` and ``idoc/``. The read helpers here are used
+``config/``, ``auth/``, ``master/`` and ``idoc/`` (system S4-PRD), and in a cross-system
+landscape also ``planning/`` (system PLAN, tables PLAN_*) and ``wms/`` (WMS, WMS_*). The read helpers here are used
 by the read-only tools; only ``fixes/applier.py`` calls ``save_table``.
 """
 
@@ -14,7 +15,25 @@ from pathlib import Path
 from typing import Any
 
 # Folder -> evidence ID prefix.
-TABLE_FOLDERS: dict[str, str] = {"config": "config", "auth": "auth", "master": "md", "idoc": "idoc"}
+TABLE_FOLDERS: dict[str, str] = {
+    "config": "config",
+    "auth": "auth",
+    "master": "md",
+    "idoc": "idoc",
+    "planning": "plan",
+    "wms": "wms",
+}
+MAIN_SYSTEM = "S4-PRD"
+# Connected systems: table-name prefix -> system. Every other table is in MAIN_SYSTEM.
+CONNECTED_SYSTEMS: dict[str, str] = {"PLAN_": "PLAN", "WMS_": "WMS"}
+
+
+def system_of(table: str) -> str:
+    """The system a table belongs to, from its name (PLAN_* -> PLAN, WMS_* -> WMS)."""
+    for prefix, system in CONNECTED_SYSTEMS.items():
+        if table.upper().startswith(prefix):
+            return system
+    return MAIN_SYSTEM
 
 
 @dataclass
@@ -40,6 +59,26 @@ class Table:
 
     def key_of(self, row: dict[str, Any]) -> dict[str, str]:
         return {k: str(row.get(k, "")) for k in self.key}
+
+
+@dataclass(frozen=True)
+class TableSchema:
+    """What a model needs to write a valid change for one table."""
+
+    table: str
+    folder: str
+    description: str
+    key: list[str]
+    columns: list[str]
+    example: dict[str, Any] | None
+
+    def render(self) -> str:
+        """One compact block for a prompt."""
+        example = json.dumps(self.example, ensure_ascii=False) if self.example else "(no rows)"
+        return (
+            f"{self.table} ({self.description}): key fields {', '.join(self.key)}; "
+            f"columns {', '.join(self.columns)}; example row {example}"
+        )
 
 
 def object_key(table: str, key: dict[str, str]) -> str:
@@ -97,6 +136,21 @@ class Landscape:
             description=raw.get("description", ""),
             key=list(raw["key"]),
             rows=list(raw["rows"]),
+        )
+
+    def schema_for(self, name: str) -> TableSchema:
+        """Key fields, all columns and one real example row of a table (KeyError if unknown)."""
+        t = self.load_table(name)
+        columns = list(t.key)
+        for row in t.rows:
+            columns += [c for c in row if c not in columns]
+        return TableSchema(
+            table=t.name,
+            folder=t.folder,
+            description=t.description,
+            key=list(t.key),
+            columns=columns,
+            example=dict(t.rows[0]) if t.rows else None,
         )
 
     def read_json(self, relative: str) -> Any:

@@ -1,0 +1,9 @@
+{
+  "id": "T-2112",
+  "title": "Month-end job ZQM_CLOSE_20 cancelled",
+  "description": "The job for ZQM_CLOSE_20 was cancelled last night, we need it for the close. Please fix asap.",
+  "reported_by": "PGHOSH",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T08:53:40+05:30"
+}

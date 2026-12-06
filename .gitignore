@@ -23,3 +23,9 @@ frontend/next-env.d.ts
 
 # OS
 .DS_Store
+
+# Demo recordings (large; not committed)
+demo/
+
+# Checkpoints of runs in progress (eval/replay.py --resume)
+eval/reports/.runs/

@@ -1,0 +1,9 @@
+{
+  "id": "T-2049",
+  "title": "ZMM_SHIP_55 cancelled with a short dump",
+  "description": "The hourly job ZMM_SHIP_55 is cancelled each run since this morning, SM37 shows a dump.",
+  "reported_by": "HKHAN",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T13:11:37+05:30"
+}

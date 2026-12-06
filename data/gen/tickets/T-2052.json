@@ -1,0 +1,9 @@
+{
+  "id": "T-2052",
+  "title": "Sales orders for FG-589 have no price",
+  "description": "New sales orders for customer 251293, material FG-589 come out with no price and are incomplete.",
+  "reported_by": "DKHAN",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-30T06:47:39+05:30"
+}

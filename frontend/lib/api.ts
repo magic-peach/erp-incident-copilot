@@ -31,8 +31,82 @@ export interface ProposalSummary {
   escalate: boolean;
 }
 
+export type TicketSource = "console" | "auditor" | "email" | "slack";
+
 export interface QueueItem extends Ticket {
+  source?: TicketSource;
   proposal: ProposalSummary | null;
+}
+
+export interface Features {
+  memory: boolean;
+  blast_radius: boolean;
+  auditor: boolean;
+  intake: boolean;
+}
+
+export type RiskLevel = "low" | "medium" | "high";
+
+export interface BlastRadius {
+  level: RiskLevel;
+  reasons: string[];
+  summary: string;
+  objects: string[];
+  systems: string[];
+  processes: { id: string; name: string }[];
+  dependent_rows: string[];
+  dependent_count: number;
+  jobs: string[];
+  interfaces: string[];
+  users: string[];
+  roles: string[];
+  confirmation: string | null;
+}
+
+export interface FixRecord {
+  id: string;
+  fix: string;
+  ticket_id: string;
+  ticket_title?: string;
+  category: Category;
+  root_cause_object: string | null;
+  fix_type: string;
+  change_set: ChangeOp[];
+  rolled_back: boolean;
+  approved_at: string;
+  summary: string;
+  score?: number;
+}
+
+export interface Outcomes {
+  proposals: number;
+  simulated: number;
+  outcomes: Record<"approved" | "rejected" | "escalated" | "proposed" | "apply_failed", number>;
+  rolled_back: number;
+  approval_rate: number | null;
+  rollback_rate: number | null;
+  high_risk_approved: number;
+  median_minutes_to_proposal: number | null;
+  median_minutes_to_decision: number | null;
+  by_category: Record<string, number>;
+  by_source: Record<string, number>;
+  by_day: ({ day: string } & Record<string, number | string>)[];
+  hours_saved_estimate: number;
+  assumptions: Record<string, number>;
+  estimate_note: string;
+}
+
+export interface Finding {
+  id: string;
+  rule: string;
+  severity: RiskLevel;
+  object: string;
+  title: string;
+  detail: string;
+  impact: string;
+  citations: string[];
+  fix: { type: string; description: string; change_set: ChangeOp[] } | null;
+  ticket_id: string | null;
 }
 
 export interface EvidenceRecord {
@@ -95,7 +169,7 @@ export interface Proposal {
     llm_calls: LLMCall[];
     validation_errors: string[];
   };
-  plan: { diffs: RowDiff[]; rollback: ChangeOp[] } | null;
+  plan: { diffs: RowDiff[]; rollback: ChangeOp[]; blast_radius?: BlastRadius } | null;
   plan_error: string | null;
   decision: { decision: string; comment: string; actor: string; at: string } | null;
   application: {
@@ -107,13 +181,17 @@ export interface Proposal {
   } | null;
 }
 
+// Without MEMORY: fix-library rows (proposal_id). With MEMORY: BM25 hits (id, rolled_back, score).
 export interface SimilarFix {
-  proposal_id: number;
+  proposal_id?: number;
+  id?: string;
   ticket_id: string;
   root_cause_object: string | null;
   fix_type: string;
   summary: string;
   approved_at: string;
+  rolled_back?: boolean;
+  score?: number;
 }
 
 export interface AuditEntry {
@@ -150,11 +228,24 @@ export const api = {
   investigate: (id: string) => request<Proposal>(`/tickets/${id}/investigate`, { method: "POST" }),
   proposal: (id: number) => request<Proposal>(`/proposals/${id}`),
   similar: (id: number) => request<SimilarFix[]>(`/proposals/${id}/similar`),
-  decide: (id: number, decision: "approve" | "reject", comment: string, actor: string) =>
+  decide: (
+    id: number,
+    decision: "approve" | "reject",
+    comment: string,
+    actor: string,
+    confirmation?: string,
+  ) =>
     request<Proposal>(`/proposals/${id}/decision`, {
       method: "POST",
-      body: JSON.stringify({ decision, comment, actor }),
+      body: JSON.stringify({ decision, comment, actor, confirmation: confirmation || null }),
     }),
+  health: () => request<{ status: string; provider: string; features: Features }>("/health"),
+  fixes: () => request<FixRecord[]>("/fixes"),
+  outcomes: () => request<Outcomes>("/outcomes"),
+  outcomesCsvUrl: `${API_URL}/outcomes.csv`,
+  findings: () => request<Finding[]>("/auditor/findings"),
+  ticketFromFinding: (id: string) =>
+    request<Ticket>(`/auditor/findings/${id}/ticket`, { method: "POST" }),
   rollback: (id: number, actor: string) =>
     request<Proposal>(`/proposals/${id}/rollback`, {
       method: "POST",

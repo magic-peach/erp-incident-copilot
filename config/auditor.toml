@@ -1,0 +1,38 @@
+# Rules for the config auditor (AUDITOR=on, `make audit`). backend/app/auditor.py applies
+# them to a landscape snapshot without a ticket. Every finding cites the rows it rests on.
+# Thresholds are assumptions for the synthetic landscape.
+
+# The snapshot's date: validity and "recent" are measured from it.
+as_of = "2026-12-03"
+
+[qas_drift]
+# A transport imported to QAS but not to PRD for at least this many days.
+min_days = 2
+
+[number_range]
+# Share of an interval used before it is reported (medium), and before it is high.
+warn = 0.90
+high = 0.98
+
+[partners]
+# An inactive partner is reported when it still has an inbound profile, or sent an
+# IDoc within this many days.
+recent_days = 30
+
+# Segregation of duties: holding both roles of a pair lets one person complete a
+# process that needs two (e.g. create a purchase order and pay the vendor).
+[[sod]]
+roles = ["Z_MM_BUYER", "Z_FI_PAYMENTS"]
+why = "can create a purchase order and pay the vendor"
+
+[[sod]]
+roles = ["Z_MM_BUYER", "Z_MM_PO_RELEASE"]
+why = "can create and release the same purchase order"
+
+[[sod]]
+roles = ["Z_FI_AP_CLERK", "Z_FI_PAYMENTS"]
+why = "can post a vendor invoice and pay it"
+
+[[sod]]
+roles = ["Z_SD_ORDER_ENTRY", "Z_SD_BILLING"]
+why = "can enter a sales order and bill it without a second check"

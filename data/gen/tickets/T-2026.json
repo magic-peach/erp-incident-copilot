@@ -1,0 +1,9 @@
+{
+  "id": "T-2026",
+  "title": "MIGO not working in Vadodara - authorization?",
+  "description": "I can't post goods receipts in plant 1791. I think my user is missing authorization for the new plant.",
+  "reported_by": "NSETHI",
+  "priority": "P1",
+  "system": "S4-PRD",
+  "created_at": "2026-12-03T12:19:20+05:30"
+}

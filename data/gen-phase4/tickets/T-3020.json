@@ -1,0 +1,9 @@
+{
+  "id": "T-3020",
+  "title": "No planned orders from planning area PA-SP5 since 2026-11-27",
+  "description": "MRP controllers in plant 1100 see no new planned orders for planning area PA-SP5 since 2026-11-27. Before that they came every night.",
+  "reported_by": "PDAS",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T22:46:00+05:30"
+}

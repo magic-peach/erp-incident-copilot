@@ -1,0 +1,9 @@
+{
+  "id": "T-2058",
+  "title": "Cannot create purchase orders in 1420",
+  "description": "I need to create purchase orders for plant 1420 but ME21N says I have no authorization. My colleague can do it.",
+  "reported_by": "SDUTTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-03T18:07:25+05:30"
+}

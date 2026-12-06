@@ -1,0 +1,281 @@
+{
+  "table": "AGR_1251",
+  "description": "Role authorization values (one row per role/object/field)",
+  "key": [
+    "AGR_NAME",
+    "OBJECT",
+    "FIELD"
+  ],
+  "rows": [
+    {
+      "AGR_NAME": "Z_MM_BUYER",
+      "OBJECT": "M_BEST_BSA",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_MM_BUYER",
+      "OBJECT": "M_BEST_BSA",
+      "FIELD": "BSART",
+      "VALUES": [
+        "NB",
+        "FO"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_MM_BUYER",
+      "OBJECT": "M_BEST_EKO",
+      "FIELD": "EKORG",
+      "VALUES": [
+        "1000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_MM_PO_RELEASE",
+      "OBJECT": "M_EINK_FRG",
+      "FIELD": "FRGGR",
+      "VALUES": [
+        "01"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_MM_PO_RELEASE",
+      "OBJECT": "M_EINK_FRG",
+      "FIELD": "FRGCO",
+      "VALUES": [
+        "01"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_CLERK",
+      "OBJECT": "F_BKPF_BUK",
+      "FIELD": "BUKRS",
+      "VALUES": [
+        "1000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_CLERK",
+      "OBJECT": "F_BKPF_BUK",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_CLERK",
+      "OBJECT": "F_LFA1_BUK",
+      "FIELD": "BUKRS",
+      "VALUES": [
+        "1000",
+        "2000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_CLERK",
+      "OBJECT": "F_LFA1_BUK",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_GL_ACCOUNTANT",
+      "OBJECT": "F_BKPF_BUK",
+      "FIELD": "BUKRS",
+      "VALUES": [
+        "1000",
+        "2000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_GL_ACCOUNTANT",
+      "OBJECT": "F_BKPF_BUK",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_PAYMENTS",
+      "OBJECT": "F_REGU_BUK",
+      "FIELD": "BUKRS",
+      "VALUES": [
+        "1000",
+        "2000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_FI_PAYMENTS",
+      "OBJECT": "F_REGU_BUK",
+      "FIELD": "FBTCH",
+      "VALUES": [
+        "02",
+        "11",
+        "21"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "OBJECT": "V_VBAK_AAT",
+      "FIELD": "AUART",
+      "VALUES": [
+        "OR",
+        "ZRE"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "OBJECT": "V_VBAK_AAT",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "OBJECT": "V_VBAK_VKO",
+      "FIELD": "VKORG",
+      "VALUES": [
+        "1000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_DISPLAY",
+      "OBJECT": "V_VBAK_AAT",
+      "FIELD": "AUART",
+      "VALUES": [
+        "*"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_DISPLAY",
+      "OBJECT": "V_VBAK_AAT",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "OBJECT": "V_VBRK_FKA",
+      "FIELD": "FKART",
+      "VALUES": [
+        "F2",
+        "G2",
+        "RE"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "OBJECT": "V_VBRK_FKA",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "OBJECT": "M_MSEG_BWA",
+      "FIELD": "BWART",
+      "VALUES": [
+        "101",
+        "261",
+        "301"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "OBJECT": "M_MSEG_BWA",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "OBJECT": "M_MSEG_WWA",
+      "FIELD": "WERKS",
+      "VALUES": [
+        "1000",
+        "1100",
+        "1200"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "OBJECT": "M_MTDI_ORG",
+      "FIELD": "WERKS",
+      "VALUES": [
+        "*"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "OBJECT": "C_AFKO_AWK",
+      "FIELD": "WERKS",
+      "VALUES": [
+        "1000",
+        "1100",
+        "1200"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_CO_CONTROLLER",
+      "OBJECT": "K_CCA",
+      "FIELD": "KOKRS",
+      "VALUES": [
+        "1000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_CO_CONTROLLER",
+      "OBJECT": "K_CCA",
+      "FIELD": "CO_ACTION",
+      "VALUES": [
+        "0003",
+        "0004"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_CO_CONTROLLER",
+      "OBJECT": "K_CSKS",
+      "FIELD": "KOKRS",
+      "VALUES": [
+        "1000",
+        "2000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_DESK_ALL",
+      "OBJECT": "V_VBAK_VKO",
+      "FIELD": "VKORG",
+      "VALUES": [
+        "1000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_DESK_ALL",
+      "OBJECT": "V_VBAK_VKO",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
+    }
+  ]
+}

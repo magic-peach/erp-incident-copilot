@@ -1,0 +1,15 @@
+01:14:02 Logon successful (type=A, method=password) user RKUMAR
+02:36:19 Gateway: connection from 10.4.2.17 accepted
+03:35:45 Work process 12 restarted after timeout (dialog step > 600s)
+06:00:12 IDoc 0000000000004699 status 51: Partner BANK_NB01 (type B) is not active
+09:15:50 Logon successful (type=A, method=password) user PRAO
+13:03:52 Work process 12 restarted after timeout (dialog step > 600s)
+13:04:15 Work process 12 restarted after timeout (dialog step > 600s)
+13:09:34 Work process 12 restarted after timeout (dialog step > 600s)
+14:37:59 Gateway: connection from 10.4.2.17 accepted
+16:13:02 Work process 12 restarted after timeout (dialog step > 600s)
+17:52:43 Logon successful (type=A, method=password) user KMEHTA
+18:36:40 Database: connection pool size 40/60
+19:13:31 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+20:40:37 Transaction Canceled 00 058 ( SE16N authority check )
+23:28:18 Work process 12 restarted after timeout (dialog step > 600s)

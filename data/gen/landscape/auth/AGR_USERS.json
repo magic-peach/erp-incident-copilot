@@ -1,0 +1,250 @@
+{
+  "table": "AGR_USERS",
+  "description": "Role assignments",
+  "key": [
+    "AGR_NAME",
+    "UNAME"
+  ],
+  "rows": [
+    {
+      "AGR_NAME": "Z_FI_GL_ACCOUNTANT",
+      "UNAME": "AFERNANDES",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_PAYMENTS",
+      "UNAME": "AFERNANDES",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "UNAME": "KMEHTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "UNAME": "KMEHTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "UNAME": "LWONG",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "UNAME": "PRAO",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_CLERK",
+      "UNAME": "RKUMAR",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "UNAME": "SNAIR",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPERATOR",
+      "UNAME": "HSCHULZ",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_BUYER",
+      "UNAME": "MPATEL",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_PO_RELEASE",
+      "UNAME": "MPATEL",
+      "FROM_DAT": "20261130",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORDER_ENTRY",
+      "UNAME": "SGUPTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_DISPLAY",
+      "UNAME": "SGUPTA",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_CO_CONTROLLER",
+      "UNAME": "ANAIR",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "UNAME": "JSMITH",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BILLING",
+      "UNAME": "BATCH_SD",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_GL_ACCOUNTANT",
+      "UNAME": "BATCH_FI",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_PP_PLANNER",
+      "UNAME": "BATCH_MM",
+      "FROM_DAT": "20240101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_57",
+      "UNAME": "GSETHI",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_23",
+      "UNAME": "PMENON",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_BUY_65",
+      "UNAME": "GIYER",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPS_57",
+      "UNAME": "MDAS",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORD_57",
+      "UNAME": "LSETHI",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_MDM_89",
+      "UNAME": "VSINGH",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORD_98",
+      "UNAME": "VDUTTA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_BUY_46",
+      "UNAME": "SDUTTA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_MDM_96",
+      "UNAME": "AKHAN",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_BUY_14",
+      "UNAME": "NDUTTA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_BUY_90",
+      "UNAME": "GSINGH",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPS_65",
+      "UNAME": "SKAPOOR",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_ORD_16",
+      "UNAME": "TKHAN",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_MDM_69",
+      "UNAME": "SMALIK",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_MDM_70",
+      "UNAME": "GMALIK",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_MDM_12",
+      "UNAME": "VREDDY",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_SD_BIL_16",
+      "UNAME": "ADUTTA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_63",
+      "UNAME": "VBOSE",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_WM_OPS_32",
+      "UNAME": "KSHARMA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_MDM_17",
+      "UNAME": "GVERMA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_MM_MDM_23",
+      "UNAME": "DVERMA",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    },
+    {
+      "AGR_NAME": "Z_FI_AP_68",
+      "UNAME": "NRAO",
+      "FROM_DAT": "20250101",
+      "TO_DAT": "99991231"
+    }
+  ]
+}

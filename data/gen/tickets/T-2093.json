@@ -1,0 +1,9 @@
+{
+  "id": "T-2093",
+  "title": "Partner 127850 sending wrong format?",
+  "description": "Messages from 127850 fail since this week. They probably changed their file format without telling us.",
+  "reported_by": "TSHARMA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T07:49:08+05:30"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T-2032",
+  "title": "Cannot post invoice for vendor 111217",
+  "description": "Posting the invoice for vendor 111217 fails, it says the vendor is blocked. We work with them every week.",
+  "reported_by": "RSETHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-24T19:06:14+05:30"
+}
