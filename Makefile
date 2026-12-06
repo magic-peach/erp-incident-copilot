@@ -8,7 +8,7 @@ PYTHON  ?= python3.11
 RUNS    ?= 1
 PROVIDER ?= $(or $(LLM_PROVIDER),mock)
 
-.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold
+.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold cassette
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -66,3 +66,10 @@ data: ## Regenerate the dev/test tickets and landscape in data/gen (deterministi
 
 data-check: ## Fail if data/gen differs from what data/generate.py produces
 	$(PY) data/generate.py && git diff --exit-code --stat -- data/gen data/splits.json
+
+CASSETTE := backend/tests/cassettes/legacy-router-llama3.1-8b.json.gz
+
+cassette: ## Re-record the legacy llama cassette CI replays (needs Ollama + the router); then update eval/baseline.json
+	rm -f $(CASSETTE)
+	ROUTER_CONFIG=$${ROUTER_CONFIG:-$(CURDIR)/config/router.ollama.toml} $(PY) eval/replay.py --split legacy \
+		--provider router --record $(CASSETTE) --note "re-recorded CI cassette"
