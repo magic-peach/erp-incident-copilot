@@ -348,6 +348,29 @@ def write_index(reports: Path) -> None:
             "",
             *[f"- [{c.stem}]({c.name})" for c in comparisons],
         ]
+    audits = sorted(
+        ((json.loads(p.read_text()), p) for p in reports.glob("*.auditor.json")),
+        key=lambda dp: (dp[0]["meta"]["started"], dp[1].name),
+    )
+    if audits:
+        out += [
+            "",
+            "## Config auditor",
+            "",
+            "Written by `eval/auditor_eval.py` on seeded landscape variants (no model).",
+            "",
+            "| Report | Date (UTC) | Commit | Variant | Recall | Precision | Near misses reported |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for data, path in audits:
+            meta, r = data["meta"], data["result"]
+            stem = path.name.removesuffix(".auditor.json")
+            out.append(
+                f"| [{stem}]({stem}.md) | {meta['started'][:16].replace('T', ' ')} "
+                f"| `{meta['commit']}` | {r['split']} | {_rate(r['true_positives'], r['planted'])} "
+                f"| {_rate(r['true_positives'], r['new_findings'])} "
+                f"| {len(r['decoys_reported'])} of {r['decoys']} |"
+            )
     (reports / "INDEX.md").write_text("\n".join(out) + "\n")
 
 

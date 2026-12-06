@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,7 @@ from fastapi.responses import PlainTextResponse
 from app.agent.investigator import Investigator, agent_limits
 from app.agent.providers import Provider, ProviderError, make_provider
 from app.agent.tools import ToolBox
+from app.auditor import Auditor, Finding
 from app.config import Settings, load_settings
 from app.deps import BlastRadius, DependencyMap, Rules, blast_radius
 from app.fixes.applier import Applier, ApplyError
@@ -48,6 +50,19 @@ def create_app(
         reset_runtime_copy(settings.landscape_source, settings.landscape_runtime)
     store = Store(settings.db_path)
     tickets = load_tickets(settings.tickets_dir)
+    sources = dict.fromkeys(tickets, "console")
+    for t, source in store.runtime_tickets():
+        tickets[t.id], sources[t.id] = t, source
+
+    def add_ticket(make: Any, source: str, origin: str, **detail: Any) -> Ticket:
+        """Create (or find) a runtime ticket and log where it came from."""
+        known = len(tickets)
+        t = store.add_ticket(make, source, origin)
+        tickets[t.id], sources[t.id] = t, source
+        if len(tickets) > known:
+            store.audit("system", "ticket.created", ticket_id=t.id, source=source, **detail)
+        return t
+
     tools = ToolBox(settings.landscape_runtime, hints=settings.features.tool_hints)
     applier = Applier(settings.landscape_runtime, protected_root=settings.landscape_source)
 
@@ -112,18 +127,29 @@ def create_app(
     @app.get("/tickets")
     def list_tickets() -> list[dict[str, Any]]:
         latest = store.latest_proposals()
-        return [{**t.model_dump(), "proposal": latest.get(t.id)} for t in tickets.values()]
+        return [
+            {**t.model_dump(), "source": sources[t.id], "proposal": latest.get(t.id)}
+            for t in tickets.values()
+        ]
 
     @app.get("/tickets/{ticket_id}")
     def ticket_detail(ticket_id: str) -> dict[str, Any]:
         ticket = get_ticket(ticket_id)
-        return {**ticket.model_dump(), "proposal_ids": store.proposal_ids_for(ticket_id)}
+        return {
+            **ticket.model_dump(),
+            "source": sources[ticket_id],
+            "proposal_ids": store.proposal_ids_for(ticket_id),
+        }
 
     @app.post("/tickets/{ticket_id}/investigate")
     async def investigate(ticket_id: str) -> dict[str, Any]:
         ticket = get_ticket(ticket_id)
         store.audit(
-            "agent", "investigate.start", ticket_id=ticket_id, provider=settings.llm_provider
+            "agent",
+            "investigate.start",
+            ticket_id=ticket_id,
+            provider=settings.llm_provider,
+            source=sources[ticket_id],
         )
 
         def on_tool_call(result: ToolResult) -> None:
@@ -182,6 +208,7 @@ def create_app(
             object=d.root_cause_object,
             confidence=d.confidence,
             escalate=d.escalate,
+            source=sources[ticket_id],
             llm_backends=sorted({c.backend for c in inv.llm_calls}),
         )
         return get_proposal(proposal_id)
@@ -306,6 +333,41 @@ def create_app(
                 }
             )
         return out
+
+    def findings() -> dict[str, Finding]:
+        if not settings.auditor:
+            raise HTTPException(404, "the config auditor is off (AUDITOR=on enables it)")
+        return {f.id: f for f in Auditor(tools.ls).run()}
+
+    @app.get("/auditor/findings")
+    def auditor_findings() -> list[dict[str, Any]]:
+        """Findings in the runtime landscape now, each with the ticket made from it, if any."""
+        made = store.ticket_origins("auditor")
+        return [{**f.model_dump(), "ticket_id": made.get(f.id)} for f in findings().values()]
+
+    @app.post("/auditor/findings/{finding_id}/ticket")
+    def ticket_from_finding(finding_id: str) -> dict[str, Any]:
+        """One click: a ticket from the finding, investigated and approved like any other."""
+        f = findings().get(finding_id)
+        if f is None:
+            raise HTTPException(404, f"no finding {finding_id} in the current landscape")
+
+        def make(tid: str) -> Ticket:
+            return Ticket(
+                id=tid,
+                title=f.title,
+                description=(
+                    f"{f.detail} Impact: {f.impact} Raised by the config auditor (rule {f.rule}, "
+                    f"severity {f.severity}). Finding {f.id} cites {', '.join(f.citations)}."
+                ),
+                reported_by="config-auditor",
+                priority="P1" if f.severity == "high" else "P2",
+                system="S4-PRD",
+                created_at=datetime.now(UTC).isoformat(timespec="seconds"),
+            )
+
+        t = add_ticket(make, "auditor", f.id, finding=f.id, rule=f.rule)
+        return {**t.model_dump(), "source": "auditor"}
 
     @app.get("/outcomes")
     def outcomes() -> dict[str, Any]:

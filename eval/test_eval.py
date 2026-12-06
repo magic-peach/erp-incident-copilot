@@ -332,3 +332,11 @@ def test_memory_replay_starts_empty_each_run_and_refuses_test(tmp_path: Path) ->
         text=True,
     )
     assert test.returncode != 0 and "dev split only" in test.stderr
+
+
+def test_auditor_eval_on_the_dev_variant() -> None:
+    from auditor_eval import evaluate
+
+    r = evaluate("dev")
+    assert r["planted"] >= 8 and r["decoys"] >= 10
+    assert r["recall"] == 1.0 and r["precision"] == 1.0 and not r["decoys_reported"]
