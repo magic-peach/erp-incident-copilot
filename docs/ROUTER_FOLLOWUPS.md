@@ -60,9 +60,17 @@ about 470 tokens for the reply inside 4096, less than `default_max_tokens` (1500
 long reply to the longest prompts can be cut short. Evidence lists grow with HYBRID's
 candidates and TOOL_HINTS' notes, so the margin shrinks.
 
+**On our side.** Since phase 3 the copilot's direct Ollama path sends
+`options.num_ctx` with every call: `OLLAMA_NUM_CTX`, default 8192 (0 sends none). Each
+call records the `num_ctx` it sent, and the provider logs a warning, and the report counts
+the call, when the prompt plus the largest allowed answer (`LLM_MAX_TOKENS`) exceeds it:
+that is the only sign Ollama gives. Every report header states the `num_ctx` the run used
+and the context each loaded model reported in `/api/ps`. Router runs can't set it, so their
+header says it wasn't sent. llama 3.1 8B is retired from the evals; its phase 2 results
+used the 4096 default.
+
 **Ask.** A per-backend `num_ctx` in the TOML config (`[[backends]]`), sent as
-`options.num_ctx`. The copilot's direct path uses `OLLAMA_NUM_CTX` (8192 in
-`make qwen-eval`).
+`options.num_ctx`.
 
 ## 4. Honour Retry-After and a daily quota
 

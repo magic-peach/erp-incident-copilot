@@ -167,6 +167,10 @@ class LLMCall(BaseModel):
     tokens_estimated: bool = True
     # USD as reported by the provider (the router); None means the eval prices the tokens.
     cost_usd: float | None = None
+    # Ollama only: the context size sent with the call, and whether the prompt plus the
+    # largest allowed answer exceeded it (Ollama would cut the prompt or the answer).
+    num_ctx: int | None = None
+    context_tight: bool = False
 
     @property
     def total_tokens(self) -> int:

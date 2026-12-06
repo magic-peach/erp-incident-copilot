@@ -143,6 +143,8 @@ def _record(purpose: str, c: Completion) -> LLMCall:
         completion_tokens=c.completion_tokens,
         tokens_estimated=c.tokens_estimated,
         cost_usd=c.cost_usd,
+        num_ctx=c.num_ctx,
+        context_tight=c.context_tight,
     )
 
 

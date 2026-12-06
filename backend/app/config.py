@@ -111,7 +111,8 @@ def load_settings() -> Settings:
         diagnose_attempts=int(env("DIAGNOSE_ATTEMPTS", "2")),
         fix_attempts=int(env("FIX_ATTEMPTS", "3")),
         evidence_top_k=int(env("EVIDENCE_TOP_K", "40")),
-        ollama_num_ctx=int(env("OLLAMA_NUM_CTX", "0")) or None,
+        # 0 sends no num_ctx (Ollama's default, 4096 for the models used here).
+        ollama_num_ctx=int(env("OLLAMA_NUM_CTX", "8192")) or None,
         gemini_model=env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         gemini_rpm=int(env("GEMINI_RPM", "15")),
         gemini_rpd=int(env("GEMINI_RPD", "500")),

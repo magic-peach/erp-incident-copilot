@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import re
 import time
@@ -22,6 +23,8 @@ from typing import Any, ClassVar, Literal, TextIO
 import httpx
 
 from app.config import Settings
+
+log = logging.getLogger(__name__)
 
 Purpose = Literal["plan", "diagnose", "fix", "verify"]
 
@@ -77,6 +80,8 @@ class Completion:
     completion_tokens: int = 0
     tokens_estimated: bool = True
     cost_usd: float | None = None
+    num_ctx: int | None = None
+    context_tight: bool = False
 
     @classmethod
     def with_estimate(cls, prompt: Prompt, text: str, **kw: Any) -> Completion:
@@ -387,6 +392,7 @@ class DirectProvider(Provider):
                 model=self._model,
                 latency_ms=latency,
             )
+        num_ctx = self._num_ctx if self._api == "ollama" else None
         return Completion(
             text=text,
             provider=self.name,
@@ -396,6 +402,8 @@ class DirectProvider(Provider):
             prompt_tokens=usage[0],
             completion_tokens=usage[1],
             tokens_estimated=False,
+            num_ctx=num_ctx,
+            context_tight=context_tight(usage[0], self._max_tokens, num_ctx, prompt.purpose),
         )
 
     async def _anthropic(self, prompt: Prompt) -> tuple[str, tuple[int, int] | None]:
@@ -509,6 +517,24 @@ class DirectProvider(Provider):
             else None
         )
         return text, usage
+
+
+def context_tight(prompt_tokens: int, max_tokens: int, num_ctx: int | None, purpose: str) -> bool:
+    """True, with a warning, when the prompt plus the largest allowed answer exceed num_ctx.
+
+    Ollama doesn't fail then: it drops the start of the prompt or stops the answer early,
+    so the only sign is this check.
+    """
+    if not num_ctx or prompt_tokens + max_tokens <= num_ctx:
+        return False
+    log.warning(
+        "%s: prompt %d tokens + max answer %d > num_ctx %d; Ollama may cut the prompt or answer",
+        purpose,
+        prompt_tokens,
+        max_tokens,
+        num_ctx,
+    )
+    return True
 
 
 def _describe(exc: BaseException) -> str:

@@ -428,6 +428,37 @@ def test_ollama_passes_schema_as_format(monkeypatch: pytest.MonkeyPatch) -> None
     c = _complete(_direct("ollama", handler, monkeypatch))
     assert seen["format"] == SCHEMA and seen["options"]["temperature"] == 0
     assert seen["options"]["seed"] == 7 and c.prompt_tokens == 30
+    # num_ctx defaults to 8192 and is recorded on the call.
+    assert seen["options"]["num_ctx"] == 8192 and c.num_ctx == 8192 and not c.context_tight
+
+
+def test_ollama_warns_when_prompt_and_answer_exceed_num_ctx(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    monkeypatch.setenv("OLLAMA_NUM_CTX", "4096")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = {"message": {"content": "{}"}, "prompt_eval_count": 3625, "eval_count": 9}
+        return httpx.Response(200, json=body)
+
+    with caplog.at_level("WARNING"):
+        c = _complete(_direct("ollama", handler, monkeypatch))
+    # 3625 prompt tokens + 1500 allowed answer tokens > 4096
+    assert c.num_ctx == 4096 and c.context_tight
+    assert "num_ctx 4096" in caplog.text
+
+
+def test_num_ctx_zero_sends_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OLLAMA_NUM_CTX", "0")
+    seen: dict = {}  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        body = {"message": {"content": "{}"}, "prompt_eval_count": 9000, "eval_count": 9}
+        return httpx.Response(200, json=body)
+
+    c = _complete(_direct("ollama", handler, monkeypatch))
+    assert "num_ctx" not in seen["options"] and c.num_ctx is None and not c.context_tight
 
 
 def test_direct_provider_wraps_http_errors(monkeypatch: pytest.MonkeyPatch) -> None:
