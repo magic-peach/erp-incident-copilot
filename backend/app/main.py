@@ -17,6 +17,7 @@ from app.deps import BlastRadius, DependencyMap, Rules, blast_radius
 from app.fixes.applier import Applier, ApplyError
 from app.fixes.planner import ChangeSetError, plan_change_set
 from app.landscape import parse_object_key, reset_runtime_copy
+from app.memory import FixMemory, entries_from_library
 from app.models import (
     DecisionRequest,
     Investigation,
@@ -72,6 +73,12 @@ def create_app(
         return proposal
 
     risk_rules = Rules.load()
+
+    def memory() -> FixMemory | None:
+        if not settings.features.memory:
+            return None
+        text = {t.id: f"{t.title} {t.description}" for t in tickets.values()}
+        return FixMemory(entries_from_library(store.fix_library(), text))
 
     def radius_of(proposal: dict[str, Any]) -> BlastRadius | None:
         """The blast radius of a proposal's fix against the runtime landscape as it is now."""
@@ -131,7 +138,11 @@ def create_app(
         try:
             async with provider_factory(settings) as provider:
                 inv = await Investigator(
-                    tools, provider, limits=agent_limits(settings), on_tool_call=on_tool_call
+                    tools,
+                    provider,
+                    limits=agent_limits(settings),
+                    on_tool_call=on_tool_call,
+                    memory=memory(),
                 ).investigate(ticket)
         except ProviderError as exc:
             store.audit("agent", "investigate.failed", ticket_id=ticket_id, error=str(exc))
@@ -263,11 +274,36 @@ def create_app(
     def similar(proposal_id: int) -> list[dict[str, Any]]:
         """Approved fixes from other tickets with the same category and table."""
         d = get_proposal(proposal_id)["investigation"]["diagnosis"]
+        mem = memory()
+        if mem is not None:
+            # MEMORY=on: the same BM25 search the agent used, rolled-back fixes included.
+            ticket = get_ticket(get_proposal(proposal_id)["ticket_id"])
+            hits = mem.search(f"{ticket.title} {ticket.description}", exclude_ticket=ticket.id)
+            return [
+                {**e.record().data, "id": e.id, "summary": e.summary, "score": round(s, 3)}
+                for e, s in hits
+            ]
         obj = d.get("root_cause_object")
         table = parse_object_key(obj)[0] if obj else None
         return store.similar_fixes(
             d["root_cause_category"], table, exclude_ticket=get_proposal(proposal_id)["ticket_id"]
         )
+
+    @app.get("/fixes")
+    def fix_library() -> list[dict[str, Any]]:
+        """The fix library: every approved fix, newest first, with rolled-back ones marked."""
+        out = []
+        for e in reversed(entries_from_library(store.fix_library(), {})):
+            rec = e.record()
+            out.append(
+                {
+                    **rec.data,
+                    "id": rec.id,
+                    "ticket_title": tickets[e.ticket_id].title if e.ticket_id in tickets else "",
+                    "summary": e.summary,
+                }
+            )
+        return out
 
     @app.get("/audit")
     def audit(limit: int = 500) -> list[dict[str, Any]]:

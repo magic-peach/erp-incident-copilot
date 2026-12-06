@@ -445,6 +445,31 @@ def _feature_sections(scores: list[Score], truth: dict[str, Any], f: Features) -
         ]
         if design:
             out.append(_verifier_row("Used during design", design))
+    if f.memory:
+        shown = [s for s in scores if s.memory_shown]
+        unshown = [s for s in scores if not s.memory_shown]
+        neg = [s for s in scores if s.memory_negatives]
+        cited = [s for s in scores if s.memory_cited]
+        out += [
+            "",
+            "## Memory: past fixes",
+            "",
+            "Each run starts with an empty memory. After every ticket a simulated approver "
+            "(eval/oracle_approver.py, reading the dev labels) approves a fix that scored as "
+            "correct and records a wrong one as approved then rolled back (a negative example). "
+            "Early tickets in a run see few past fixes, so the per-ticket rows below are not "
+            "a controlled comparison: compare against the same config with MEMORY off.",
+            "",
+            "| Tickets | Ticket runs | Passed |",
+            "|---|---|---|",
+            f"| A past fix was shown | {len(shown)} | {_rate(sum(s.passed for s in shown), len(shown))} |",
+            f"| None was shown | {len(unshown)} | "
+            f"{_rate(sum(s.passed for s in unshown), len(unshown))} |",
+            f"| A rolled-back fix was shown | {len(neg)} | "
+            f"{_rate(sum(s.passed for s in neg), len(neg))} |",
+            f"| The diagnosis cited a past fix | {len(cited)} | "
+            f"{_rate(sum(s.passed for s in cited), len(cited))} |",
+        ]
     return out
 
 

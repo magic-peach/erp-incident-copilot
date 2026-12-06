@@ -288,6 +288,19 @@ class Store:
                 ),
             )
 
+    def fix_library(self) -> list[dict[str, Any]]:
+        """Every recorded fix, rolled-back ones included, oldest first."""
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM fix_library ORDER BY proposal_id").fetchall()
+        return [
+            {
+                **dict(r),
+                "change_set": json.loads(r["change_set"]),
+                "rolled_back": bool(r["rolled_back"]),
+            }
+            for r in rows
+        ]
+
     def similar_fixes(
         self,
         category: str,

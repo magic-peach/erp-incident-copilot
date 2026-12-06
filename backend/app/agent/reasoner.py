@@ -48,6 +48,7 @@ from app.config import Features
 from app.fixes.context import FixContext
 from app.fixes.suggest import Suggestion, canonical
 from app.landscape import TableSchema
+from app.memory import is_memory
 from app.models import (
     ChangeOp,
     Diagnosis,
@@ -99,6 +100,16 @@ def check_citations(d: DiagnosisDraft, pool: dict[str, EvidenceRecord]) -> list[
     for sentence in _SENTENCE_END.split(masked.strip()):
         if sentence and "[cite]" not in sentence:
             problems.append(f"sentence without a citation: {sentence[:120]!r}")
+    # A past fix (memory:FIX-...) can support a sentence, never carry it alone.
+    for sentence in _SENTENCE_END.split(d.root_cause.strip()):
+        ids = _CITATION.findall(sentence)
+        if ids and all(is_memory(i) for i in ids):
+            problems.append(
+                "this sentence cites only past fixes; also cite current evidence: "
+                f"{_CITATION.sub('', sentence)[:120]!r}"
+            )
+    if d.evidence and all(is_memory(c.id) for c in d.evidence):
+        problems.append("evidence lists only past fixes; list the current records too")
     if d.root_cause_object:
         objects = {normalize_object(o) for i in pool if (o := evidence_object(i))}
         if normalize_object(d.root_cause_object) not in objects:

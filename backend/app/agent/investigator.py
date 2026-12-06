@@ -25,6 +25,7 @@ from app.fixes.context import build_fix_context
 from app.fixes.planner import check_change_set, plan_change_set, writable_tables
 from app.fixes.suggest import suggest_fixes
 from app.landscape import TableSchema
+from app.memory import FixMemory
 from app.models import ChangeOp, EvidenceRecord, Investigation, LLMCall, Ticket, ToolResult
 
 MAX_TOOL_CALLS = 8
@@ -67,11 +68,14 @@ class Investigator:
         *,
         limits: AgentLimits | None = None,
         on_tool_call: ToolObserver | None = None,
+        memory: FixMemory | None = None,
     ) -> None:
         self.tools = tools
         self.provider = provider
         self.limits = limits or AgentLimits()
         self.on_tool_call = on_tool_call
+        # MEMORY=on: similar past fixes join the evidence before the diagnosis.
+        self.memory = memory if self.limits.features.memory else None
 
     # ------------------------------------------------------------------ read-only helpers
 
@@ -187,6 +191,10 @@ class Investigator:
 
     async def diagnose_from(self, ticket: Ticket, results: list[ToolResult]) -> Investigation:
         """Skip planning: diagnose and fix from ``results`` as given (used by the eval)."""
+        if self.memory is not None and (found := self.memory.result(ticket)) is not None:
+            results = [*results, found]
+            if self.on_tool_call:
+                self.on_tool_call(found)
         r = await self.reasoner().diagnose(ticket, results)
         return Investigation(
             ticket_id=ticket.id,

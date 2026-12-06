@@ -49,6 +49,7 @@ sys.path.insert(0, str(REPO / "backend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from cassette import CassetteMiss, CassetteProvider, RecordingProvider  # noqa: E402
+from oracle_approver import remember  # noqa: E402
 from report import render, write_index  # noqa: E402
 from scoring import Score, provider_failure, score  # noqa: E402
 
@@ -65,6 +66,7 @@ from app.agent.tools import ToolBox  # noqa: E402
 from app.config import Features, Settings, load_settings  # noqa: E402
 from app.landscape import TABLE_FOLDERS, absent_evidence_id, parse_object_key  # noqa: E402
 from app.main import load_tickets  # noqa: E402
+from app.memory import FixMemory  # noqa: E402
 from app.models import EvidenceRecord, Investigation, Ticket, ToolResult  # noqa: E402
 from app.pricing import load_prices  # noqa: E402
 
@@ -357,6 +359,7 @@ def load_state(spec: RunSpec) -> tuple[list[Score], list[Investigation]]:
             raw = json.loads(line)
             if "provider_error" not in raw:
                 raw.pop("run", None)
+                raw.pop("oracle_decision", None)
                 invs.append(Investigation.model_validate(raw))
     return scores, invs
 
@@ -377,6 +380,9 @@ async def replay(args: argparse.Namespace, spec: RunSpec) -> str:
     done_scores, _ = load_state(spec)
     done = {(s.run, s.ticket_id) for s in done_scores}
     d = run_dir(spec.run_id)
+    use_memory = bool(spec.features.get("memory"))
+    passed_by = {(s.run, s.ticket_id): s.passed for s in done_scores}
+    dumped = _dumped(d)
     # --max-calls is a budget per session (a free tier's limit is per day), not per run.
     quota_left = gemini_quota(base)[2] if spec.provider == "gemini" else None
     provider = CountingProvider(
@@ -396,11 +402,19 @@ async def replay(args: argparse.Namespace, spec: RunSpec) -> str:
             for run in range(1, spec.runs + 1):
                 settings = replace(base, seed=spec.seed + run - 1)
                 _set_seed(provider, settings.seed or 0)
+                # MEMORY: a fresh memory per run, rebuilt from this run's checkpoint on resume.
+                memory = FixMemory() if use_memory else None
                 for tid in spec.tickets:
                     if (run, tid) in done:
+                        if memory is not None and (run, tid) in dumped:
+                            remember(
+                                memory, tickets[tid], dumped[(run, tid)], passed_by[(run, tid)]
+                            )
                         continue
                     ticket, gt = tickets[tid], truth[tid]
-                    agent = Investigator(tools, provider, limits=agent_limits(settings))
+                    agent = Investigator(
+                        tools, provider, limits=agent_limits(settings), memory=memory
+                    )
                     start = time.perf_counter()
                     try:
                         if spec.oracle:
@@ -425,6 +439,8 @@ async def replay(args: argparse.Namespace, spec: RunSpec) -> str:
                     else:
                         s = score(inv, gt, tools, run, time.perf_counter() - start, prices)
                         dump_line = {"run": run, **inv.model_dump()}
+                        if memory is not None:
+                            dump_line["oracle_decision"] = remember(memory, ticket, inv, s.passed)
                     with (d / "dump.jsonl").open("a") as f:
                         f.write(json.dumps(dump_line) + "\n")
                     with (d / "scores.jsonl").open("a") as f:
@@ -441,6 +457,20 @@ async def replay(args: argparse.Namespace, spec: RunSpec) -> str:
         session["machine_end"] = machine_state()
         save_spec(spec)
     return status
+
+
+def _dumped(d: Path) -> dict[tuple[int, str], Investigation]:
+    """This run's checkpointed investigations by (run, ticket), for rebuilding memory."""
+    out: dict[tuple[int, str], Investigation] = {}
+    if (d / "dump.jsonl").is_file():
+        for line in (d / "dump.jsonl").read_text().splitlines():
+            raw = json.loads(line)
+            if "provider_error" in raw:
+                continue
+            run = raw.pop("run")
+            raw.pop("oracle_decision", None)
+            out[(run, raw["ticket_id"])] = Investigation.model_validate(raw)
+    return out
 
 
 class _Stop(Exception):
@@ -543,6 +573,8 @@ def main() -> None:
             ids = [t for t in ids if t in set(args.tickets)]
         settings = load_settings()
         features = settings.features
+        if features.memory and args.split != "dev":
+            parser.error("MEMORY=on is evaluated on the dev split only (its approver reads labels)")
         provider = "cassette" if args.cassette else args.provider
         started = datetime.now(UTC)
         model_hint = {

@@ -84,9 +84,22 @@ class Score:
     ver_reject_wrong: int = 0  # catch: it rejected a wrong fix
     ver_accept_correct: int = 0
     ver_accept_wrong: int = 0  # miss: it accepted a wrong fix
+    # MEMORY: past fixes shown to the reasoner, and whether the diagnosis cited one.
+    memory_shown: int = 0
+    memory_negatives: int = 0
+    memory_cited: bool = False
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _memory_fields(inv: Investigation) -> dict[str, Any]:
+    shown = [r for t in inv.tool_results if t.tool == "similar_fixes" for r in t.records]
+    return {
+        "memory_shown": len(shown),
+        "memory_negatives": sum(bool(r.data.get("rolled_back")) for r in shown),
+        "memory_cited": any(c.id.startswith("memory:") for c in inv.diagnosis.evidence),
+    }
 
 
 def relevant(text: str, gt_object: str | None) -> bool:
@@ -377,6 +390,7 @@ def score(
         seconds=seconds,
         rejections=[rejection_kind(e) for e in inv.validation_errors],
         hybrid_path=(inv.hybrid or {}).get("path"),
+        **_memory_fields(inv),
         vote_agreement=inv.vote_agreement,
         ver_reject_correct=verdicts["reject_correct"],
         ver_reject_wrong=verdicts["reject_wrong"],

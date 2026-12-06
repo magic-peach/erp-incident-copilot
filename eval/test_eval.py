@@ -301,3 +301,34 @@ def test_index_lists_ablation_comparisons(tmp_path: Path) -> None:
     index = (tmp_path / "INDEX.md").read_text()
     assert "## Ablation comparisons" in index
     assert "(ablation-20261206T000000Z-mock-dev.md)" in index
+
+
+def test_memory_replay_starts_empty_each_run_and_refuses_test(tmp_path: Path) -> None:
+    import os
+    import subprocess
+
+    env = {
+        **os.environ,
+        "EVAL_REPORTS_DIR": str(tmp_path),
+        "LLM_PROVIDER": "mock",
+        "MEMORY": "on",
+    }
+    ids = split_ids("dev")[:8]
+    cmd = [sys.executable, str(EVAL / "replay.py"), "--split", "dev", "--runs", "2"]
+    done = subprocess.run([*cmd, "--tickets", *ids], env=env, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    (scores_file,) = tmp_path.glob("*.scores.json")
+    scores = json.loads(scores_file.read_text())["scores"]
+    for run in (1, 2):
+        mine = [s for s in scores if s["run"] == run]
+        assert mine[0]["memory_shown"] == 0  # nothing carried over from the previous run
+        assert any(s["memory_shown"] for s in mine)
+    (report,) = [p for p in tmp_path.glob("*.md") if p.name != "INDEX.md"]
+    assert "## Memory: past fixes" in report.read_text()
+    test = subprocess.run(
+        [sys.executable, str(EVAL / "replay.py"), "--split", "test"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert test.returncode != 0 and "dev split only" in test.stderr

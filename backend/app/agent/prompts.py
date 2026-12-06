@@ -336,12 +336,21 @@ Rules:
    {LANDSCAPE_SYSTEM}, set "escalate": true, root_cause_object_index null, category "unknown"
    if unsure, and write escalation_reason as a handover note for a human consultant: what you
    checked, what you found, what to check next.
-Do not propose a fix yet; that is a separate step.
+{_memory_rule(refs)}Do not propose a fix yet; that is a separate step.
 
 Reply with one JSON object and nothing else:
 {{"root_cause": "... [E1] ...", "root_cause_category": "...", "root_cause_object_index": 1,
  "evidence": [{{"ref": 1, "why": "..."}}], "confidence": 0.0, "escalate": false,
  "escalation_reason": null{_candidate_fields(candidates)}}}"""
+
+
+def _memory_rule(refs: References) -> str:
+    if not any(r.id.startswith("memory:") for r in refs.evidence):
+        return ""
+    return """7. Records that start "Past fix FIX-..." are earlier fixes in this landscape. They can
+   point you to where to look, but they are not evidence about this ticket: every sentence
+   of root_cause must also cite a current record, and a fix marked ROLLED BACK did not work.
+"""
 
 
 def _candidate_fields(candidates: list[str] | None) -> str:
