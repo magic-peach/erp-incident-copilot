@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "commit": "4a0d426",
+  "started": "2026-12-06T07:24:29+00:00",
+  "kind": "auditor"
+ },
+ "result": {
+  "split": "dev",
+  "seed": 1,
+  "base_findings": 9,
+  "new_findings": 8,
+  "planted": 8,
+  "true_positives": 8,
+  "decoys": 10,
+  "decoys_reported": [],
+  "other_false_positives": [],
+  "missed": [],
+  "recall": 1.0,
+  "precision": 1.0,
+  "per_rule": [
+   {
+    "rule": "qas_drift",
+    "planted": 1,
+    "found": 1,
+    "new_findings": 1,
+    "decoys": 2,
+    "decoys_reported": 0
+   },
+   {
+    "rule": "conflicting_settings",
+    "planted": 2,
+    "found": 2,
+    "new_findings": 2,
+    "decoys": 2,
+    "decoys_reported": 0
+   },
+   {
+    "rule": "sod",
+    "planted": 1,
+    "found": 1,
+    "new_findings": 1,
+    "decoys": 2,
+    "decoys_reported": 0
+   },
+   {
+    "rule": "locked_job_user",
+    "planted": 2,
+    "found": 2,
+    "new_findings": 2,
+    "decoys": 1,
+    "decoys_reported": 0
+   },
+   {
+    "rule": "inactive_partner",
+    "planted": 1,
+    "found": 1,
+    "new_findings": 1,
+    "decoys": 1,
+    "decoys_reported": 0
+   },
+   {
+    "rule": "number_range",
+    "planted": 1,
+    "found": 1,
+    "new_findings": 1,
+    "decoys": 2,
+    "decoys_reported": 0
+   }
+  ]
+ }
+}
