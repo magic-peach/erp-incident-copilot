@@ -1,0 +1,18 @@
+00:30:03 Gateway: connection from 10.4.2.17 accepted
+01:00:02 Background job ZSD_BILLING_DAILY cancelled
+01:00:02 Logon failed for user JSMITH (reason: user validity expired)
+01:40:01 Database: connection pool size 40/60
+01:52:53 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+02:01:02 Logon successful (type=A, method=password) user SNAIR
+02:38:09 RFC destination PLM_HTTP: connection ok (230ms)
+03:24:53 Gateway: connection from 10.4.2.17 accepted
+04:58:33 Transaction Canceled 00 058 ( SE16N authority check )
+08:00:29 Work process 12 restarted after timeout (dialog step > 600s)
+08:51:04 Enqueue: lock table 41% used
+15:54:24 Work process 12 restarted after timeout (dialog step > 600s)
+17:05:42 Work process 12 restarted after timeout (dialog step > 600s)
+20:47:44 Enqueue: lock table 41% used
+21:18:49 Transaction Canceled 00 058 ( SE16N authority check )
+21:57:45 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+23:31:09 Enqueue: lock table 41% used
+23:48:13 Database: connection pool size 40/60

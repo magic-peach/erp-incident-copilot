@@ -1,0 +1,23 @@
+00:16:02 Transaction Canceled 00 058 ( SE16N authority check )
+01:29:11 Logon successful (type=A, method=password) user RKUMAR
+02:40:47 Enqueue: lock table 41% used
+05:03:05 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+06:22:11 Transaction Canceled 00 058 ( SE16N authority check )
+06:31:14 RFC destination VEND388_AS2: connection timeout after 30s
+06:45:02 RFC destination VEND388_AS2: connection ok (410ms)
+06:53:56 Logon successful (type=A, method=password) user HSCHULZ
+08:52:05 Logon successful (type=A, method=password) user HSCHULZ
+09:40:14 Work process 12 restarted after timeout (dialog step > 600s)
+09:44:13 Database: connection pool size 40/60
+11:03:53 Logon successful (type=A, method=password) user AFERNANDES
+12:05:30 Enqueue: lock table 41% used
+14:00:16 RFC destination PLM_HTTP: connection ok (230ms)
+15:15:59 Gateway: connection from 10.4.2.17 accepted
+16:43:11 Enqueue: lock table 41% used
+17:20:15 Transaction Canceled 00 058 ( SE16N authority check )
+17:53:56 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+18:02:25 Transaction Canceled 00 058 ( SE16N authority check )
+20:12:15 Transaction Canceled 00 058 ( SE16N authority check )
+21:18:38 Database: connection pool size 40/60
+21:52:41 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+23:32:35 Database: connection pool size 40/60

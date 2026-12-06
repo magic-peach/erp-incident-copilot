@@ -1,0 +1,69 @@
+{
+  "table": "A305",
+  "description": "Pricing condition records (customer/material)",
+  "key": [
+    "KNUMH"
+  ],
+  "rows": [
+    {
+      "KNUMH": "0000041872",
+      "KSCHL": "PR00",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "KUNNR": "200017",
+      "MATNR": "FG-220",
+      "DATAB": "20250101",
+      "DATBI": "20261130",
+      "KBETR": "1450.00",
+      "KONWA": "INR"
+    },
+    {
+      "KNUMH": "0000041873",
+      "KSCHL": "PR00",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "KUNNR": "200017",
+      "MATNR": "FG-220",
+      "DATAB": "20271201",
+      "DATBI": "99991231",
+      "KBETR": "1495.00",
+      "KONWA": "INR"
+    },
+    {
+      "KNUMH": "0000041120",
+      "KSCHL": "PR00",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "KUNNR": "200017",
+      "MATNR": "FG-310",
+      "DATAB": "20250101",
+      "DATBI": "99991231",
+      "KBETR": "2210.00",
+      "KONWA": "INR"
+    },
+    {
+      "KNUMH": "0000041301",
+      "KSCHL": "PR00",
+      "VKORG": "1000",
+      "VTWEG": "20",
+      "KUNNR": "300045",
+      "MATNR": "FG-220",
+      "DATAB": "20260401",
+      "DATBI": "99991231",
+      "KBETR": "1520.00",
+      "KONWA": "INR"
+    },
+    {
+      "KNUMH": "0000041877",
+      "KSCHL": "K007",
+      "VKORG": "1000",
+      "VTWEG": "10",
+      "KUNNR": "200017",
+      "MATNR": "FG-220",
+      "DATAB": "20261201",
+      "DATBI": "20261231",
+      "KBETR": "-3.000",
+      "KONWA": "%"
+    }
+  ]
+}

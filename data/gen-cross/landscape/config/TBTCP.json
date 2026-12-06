@@ -1,0 +1,66 @@
+{
+  "table": "TBTCP",
+  "description": "Background job step definitions",
+  "key": [
+    "JOBNAME",
+    "STEPCOUNT"
+  ],
+  "rows": [
+    {
+      "JOBNAME": "ZFI_PERIOD_CLOSE",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_PERIOD_CLOSE",
+      "VARIANT": "MEC_2026",
+      "AUTHCKNAM": "BATCH_FI",
+      "SCHEDULE": "last day of month 23:00"
+    },
+    {
+      "JOBNAME": "ZSD_BILLING_DAILY",
+      "STEPCOUNT": "1",
+      "PROGNAME": "SDBILLDL",
+      "VARIANT": "DAILY_1000",
+      "AUTHCKNAM": "JSMITH",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZMM_STOCK_REPORT",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZMM_STOCK_REPORT",
+      "VARIANT": "ALL_PLANTS",
+      "AUTHCKNAM": "BATCH_MM",
+      "SCHEDULE": "daily 03:00"
+    },
+    {
+      "JOBNAME": "ZMM_MRP_NIGHTLY",
+      "STEPCOUNT": "1",
+      "PROGNAME": "RMMRP000",
+      "VARIANT": "NIGHTLY",
+      "AUTHCKNAM": "BATCH_MM",
+      "SCHEDULE": "daily 02:00"
+    },
+    {
+      "JOBNAME": "SAP_REORG_SPOOL",
+      "STEPCOUNT": "1",
+      "PROGNAME": "RSPO1041",
+      "VARIANT": "",
+      "AUTHCKNAM": "BASIS01",
+      "SCHEDULE": "weekly Sun 04:00 (inactive)"
+    },
+    {
+      "JOBNAME": "ZHR_PAYROLL_SIM",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZHR_PAYROLL_SIM",
+      "VARIANT": "NOV26",
+      "AUTHCKNAM": "BATCH_HR",
+      "SCHEDULE": "on request"
+    },
+    {
+      "JOBNAME": "F110-20261201-1000",
+      "STEPCOUNT": "1",
+      "PROGNAME": "SAPF110S",
+      "VARIANT": "",
+      "AUTHCKNAM": "AFERNANDES",
+      "SCHEDULE": "once"
+    }
+  ]
+}

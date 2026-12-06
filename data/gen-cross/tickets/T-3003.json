@@ -1,0 +1,9 @@
+{
+  "id": "T-3003",
+  "title": "No planned orders from planning area PA-IM1 since 2026-11-24",
+  "description": "MRP controllers in plant 1200 see no new planned orders for planning area PA-IM1 since 2026-11-24. Before that they came every night.",
+  "reported_by": "SNAIR",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-25T23:26:00+05:30"
+}

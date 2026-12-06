@@ -1,0 +1,72 @@
+{
+  "table": "MARA",
+  "description": "Material master: general data",
+  "key": [
+    "MATNR"
+  ],
+  "rows": [
+    {
+      "MATNR": "FG-220",
+      "MTART": "FERT",
+      "MAKTX": "Hydraulic pump HP-220",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-310",
+      "MTART": "FERT",
+      "MAKTX": "Gear motor GM-310",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1001",
+      "MTART": "ROH",
+      "MAKTX": "Steel sheet 2mm",
+      "MEINS": "KG",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "RM-1002",
+      "MTART": "ROH",
+      "MAKTX": "Copper wire 1.5mm",
+      "MEINS": "M",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "SF-090",
+      "MTART": "HALB",
+      "MAKTX": "Motor housing",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-4380",
+      "MTART": "FERT",
+      "MAKTX": "Pump set 4380",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-4126",
+      "MTART": "FERT",
+      "MAKTX": "Pump set 4126",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-4056",
+      "MTART": "FERT",
+      "MAKTX": "Pump set 4056",
+      "MEINS": "EA",
+      "LVORM": ""
+    },
+    {
+      "MATNR": "FG-4334",
+      "MTART": "FERT",
+      "MAKTX": "Pump set 4334",
+      "MEINS": "EA",
+      "LVORM": ""
+    }
+  ]
+}

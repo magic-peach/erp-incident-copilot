@@ -1,0 +1,648 @@
+{
+  "table": "WMS_MSGLOG",
+  "description": "WMS message log (read-only)",
+  "key": [
+    "MSGID"
+  ],
+  "rows": [
+    {
+      "MSGID": "0005000001",
+      "MSGDATE": "20261121",
+      "MSGTIME": "19:17:00",
+      "QNAME": "GM_1000",
+      "REF": "4987831212",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000002",
+      "MSGDATE": "20261121",
+      "MSGTIME": "20:20:00",
+      "QNAME": "GM_1100",
+      "REF": "4973081376",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000003",
+      "MSGDATE": "20261121",
+      "MSGTIME": "19:55:00",
+      "QNAME": "GM_1200",
+      "REF": "4946739889",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000004",
+      "MSGDATE": "20261122",
+      "MSGTIME": "07:29:00",
+      "QNAME": "GM_1000",
+      "REF": "4985005089",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000005",
+      "MSGDATE": "20261122",
+      "MSGTIME": "20:19:00",
+      "QNAME": "GM_1100",
+      "REF": "4907895215",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000006",
+      "MSGDATE": "20261122",
+      "MSGTIME": "14:31:00",
+      "QNAME": "GM_1200",
+      "REF": "4985999370",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000007",
+      "MSGDATE": "20261123",
+      "MSGTIME": "17:09:00",
+      "QNAME": "GM_1000",
+      "REF": "4997527048",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000008",
+      "MSGDATE": "20261123",
+      "MSGTIME": "13:57:00",
+      "QNAME": "GM_1100",
+      "REF": "4996323978",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000009",
+      "MSGDATE": "20261123",
+      "MSGTIME": "19:32:00",
+      "QNAME": "GM_1200",
+      "REF": "4995462773",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000010",
+      "MSGDATE": "20261124",
+      "MSGTIME": "10:13:00",
+      "QNAME": "GM_1000",
+      "REF": "4922175577",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000011",
+      "MSGDATE": "20261124",
+      "MSGTIME": "08:44:00",
+      "QNAME": "GM_1100",
+      "REF": "4935949004",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000012",
+      "MSGDATE": "20261124",
+      "MSGTIME": "09:24:00",
+      "QNAME": "GM_1200",
+      "REF": "4990497001",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000013",
+      "MSGDATE": "20261125",
+      "MSGTIME": "07:30:00",
+      "QNAME": "GM_1000",
+      "REF": "4903106044",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000014",
+      "MSGDATE": "20261125",
+      "MSGTIME": "18:40:00",
+      "QNAME": "GM_1100",
+      "REF": "4930844547",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000015",
+      "MSGDATE": "20261125",
+      "MSGTIME": "09:37:00",
+      "QNAME": "GM_1200",
+      "REF": "4935897307",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000016",
+      "MSGDATE": "20261126",
+      "MSGTIME": "15:48:00",
+      "QNAME": "GM_1000",
+      "REF": "4972978877",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000017",
+      "MSGDATE": "20261126",
+      "MSGTIME": "10:54:00",
+      "QNAME": "GM_1100",
+      "REF": "4939514122",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000018",
+      "MSGDATE": "20261126",
+      "MSGTIME": "18:47:00",
+      "QNAME": "GM_1200",
+      "REF": "4986555676",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000019",
+      "MSGDATE": "20261127",
+      "MSGTIME": "10:30:00",
+      "QNAME": "GM_1000",
+      "REF": "4909165358",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000020",
+      "MSGDATE": "20261127",
+      "MSGTIME": "15:52:00",
+      "QNAME": "GM_1100",
+      "REF": "4912107790",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000021",
+      "MSGDATE": "20261127",
+      "MSGTIME": "18:44:00",
+      "QNAME": "GM_1200",
+      "REF": "4915857204",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000022",
+      "MSGDATE": "20261128",
+      "MSGTIME": "11:30:00",
+      "QNAME": "GM_1000",
+      "REF": "4953808699",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000023",
+      "MSGDATE": "20261128",
+      "MSGTIME": "14:24:00",
+      "QNAME": "GM_1100",
+      "REF": "4998554877",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000024",
+      "MSGDATE": "20261128",
+      "MSGTIME": "09:01:00",
+      "QNAME": "GM_1200",
+      "REF": "4904074603",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000025",
+      "MSGDATE": "20261129",
+      "MSGTIME": "07:03:00",
+      "QNAME": "GM_1000",
+      "REF": "4936969255",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000026",
+      "MSGDATE": "20261129",
+      "MSGTIME": "10:07:00",
+      "QNAME": "GM_1100",
+      "REF": "4963581229",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000027",
+      "MSGDATE": "20261129",
+      "MSGTIME": "12:56:00",
+      "QNAME": "GM_1200",
+      "REF": "4962863291",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000028",
+      "MSGDATE": "20261130",
+      "MSGTIME": "08:46:00",
+      "QNAME": "GM_1000",
+      "REF": "4907572557",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000029",
+      "MSGDATE": "20261130",
+      "MSGTIME": "20:09:00",
+      "QNAME": "GM_1100",
+      "REF": "4989514567",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000030",
+      "MSGDATE": "20261130",
+      "MSGTIME": "07:58:00",
+      "QNAME": "GM_1200",
+      "REF": "4914204144",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000031",
+      "MSGDATE": "20261201",
+      "MSGTIME": "07:28:00",
+      "QNAME": "GM_1000",
+      "REF": "4959412644",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000032",
+      "MSGDATE": "20261201",
+      "MSGTIME": "17:48:00",
+      "QNAME": "GM_1100",
+      "REF": "4930529262",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000033",
+      "MSGDATE": "20261201",
+      "MSGTIME": "09:26:00",
+      "QNAME": "GM_1200",
+      "REF": "4932357524",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000034",
+      "MSGDATE": "20261202",
+      "MSGTIME": "12:31:00",
+      "QNAME": "GM_1000",
+      "REF": "4914930510",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1000."
+    },
+    {
+      "MSGID": "0005000035",
+      "MSGDATE": "20261202",
+      "MSGTIME": "09:31:00",
+      "QNAME": "GM_1100",
+      "REF": "4932169847",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1100."
+    },
+    {
+      "MSGID": "0005000036",
+      "MSGDATE": "20261202",
+      "MSGTIME": "12:34:00",
+      "QNAME": "GM_1200",
+      "REF": "4926167833",
+      "STATUS": "S",
+      "TEXT": "Goods movement posted in S4-PRD for plant 1200."
+    },
+    {
+      "MSGID": "0005000037",
+      "MSGDATE": "20261127",
+      "MSGTIME": "11:35:00",
+      "QNAME": "GM_1300",
+      "REF": "FG-4380",
+      "STATUS": "E",
+      "TEXT": "Putaway posting for material FG-4380 rejected by S4-PRD: material FG-4380 is not maintained in plant 1300."
+    },
+    {
+      "MSGID": "0005000038",
+      "MSGDATE": "20261127",
+      "MSGTIME": "14:28:00",
+      "QNAME": "GM_3700",
+      "REF": "187988104",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 187988104 not sent: warehouse 872 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000039",
+      "MSGDATE": "20261127",
+      "MSGTIME": "14:35:00",
+      "QNAME": "GM_3700",
+      "REF": "181998218",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 181998218 not sent: warehouse 872 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000040",
+      "MSGDATE": "20261127",
+      "MSGTIME": "14:42:00",
+      "QNAME": "GM_3700",
+      "REF": "188622855",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 188622855 not sent: warehouse 872 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000041",
+      "MSGDATE": "20261130",
+      "MSGTIME": "08:15:00",
+      "QNAME": "GM_1500",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "Queue GM_1500 stopped by AVERMA (maintenance window)."
+    },
+    {
+      "MSGID": "0005000042",
+      "MSGDATE": "20261201",
+      "MSGTIME": "11:15:00",
+      "QNAME": "GM_1500",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "49 messages waiting in queue GM_1500: queue is not active."
+    },
+    {
+      "MSGID": "0005000043",
+      "MSGDATE": "20261128",
+      "MSGTIME": "15:15:00",
+      "QNAME": "GM_2800",
+      "REF": "FG-4126",
+      "STATUS": "E",
+      "TEXT": "Putaway posting for material FG-4126 rejected by S4-PRD: material FG-4126 is not maintained in plant 2800."
+    },
+    {
+      "MSGID": "0005000044",
+      "MSGDATE": "20261130",
+      "MSGTIME": "17:53:00",
+      "QNAME": "GM_1800",
+      "REF": "FG-4056",
+      "STATUS": "E",
+      "TEXT": "Putaway posting for material FG-4056 rejected by S4-PRD: material FG-4056 is not maintained in plant 1800."
+    },
+    {
+      "MSGID": "0005000045",
+      "MSGDATE": "20261202",
+      "MSGTIME": "08:57:00",
+      "QNAME": "GM_2300",
+      "REF": "185516078",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 185516078 not sent: warehouse 992 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000046",
+      "MSGDATE": "20261202",
+      "MSGTIME": "09:04:00",
+      "QNAME": "GM_2300",
+      "REF": "182557169",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 182557169 not sent: warehouse 992 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000047",
+      "MSGDATE": "20261202",
+      "MSGTIME": "09:11:00",
+      "QNAME": "GM_2300",
+      "REF": "181625947",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 181625947 not sent: warehouse 992 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000048",
+      "MSGDATE": "20261202",
+      "MSGTIME": "01:57:00",
+      "QNAME": "SC_1000",
+      "REF": "-",
+      "STATUS": "E",
+      "TEXT": "Connection to S4-PRD lost for queue SC_1000."
+    },
+    {
+      "MSGID": "0005000049",
+      "MSGDATE": "20261202",
+      "MSGTIME": "02:01:00",
+      "QNAME": "SC_1000",
+      "REF": "-",
+      "STATUS": "S",
+      "TEXT": "Connection restored, queue SC_1000 resumed."
+    },
+    {
+      "MSGID": "0005000050",
+      "MSGDATE": "20261128",
+      "MSGTIME": "08:22:00",
+      "QNAME": "GM_3000",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "Queue GM_3000 stopped by PDAS (maintenance window)."
+    },
+    {
+      "MSGID": "0005000051",
+      "MSGDATE": "20261129",
+      "MSGTIME": "11:22:00",
+      "QNAME": "GM_3000",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "15 messages waiting in queue GM_3000: queue is not active."
+    },
+    {
+      "MSGID": "0005000052",
+      "MSGDATE": "20261129",
+      "MSGTIME": "15:54:00",
+      "QNAME": "GM_2400",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "Queue GM_2400 stopped by RKAPOOR (maintenance window)."
+    },
+    {
+      "MSGID": "0005000053",
+      "MSGDATE": "20261130",
+      "MSGTIME": "18:54:00",
+      "QNAME": "GM_2400",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "80 messages waiting in queue GM_2400: queue is not active."
+    },
+    {
+      "MSGID": "0005000054",
+      "MSGDATE": "20261129",
+      "MSGTIME": "13:54:00",
+      "QNAME": "SC_1000",
+      "REF": "-",
+      "STATUS": "E",
+      "TEXT": "Connection to S4-PRD lost for queue SC_1000."
+    },
+    {
+      "MSGID": "0005000055",
+      "MSGDATE": "20261129",
+      "MSGTIME": "13:58:00",
+      "QNAME": "SC_1000",
+      "REF": "-",
+      "STATUS": "S",
+      "TEXT": "Connection restored, queue SC_1000 resumed."
+    },
+    {
+      "MSGID": "0005000056",
+      "MSGDATE": "20261126",
+      "MSGTIME": "15:32:00",
+      "QNAME": "GM_3300",
+      "REF": "FG-4334",
+      "STATUS": "E",
+      "TEXT": "Putaway posting for material FG-4334 rejected by S4-PRD: material FG-4334 is not maintained in plant 3300."
+    },
+    {
+      "MSGID": "0005000057",
+      "MSGDATE": "20261129",
+      "MSGTIME": "12:04:00",
+      "QNAME": "GM_2900",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "Queue GM_2900 stopped by TJOSHI (maintenance window)."
+    },
+    {
+      "MSGID": "0005000058",
+      "MSGDATE": "20261130",
+      "MSGTIME": "15:04:00",
+      "QNAME": "GM_2900",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "47 messages waiting in queue GM_2900: queue is not active."
+    },
+    {
+      "MSGID": "0005000059",
+      "MSGDATE": "20261130",
+      "MSGTIME": "19:16:00",
+      "QNAME": "GM_2200",
+      "REF": "188911214",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 188911214 not sent: warehouse 762 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000060",
+      "MSGDATE": "20261130",
+      "MSGTIME": "19:23:00",
+      "QNAME": "GM_2200",
+      "REF": "181886210",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 181886210 not sent: warehouse 762 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000061",
+      "MSGDATE": "20261130",
+      "MSGTIME": "19:30:00",
+      "QNAME": "GM_2200",
+      "REF": "185982007",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 185982007 not sent: warehouse 762 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000062",
+      "MSGDATE": "20261129",
+      "MSGTIME": "14:42:00",
+      "QNAME": "GM_2500",
+      "REF": "182488337",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 182488337 not sent: warehouse 712 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000063",
+      "MSGDATE": "20261129",
+      "MSGTIME": "14:49:00",
+      "QNAME": "GM_2500",
+      "REF": "187452861",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 187452861 not sent: warehouse 712 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000064",
+      "MSGDATE": "20261129",
+      "MSGTIME": "14:56:00",
+      "QNAME": "GM_2500",
+      "REF": "186314285",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 186314285 not sent: warehouse 712 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000065",
+      "MSGDATE": "20261127",
+      "MSGTIME": "14:42:00",
+      "QNAME": "GM_3800",
+      "REF": "189906252",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 189906252 not sent: warehouse 952 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000066",
+      "MSGDATE": "20261127",
+      "MSGTIME": "14:49:00",
+      "QNAME": "GM_3800",
+      "REF": "187749568",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 187749568 not sent: warehouse 952 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000067",
+      "MSGDATE": "20261127",
+      "MSGTIME": "14:56:00",
+      "QNAME": "GM_3800",
+      "REF": "181293410",
+      "STATUS": "E",
+      "TEXT": "Goods receipt for inbound delivery 181293410 not sent: warehouse 952 has no plant assignment."
+    },
+    {
+      "MSGID": "0005000068",
+      "MSGDATE": "20261130",
+      "MSGTIME": "10:07:00",
+      "QNAME": "SC_1000",
+      "REF": "-",
+      "STATUS": "E",
+      "TEXT": "Connection to S4-PRD lost for queue SC_1000."
+    },
+    {
+      "MSGID": "0005000069",
+      "MSGDATE": "20261130",
+      "MSGTIME": "10:11:00",
+      "QNAME": "SC_1000",
+      "REF": "-",
+      "STATUS": "S",
+      "TEXT": "Connection restored, queue SC_1000 resumed."
+    },
+    {
+      "MSGID": "0005000070",
+      "MSGDATE": "20261130",
+      "MSGTIME": "09:59:00",
+      "QNAME": "GM_3100",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "Queue GM_3100 stopped by TJOSHI (maintenance window)."
+    },
+    {
+      "MSGID": "0005000071",
+      "MSGDATE": "20261202",
+      "MSGTIME": "12:59:00",
+      "QNAME": "GM_3100",
+      "REF": "-",
+      "STATUS": "W",
+      "TEXT": "24 messages waiting in queue GM_3100: queue is not active."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "table": "PLAN_PARAM",
+  "description": "Planning run parameters per planning area (PLAN)",
+  "key": [
+    "PAREA",
+    "PARAM"
+  ],
+  "rows": [
+    {
+      "PAREA": "PA-FG",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "90",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-FG",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-FG",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-RAW",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "90",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-RAW",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-RAW",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-IM1",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "0",
+      "CHANGED_BY": "PDAS",
+      "CHANGED_ON": "20261124"
+    },
+    {
+      "PAREA": "PA-IM1",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-IM1",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-SP2",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "0",
+      "CHANGED_BY": "KRAO",
+      "CHANGED_ON": "20261128"
+    },
+    {
+      "PAREA": "PA-SP2",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-SP2",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-SP5",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "0",
+      "CHANGED_BY": "SNAIR",
+      "CHANGED_ON": "20261127"
+    },
+    {
+      "PAREA": "PA-SP5",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-SP5",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-CO8",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "0",
+      "CHANGED_BY": "SNAIR",
+      "CHANGED_ON": "20261130"
+    },
+    {
+      "PAREA": "PA-CO8",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-CO8",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-EX1",
+      "PARAM": "HORIZON_DAYS",
+      "VALUE": "0",
+      "CHANGED_BY": "PDAS",
+      "CHANGED_ON": "20261128"
+    },
+    {
+      "PAREA": "PA-EX1",
+      "PARAM": "PUBLISH",
+      "VALUE": "S4-PRD",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    },
+    {
+      "PAREA": "PA-EX1",
+      "PARAM": "LOTSIZE",
+      "VALUE": "EX",
+      "CHANGED_BY": "PLANADMIN",
+      "CHANGED_ON": "20260301"
+    }
+  ]
+}

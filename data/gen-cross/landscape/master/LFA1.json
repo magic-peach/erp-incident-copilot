@@ -1,0 +1,58 @@
+{
+  "table": "LFA1",
+  "description": "Vendor master: general data",
+  "key": [
+    "LIFNR"
+  ],
+  "rows": [
+    {
+      "LIFNR": "100234",
+      "NAME1": "Sahyadri Services LLP",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100388",
+      "NAME1": "Rheinland Antriebe GmbH",
+      "LAND1": "DE",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100512",
+      "NAME1": "Deccan Castings Pvt Ltd",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": "X"
+    },
+    {
+      "LIFNR": "100513",
+      "NAME1": "Deccan Castings Pvt Ltd (dup)",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": "X"
+    },
+    {
+      "LIFNR": "100771",
+      "NAME1": "Konkan Logistics",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100877",
+      "NAME1": "Malabar Packaging Co",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    },
+    {
+      "LIFNR": "100990",
+      "NAME1": "Nilgiri Tools",
+      "LAND1": "IN",
+      "SPERR": "",
+      "SPERM": ""
+    }
+  ]
+}

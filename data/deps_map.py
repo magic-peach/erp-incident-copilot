@@ -112,6 +112,30 @@ REFERENCES: list[dict[str, str]] = [
     {"from_table": "T030", "from_field": "KTOPL", "to_table": "T001", "to_field": "KTOPL"},
 ]
 
+# The connected systems of the cross-system landscape (data/gen-cross).
+CROSS_PROCESSES: list[dict[str, Any]] = [
+    {
+        "id": "warehouse_integration",
+        "name": "Warehouse integration (WMS)",
+        "tables": ["WMS_WHSE", "WMS_QUEUE", "T001W", "MARC"],
+        "job_programs": [],
+        "message_types": ["WMMBXY", "SHPCON"],
+        "role_prefixes": ["Z_WM_"],
+    },
+    {
+        "id": "planning_integration",
+        "name": "Supply planning (PLAN)",
+        "tables": ["PLAN_LOCMAP", "PLAN_PARAM", "T001W", "MARC"],
+        "job_programs": [],
+        "message_types": [],
+        "role_prefixes": ["Z_PP_"],
+    },
+]
+CROSS_REFERENCES: list[dict[str, str]] = [
+    {"from_table": "WMS_WHSE", "from_field": "WERKS", "to_table": "T001W", "to_field": "WERKS"},
+    {"from_table": "PLAN_LOCMAP", "from_field": "WERKS", "to_table": "T001W", "to_field": "WERKS"},
+]
+
 NOTE = (
     "Synthetic dependency map for the demo landscape (see data/deps_map.py). Coarse by "
     "design: processes use whole tables; rows are linked by the field references below."

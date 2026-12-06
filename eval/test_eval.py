@@ -340,3 +340,22 @@ def test_auditor_eval_on_the_dev_variant() -> None:
     r = evaluate("dev")
     assert r["planted"] >= 8 and r["decoys"] >= 10
     assert r["recall"] == 1.0 and r["precision"] == 1.0 and not r["decoys_reported"]
+
+
+def test_cross_labels_name_both_systems_and_fixes_stay_in_one() -> None:
+    from app.fixes.planner import system_problems
+    from app.models import ProposedFix
+
+    truth = json.loads((REPO / "data" / "gen-cross" / "ground_truth.json").read_text())["tickets"]
+    roots = {gt["root_system"] for gt in truth.values()}
+    assert roots == {"PLAN", "WMS", "S4-PRD"}
+    assert any(gt["root_system"] != gt["symptom_system"] for gt in truth.values())
+    for gt in truth.values():
+        fix = ProposedFix.model_validate(
+            {
+                "type": gt["expected_fix_type"],
+                "description": "-",
+                "change_set": gt["expected_change_set"],
+            }
+        )
+        assert system_problems(gt["root_cause_object"], fix.change_set) == []

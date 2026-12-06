@@ -1,0 +1,55 @@
+{
+  "description": "ABAP short dumps (ST22)",
+  "dumps": [
+    {
+      "id": "20261126031158-BATCH_MM",
+      "date": "2026-11-26",
+      "time": "03:11:58",
+      "runtime_error": "SPOOL_INTERNAL_ERROR",
+      "program": "ZMM_STOCK_REPORT",
+      "user": "BATCH_MM",
+      "short_text": "Internal error in the spool system",
+      "details": "No free spool number: number range object SPO_NUM interval 01 is exhausted (current level 32000, upper limit 32000)."
+    },
+    {
+      "id": "20261129015844-BATCH_HR",
+      "date": "2026-11-29",
+      "time": "01:58:44",
+      "runtime_error": "TSV_TNEW_PAGE_ALLOC_FAILED",
+      "program": "ZHR_PAYROLL_SIM",
+      "user": "BATCH_HR",
+      "short_text": "No more storage space available for extending an internal table",
+      "details": "Internal table IT_RESULTS grew to 4.1 GB while simulating payroll for all employees."
+    },
+    {
+      "id": "20261127101422-HSCHULZ",
+      "date": "2026-11-27",
+      "time": "10:14:22",
+      "runtime_error": "MESSAGE_TYPE_X",
+      "program": "SAPLMBWL",
+      "user": "HSCHULZ",
+      "short_text": "Account determination for entry INT GBB VBR 3000 not possible",
+      "details": "Goods issue 201 to cost center, plant 2100, material RM-1001 (valuation class 3000)."
+    },
+    {
+      "id": "20261203095230-AFERNANDES",
+      "date": "2026-12-03",
+      "time": "09:52:30",
+      "runtime_error": "TIME_OUT",
+      "program": "ZFI_AGING_REPORT",
+      "user": "AFERNANDES",
+      "short_text": "Time limit exceeded",
+      "details": "Program ZFI_AGING_REPORT exceeded the dialog runtime limit of 600 seconds."
+    },
+    {
+      "id": "20261124140105-KMEHTA",
+      "date": "2026-11-24",
+      "time": "14:01:05",
+      "runtime_error": "CONVT_NO_NUMBER",
+      "program": "ZSD_PRICE_LIST",
+      "user": "KMEHTA",
+      "short_text": "Unable to interpret 'N/A' as a number",
+      "details": "Field LV_DISCOUNT in report ZSD_PRICE_LIST."
+    }
+  ]
+}

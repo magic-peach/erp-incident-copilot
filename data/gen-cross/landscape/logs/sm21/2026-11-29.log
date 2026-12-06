@@ -1,0 +1,20 @@
+01:33:45 Database: connection pool size 40/60
+01:58:44 Runtime error TSV_TNEW_PAGE_ALLOC_FAILED in program ZHR_PAYROLL_SIM, user BATCH_HR
+01:58:45 Memory: extended memory 93% used, heap allocation failed for work process 7
+02:00:01 Background job ZMM_MRP_NIGHTLY cancelled: step user BATCH_MM locked
+02:07:58 Database: connection pool size 40/60
+02:16:17 Transaction Canceled 00 058 ( SE16N authority check )
+02:17:01 Work process 12 restarted after timeout (dialog step > 600s)
+02:17:03 Logon successful (type=A, method=password) user HSCHULZ
+02:38:54 Database: connection pool size 40/60
+05:16:03 Logon successful (type=A, method=password) user PRAO
+05:45:27 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+08:48:08 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+08:55:07 Gateway: connection from 10.4.2.17 accepted
+09:40:19 Database: connection pool size 40/60
+10:33:39 Enqueue: lock table 41% used
+10:35:26 Enqueue: lock table 41% used
+12:09:34 Gateway: connection from 10.4.2.17 accepted
+13:12:22 RFC destination PLM_HTTP: connection ok (230ms)
+14:28:45 Transaction Canceled 00 058 ( SE16N authority check )
+23:23:01 RFC destination PLM_HTTP: connection ok (230ms)

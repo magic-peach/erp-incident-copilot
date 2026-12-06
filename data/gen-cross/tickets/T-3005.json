@@ -1,0 +1,9 @@
+{
+  "id": "T-3005",
+  "title": "Planned orders for plant 3200 show up in plant 1100",
+  "description": "The new plant 3200 has no planned orders for FG-310 in MD04, but plant 1100 suddenly has extra ones from the planning system.",
+  "reported_by": "PDAS",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-12-02T14:06:00+05:30"
+}

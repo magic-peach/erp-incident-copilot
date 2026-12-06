@@ -22,8 +22,9 @@ from typing import Any
 
 from app.agent.reasoner import normalize_object
 from app.agent.tools import ToolBox
+from app.fixes.planner import op_table
 from app.fixes.suggest import canonical
-from app.landscape import parse_object_key
+from app.landscape import parse_object_key, system_of
 from app.models import Investigation, ProposedFix
 
 
@@ -88,6 +89,8 @@ class Score:
     memory_shown: int = 0
     memory_negatives: int = 0
     memory_cited: bool = False
+    # Cross-system tickets: the systems the final fix changes.
+    fix_systems: list[str] = field(default_factory=list)
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
@@ -391,6 +394,12 @@ def score(
         rejections=[rejection_kind(e) for e in inv.validation_errors],
         hybrid_path=(inv.hybrid or {}).get("path"),
         **_memory_fields(inv),
+        fix_systems=sorted(
+            {
+                system_of(op_table(op))
+                for op in (d.proposed_fix.change_set if d.proposed_fix else [])
+            }
+        ),
         vote_agreement=inv.vote_agreement,
         ver_reject_correct=verdicts["reject_correct"],
         ver_reject_wrong=verdicts["reject_wrong"],

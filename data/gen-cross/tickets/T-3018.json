@@ -1,0 +1,9 @@
+{
+  "id": "T-3018",
+  "title": "No goods receipts in plant 3800 from the new warehouse 952",
+  "description": "Since go-live of warehouse 952 for plant 3800, inbound deliveries (e.g. 189906252) are put away in the warehouse but never get a goods receipt in S4.",
+  "reported_by": "PDAS",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-27T16:42:00+05:30"
+}

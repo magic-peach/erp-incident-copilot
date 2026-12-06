@@ -1,0 +1,676 @@
+{
+  "_note": "Synthetic labels for the cross-system tickets. Only eval/ may read this.",
+  "seed": 20261206,
+  "tickets": {
+    "T-3001": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=FG-4380,WERKS=1300",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "FG-4380",
+            "WERKS": "1300"
+          },
+          "values": {
+            "DISMM": "PD",
+            "BESKZ": "E",
+            "BKLAS": "7920",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_s4_marc_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000037",
+        "md:MARC/MATNR=FG-4380,WERKS=1300#absent"
+      ],
+      "symptom_system": "WMS",
+      "root_system": "S4-PRD"
+    },
+    "T-3002": {
+      "root_cause_category": "config",
+      "root_cause_object": "WMS_WHSE/LGNUM=872",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "WMS_WHSE",
+          "key": {
+            "LGNUM": "872"
+          },
+          "values": {
+            "WERKS": "3700",
+            "NAME": "Warehouse 872"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_whse_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000038",
+        "wms:WMS_WHSE/LGNUM=872#absent",
+        "config:T001W/WERKS=3700"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3003": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-IM1",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_PARAM",
+          "key": {
+            "PAREA": "PA-IM1",
+            "PARAM": "HORIZON_DAYS"
+          },
+          "field": "VALUE",
+          "old": "0",
+          "new": "120"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_plan_horizon_zero",
+      "key_evidence": [
+        "plan:PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-IM1",
+        "plan:PLAN_RUNLOG/RUNID=R70026",
+        "plan:PLAN_RUNLOG/RUNID=R70025"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3004": {
+      "root_cause_category": "interface",
+      "root_cause_object": "WMS_QUEUE/QNAME=GM_1500",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "WMS_QUEUE",
+          "key": {
+            "QNAME": "GM_1500"
+          },
+          "field": "ACTIVE",
+          "old": "",
+          "new": "X"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_queue_stopped",
+      "key_evidence": [
+        "wms:WMS_QUEUE/QNAME=GM_1500",
+        "wms:WMS_MSGLOG/MSGID=0005000041",
+        "wms:WMS_MSGLOG/MSGID=0005000042"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3005": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_LOCMAP/LOCID=L-3200",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_LOCMAP",
+          "key": {
+            "LOCID": "L-3200"
+          },
+          "field": "WERKS",
+          "old": "1100",
+          "new": "3200"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_plan_locmap_wrong",
+      "key_evidence": [
+        "plan:PLAN_LOCMAP/LOCID=L-3200",
+        "plan:PLAN_RUNLOG/RUNID=R70028",
+        "config:T001W/WERKS=3200"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3006": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=FG-4126,WERKS=2800",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "FG-4126",
+            "WERKS": "2800"
+          },
+          "values": {
+            "DISMM": "PD",
+            "BESKZ": "E",
+            "BKLAS": "7920",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_s4_marc_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000043",
+        "md:MARC/MATNR=FG-4126,WERKS=2800#absent"
+      ],
+      "symptom_system": "WMS",
+      "root_system": "S4-PRD"
+    },
+    "T-3007": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=FG-4056,WERKS=1800",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "FG-4056",
+            "WERKS": "1800"
+          },
+          "values": {
+            "DISMM": "PD",
+            "BESKZ": "E",
+            "BKLAS": "7920",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_s4_marc_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000044",
+        "md:MARC/MATNR=FG-4056,WERKS=1800#absent"
+      ],
+      "symptom_system": "WMS",
+      "root_system": "S4-PRD"
+    },
+    "T-3008": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_LOCMAP/LOCID=L-2100",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_LOCMAP",
+          "key": {
+            "LOCID": "L-2100"
+          },
+          "field": "WERKS",
+          "old": "1200",
+          "new": "2100"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "x_plan_locmap_wrong",
+      "key_evidence": [
+        "plan:PLAN_LOCMAP/LOCID=L-2100",
+        "plan:PLAN_RUNLOG/RUNID=R70030",
+        "config:T001W/WERKS=2100"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3009": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_LOCMAP/LOCID=L-3400",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_LOCMAP",
+          "key": {
+            "LOCID": "L-3400"
+          },
+          "field": "WERKS",
+          "old": "1100",
+          "new": "3400"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "x_plan_locmap_wrong",
+      "key_evidence": [
+        "plan:PLAN_LOCMAP/LOCID=L-3400",
+        "plan:PLAN_RUNLOG/RUNID=R70032",
+        "config:T001W/WERKS=3400"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3010": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_LOCMAP/LOCID=L-3500",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_LOCMAP",
+          "key": {
+            "LOCID": "L-3500"
+          },
+          "field": "WERKS",
+          "old": "1100",
+          "new": "3500"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_plan_locmap_wrong",
+      "key_evidence": [
+        "plan:PLAN_LOCMAP/LOCID=L-3500",
+        "plan:PLAN_RUNLOG/RUNID=R70034",
+        "config:T001W/WERKS=3500"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3011": {
+      "root_cause_category": "config",
+      "root_cause_object": "WMS_WHSE/LGNUM=992",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "WMS_WHSE",
+          "key": {
+            "LGNUM": "992"
+          },
+          "values": {
+            "WERKS": "2300",
+            "NAME": "Warehouse 992"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "x_wms_whse_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000045",
+        "wms:WMS_WHSE/LGNUM=992#absent",
+        "config:T001W/WERKS=2300"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3012": {
+      "root_cause_category": "interface",
+      "root_cause_object": "WMS_QUEUE/QNAME=GM_3000",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "WMS_QUEUE",
+          "key": {
+            "QNAME": "GM_3000"
+          },
+          "field": "ACTIVE",
+          "old": "",
+          "new": "X"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_queue_stopped",
+      "key_evidence": [
+        "wms:WMS_QUEUE/QNAME=GM_3000",
+        "wms:WMS_MSGLOG/MSGID=0005000050",
+        "wms:WMS_MSGLOG/MSGID=0005000051"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3013": {
+      "root_cause_category": "interface",
+      "root_cause_object": "WMS_QUEUE/QNAME=GM_2400",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "WMS_QUEUE",
+          "key": {
+            "QNAME": "GM_2400"
+          },
+          "field": "ACTIVE",
+          "old": "",
+          "new": "X"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "x_wms_queue_stopped",
+      "key_evidence": [
+        "wms:WMS_QUEUE/QNAME=GM_2400",
+        "wms:WMS_MSGLOG/MSGID=0005000052",
+        "wms:WMS_MSGLOG/MSGID=0005000053"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3014": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=FG-4334,WERKS=3300",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "FG-4334",
+            "WERKS": "3300"
+          },
+          "values": {
+            "DISMM": "PD",
+            "BESKZ": "E",
+            "BKLAS": "7920",
+            "LVORM": ""
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_s4_marc_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000056",
+        "md:MARC/MATNR=FG-4334,WERKS=3300#absent"
+      ],
+      "symptom_system": "WMS",
+      "root_system": "S4-PRD"
+    },
+    "T-3015": {
+      "root_cause_category": "interface",
+      "root_cause_object": "WMS_QUEUE/QNAME=GM_2900",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "WMS_QUEUE",
+          "key": {
+            "QNAME": "GM_2900"
+          },
+          "field": "ACTIVE",
+          "old": "",
+          "new": "X"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_queue_stopped",
+      "key_evidence": [
+        "wms:WMS_QUEUE/QNAME=GM_2900",
+        "wms:WMS_MSGLOG/MSGID=0005000057",
+        "wms:WMS_MSGLOG/MSGID=0005000058"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3016": {
+      "root_cause_category": "config",
+      "root_cause_object": "WMS_WHSE/LGNUM=762",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "WMS_WHSE",
+          "key": {
+            "LGNUM": "762"
+          },
+          "values": {
+            "WERKS": "2200",
+            "NAME": "Warehouse 762"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_whse_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000059",
+        "wms:WMS_WHSE/LGNUM=762#absent",
+        "config:T001W/WERKS=2200"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3017": {
+      "root_cause_category": "config",
+      "root_cause_object": "WMS_WHSE/LGNUM=712",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "WMS_WHSE",
+          "key": {
+            "LGNUM": "712"
+          },
+          "values": {
+            "WERKS": "2500",
+            "NAME": "Warehouse 712"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_whse_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000062",
+        "wms:WMS_WHSE/LGNUM=712#absent",
+        "config:T001W/WERKS=2500"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3018": {
+      "root_cause_category": "config",
+      "root_cause_object": "WMS_WHSE/LGNUM=952",
+      "expected_fix_type": "insert_row",
+      "expected_change_set": [
+        {
+          "op": "insert_row",
+          "table": "WMS_WHSE",
+          "key": {
+            "LGNUM": "952"
+          },
+          "values": {
+            "WERKS": "3800",
+            "NAME": "Warehouse 952"
+          }
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_whse_missing",
+      "key_evidence": [
+        "wms:WMS_MSGLOG/MSGID=0005000065",
+        "wms:WMS_WHSE/LGNUM=952#absent",
+        "config:T001W/WERKS=3800"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3019": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-SP2",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_PARAM",
+          "key": {
+            "PAREA": "PA-SP2",
+            "PARAM": "HORIZON_DAYS"
+          },
+          "field": "VALUE",
+          "old": "0",
+          "new": "120"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_plan_horizon_zero",
+      "key_evidence": [
+        "plan:PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-SP2",
+        "plan:PLAN_RUNLOG/RUNID=R70036",
+        "plan:PLAN_RUNLOG/RUNID=R70035"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3020": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-SP5",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_PARAM",
+          "key": {
+            "PAREA": "PA-SP5",
+            "PARAM": "HORIZON_DAYS"
+          },
+          "field": "VALUE",
+          "old": "0",
+          "new": "120"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_plan_horizon_zero",
+      "key_evidence": [
+        "plan:PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-SP5",
+        "plan:PLAN_RUNLOG/RUNID=R70038",
+        "plan:PLAN_RUNLOG/RUNID=R70037"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3021": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-CO8",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_PARAM",
+          "key": {
+            "PAREA": "PA-CO8",
+            "PARAM": "HORIZON_DAYS"
+          },
+          "field": "VALUE",
+          "old": "0",
+          "new": "90"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "x_plan_horizon_zero",
+      "key_evidence": [
+        "plan:PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-CO8",
+        "plan:PLAN_RUNLOG/RUNID=R70040",
+        "plan:PLAN_RUNLOG/RUNID=R70039"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3022": {
+      "root_cause_category": "interface",
+      "root_cause_object": "WMS_QUEUE/QNAME=GM_3100",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "WMS_QUEUE",
+          "key": {
+            "QNAME": "GM_3100"
+          },
+          "field": "ACTIVE",
+          "old": "",
+          "new": "X"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_wms_queue_stopped",
+      "key_evidence": [
+        "wms:WMS_QUEUE/QNAME=GM_3100",
+        "wms:WMS_MSGLOG/MSGID=0005000070",
+        "wms:WMS_MSGLOG/MSGID=0005000071"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "WMS"
+    },
+    "T-3023": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_LOCMAP/LOCID=L-1600",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_LOCMAP",
+          "key": {
+            "LOCID": "L-1600"
+          },
+          "field": "WERKS",
+          "old": "1100",
+          "new": "1600"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": true,
+      "template": "x_plan_locmap_wrong",
+      "key_evidence": [
+        "plan:PLAN_LOCMAP/LOCID=L-1600",
+        "plan:PLAN_RUNLOG/RUNID=R70042",
+        "config:T001W/WERKS=1600"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    },
+    "T-3024": {
+      "root_cause_category": "config",
+      "root_cause_object": "PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-EX1",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "PLAN_PARAM",
+          "key": {
+            "PAREA": "PA-EX1",
+            "PARAM": "HORIZON_DAYS"
+          },
+          "field": "VALUE",
+          "old": "0",
+          "new": "120"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "x_plan_horizon_zero",
+      "key_evidence": [
+        "plan:PLAN_PARAM/PARAM=HORIZON_DAYS,PAREA=PA-EX1",
+        "plan:PLAN_RUNLOG/RUNID=R70044",
+        "plan:PLAN_RUNLOG/RUNID=R70043"
+      ],
+      "symptom_system": "S4-PRD",
+      "root_system": "PLAN"
+    }
+  }
+}

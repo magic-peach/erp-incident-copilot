@@ -1,0 +1,9 @@
+{
+  "id": "T-3024",
+  "title": "No planned orders from planning area PA-EX1 since 2026-11-28",
+  "description": "MRP controllers in plant 1200 see no new planned orders for planning area PA-EX1 since 2026-11-28. Before that they came every night.",
+  "reported_by": "NPILLAI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-30T13:40:00+05:30"
+}

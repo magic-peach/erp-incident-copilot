@@ -1,0 +1,153 @@
+{
+  "table": "T001W",
+  "description": "Plants",
+  "key": [
+    "WERKS"
+  ],
+  "rows": [
+    {
+      "WERKS": "1000",
+      "NAME1": "Mumbai Plant",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1100",
+      "NAME1": "Pune Plant",
+      "BWKEY": "1100",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1200",
+      "NAME1": "Chennai Plant",
+      "BWKEY": "1200",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1400",
+      "NAME1": "Ahmedabad DC",
+      "BWKEY": "1400",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2100",
+      "NAME1": "Hamburg Plant",
+      "BWKEY": "2100",
+      "LAND1": "DE"
+    },
+    {
+      "WERKS": "1300",
+      "NAME1": "Mysuru DC 1300",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3700",
+      "NAME1": "Vizag DC 3700",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1500",
+      "NAME1": "Mysuru DC 1500",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3200",
+      "NAME1": "Vadodara DC 3200",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2800",
+      "NAME1": "Hosur DC 2800",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1800",
+      "NAME1": "Hosur DC 1800",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2100",
+      "NAME1": "Nagpur DC 2100",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3400",
+      "NAME1": "Mysuru DC 3400",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3500",
+      "NAME1": "Indore DC 3500",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2300",
+      "NAME1": "Rajkot DC 2300",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3000",
+      "NAME1": "Vadodara DC 3000",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2400",
+      "NAME1": "Vadodara DC 2400",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3300",
+      "NAME1": "Kochi DC 3300",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2900",
+      "NAME1": "Vadodara DC 2900",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2200",
+      "NAME1": "Nagpur DC 2200",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "2500",
+      "NAME1": "Vadodara DC 2500",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3800",
+      "NAME1": "Nagpur DC 3800",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "3100",
+      "NAME1": "Indore DC 3100",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    },
+    {
+      "WERKS": "1600",
+      "NAME1": "Vizag DC 1600",
+      "BWKEY": "1000",
+      "LAND1": "IN"
+    }
+  ]
+}

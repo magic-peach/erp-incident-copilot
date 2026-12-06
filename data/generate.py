@@ -34,7 +34,8 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "backend"))
 
-from deps_map import dependency_map, write_deps  # noqa: E402
+import cross_gen  # noqa: E402
+from deps_map import CROSS_PROCESSES, CROSS_REFERENCES, dependency_map, write_deps  # noqa: E402
 
 from app.agent.tools import ToolBox  # noqa: E402
 from app.fixes.planner import check_change_set  # noqa: E402
@@ -45,6 +46,7 @@ SEED = 20261205
 N_TICKETS = 120
 LEGACY = REPO / "data" / "landscape"
 OUT = REPO / "data" / "gen"
+CROSS_OUT = REPO / "data" / "gen-cross"
 SPLITS = REPO / "data" / "splits.json"
 SNAPSHOT = date(2026, 12, 3)
 FIRST_DAY = date(2026, 11, 20)
@@ -2057,6 +2059,9 @@ def main() -> None:
     # The dependency map (blast radius) for both landscapes; validated as it is written.
     write_deps(OUT / "landscape", dependency_map())
     write_deps(LEGACY, dependency_map())
+    # Cross-system tickets: their own seed and landscape (data/gen-cross).
+    cross = cross_gen.generate(LEGACY, CROSS_OUT)
+    write_deps(CROSS_OUT / "landscape", dependency_map(CROSS_PROCESSES, CROSS_REFERENCES))
     (OUT / "ground_truth.json").write_text(
         json.dumps(
             {
@@ -2072,11 +2077,13 @@ def main() -> None:
     SPLITS.write_text(
         json.dumps(
             {
-                "_note": "legacy = the original 25 tickets (data/); dev and test = generated (data/gen/). "
-                "Prompt examples and tuning may use dev only.",
+                "_note": "legacy = the original 25 tickets (data/); dev and test = generated (data/gen/); "
+                "cross_dev and cross_test = cross-system tickets (data/gen-cross/). "
+                "Prompt examples and tuning may use dev and cross_dev only.",
                 "seed": SEED,
                 "legacy": legacy,
                 **split,
+                **cross,
             },
             indent=2,
         )
@@ -2086,7 +2093,9 @@ def main() -> None:
     n_esc = sum(c.escalate for c in cases.values())
     print(
         f"{len(cases)} tickets ({len(split['dev'])} dev, {len(split['test'])} test), "
-        f"{n_mis} misleading, {n_esc} to escalate. Wrote {OUT.relative_to(REPO)} and {SPLITS.relative_to(REPO)}."
+        f"{n_mis} misleading, {n_esc} to escalate; {len(cross['cross_dev'])} + "
+        f"{len(cross['cross_test'])} cross-system. Wrote {OUT.relative_to(REPO)}, "
+        f"{CROSS_OUT.relative_to(REPO)} and {SPLITS.relative_to(REPO)}."
     )
 
 

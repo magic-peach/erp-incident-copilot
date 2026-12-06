@@ -1,0 +1,169 @@
+{
+  "table": "WMS_QUEUE",
+  "description": "Outbound message queues from WMS to S4 (WMS)",
+  "key": [
+    "QNAME"
+  ],
+  "rows": [
+    {
+      "QNAME": "GM_1000",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "SC_1000",
+      "TARGET": "S4-PRD",
+      "MESTYP": "SHPCON",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_1100",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "SC_1100",
+      "TARGET": "S4-PRD",
+      "MESTYP": "SHPCON",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_1200",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "SC_1200",
+      "TARGET": "S4-PRD",
+      "MESTYP": "SHPCON",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_1300",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_3700",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20261118"
+    },
+    {
+      "QNAME": "GM_1500",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "",
+      "CHANGED_BY": "AVERMA",
+      "CHANGED_ON": "20261130"
+    },
+    {
+      "QNAME": "GM_2800",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_1800",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_2300",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20261123"
+    },
+    {
+      "QNAME": "GM_3000",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "",
+      "CHANGED_BY": "PDAS",
+      "CHANGED_ON": "20261128"
+    },
+    {
+      "QNAME": "GM_2400",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "",
+      "CHANGED_BY": "RKAPOOR",
+      "CHANGED_ON": "20261129"
+    },
+    {
+      "QNAME": "GM_3300",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20260115"
+    },
+    {
+      "QNAME": "GM_2900",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "",
+      "CHANGED_BY": "TJOSHI",
+      "CHANGED_ON": "20261129"
+    },
+    {
+      "QNAME": "GM_2200",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20261121"
+    },
+    {
+      "QNAME": "GM_2500",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20261120"
+    },
+    {
+      "QNAME": "GM_3800",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "X",
+      "CHANGED_BY": "WMSADMIN",
+      "CHANGED_ON": "20261118"
+    },
+    {
+      "QNAME": "GM_3100",
+      "TARGET": "S4-PRD",
+      "MESTYP": "WMMBXY",
+      "ACTIVE": "",
+      "CHANGED_BY": "TJOSHI",
+      "CHANGED_ON": "20261130"
+    }
+  ]
+}

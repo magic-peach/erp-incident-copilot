@@ -1,0 +1,15 @@
+02:59:30 Transaction Canceled 00 058 ( SE16N authority check )
+03:59:12 Transaction Canceled 00 058 ( SE16N authority check )
+04:38:52 Enqueue: lock table 41% used
+08:23:04 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+10:00:20 RFC destination PLM_HTTP: connection ok (230ms)
+12:01:10 Transaction Canceled 00 058 ( SE16N authority check )
+12:13:58 Database: connection pool size 40/60
+13:22:24 RFC destination PLM_HTTP: connection ok (230ms)
+14:04:52 Gateway: connection from 10.4.2.17 accepted
+14:49:07 Database: connection pool size 40/60
+18:05:09 Enqueue: lock table 41% used
+21:28:25 Enqueue: lock table 41% used
+22:13:43 Gateway: connection from 10.4.2.17 accepted
+22:23:14 Gateway: connection from 10.4.2.17 accepted
+22:33:18 Gateway: connection from 10.4.2.17 accepted

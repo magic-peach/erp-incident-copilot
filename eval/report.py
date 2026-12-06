@@ -176,6 +176,7 @@ def render(
         ]
 
     out += _feature_sections(scores, truth, features)
+    out += _cross_section(scores, truth)
 
     # ------------------------------------------------------------------ cost
     calls = [c for inv in invs for c in inv.llm_calls]
@@ -493,6 +494,37 @@ def _feature_sections(scores: list[Score], truth: dict[str, Any], f: Features) -
             f"| The diagnosis cited a past fix | {len(cited)} | "
             f"{_rate(sum(s.passed for s in cited), len(cited))} |",
         ]
+    return out
+
+
+def _cross_section(scores: list[Score], truth: dict[str, Any]) -> list[str]:
+    """Cross-system tickets (their labels name a symptom and a root-cause system)."""
+    cross = [s for s in scores if "root_system" in truth[s.ticket_id]]
+    if not cross:
+        return []
+    out = [
+        "",
+        "## Cross-system tickets",
+        "",
+        "Reported in one system, caused in another (or in the same one). A separate category: "
+        "these tickets have their own landscape with the connected systems PLAN and WMS. A "
+        "fix may change only the root-cause system; the fix step rejects one that does not.",
+        "",
+        "| Root-cause system | Symptom system | Ticket runs | Passed | Fix proposed | "
+        "Fix only in the root-cause system |",
+        "|---|---|---|---|---|---|",
+    ]
+    groups: dict[tuple[str, str], list[Score]] = defaultdict(list)
+    for s in cross:
+        gt = truth[s.ticket_id]
+        groups[(gt["root_system"], gt["symptom_system"])].append(s)
+    for (root, symptom), ss in sorted(groups.items()):
+        fixed = [s for s in ss if s.fix_systems]
+        only = [s for s in fixed if s.fix_systems == [root]]
+        out.append(
+            f"| {root} | {symptom} | {len(ss)} | {_rate(sum(s.passed for s in ss), len(ss))} "
+            f"| {_rate(len(fixed), len(ss))} | {_rate(len(only), len(fixed))} |"
+        )
     return out
 
 
