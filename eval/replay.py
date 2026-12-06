@@ -486,7 +486,7 @@ def main() -> None:
             tickets=ids,
             commit=commit,
             started=started,
-            cassette=str(args.cassette.relative_to(REPO)) if args.cassette else None,
+            cassette=str(args.cassette.resolve().relative_to(REPO)) if args.cassette else None,
             note=args.note,
             features=features.__dict__.copy(),
             max_calls=args.max_calls,
