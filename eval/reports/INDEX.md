@@ -26,3 +26,9 @@ Written by the phase 1 replay (one diagnosis call, no numbered lists, legacy set
 | [report.md](../report.md) | legacy | mock | rules-v1 | phase 1 pipeline (one call) |
 | [report-router-ollama.md](../report-router-ollama.md) | legacy | router | llama3.1:8b | phase 1 pipeline (one call) |
 | [report-router-groq.md](../report-router-groq.md) | legacy | router | openai/gpt-oss-120b | phase 1, partial record |
+
+## Ablation comparisons
+
+Written by `eval/ablation.py` from the runs above; each links the runs it compares.
+
+- [ablation-20261206T042025Z-mock-dev](ablation-20261206T042025Z-mock-dev.md)

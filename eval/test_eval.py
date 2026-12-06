@@ -291,3 +291,13 @@ def test_cassette_path_is_shown_relative_inside_the_repo_only(tmp_path: Path) ->
 
     assert _shown_path(REPO / "eval" / "x.json.gz") == "eval/x.json.gz"
     assert _shown_path(tmp_path / "x.json.gz") == str((tmp_path / "x.json.gz").resolve())
+
+
+def test_index_lists_ablation_comparisons(tmp_path: Path) -> None:
+    import report
+
+    (tmp_path / "ablation-20261206T000000Z-mock-dev.md").write_text("# x\n")
+    report.write_index(tmp_path)
+    index = (tmp_path / "INDEX.md").read_text()
+    assert "## Ablation comparisons" in index
+    assert "(ablation-20261206T000000Z-mock-dev.md)" in index

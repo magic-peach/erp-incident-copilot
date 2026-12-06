@@ -338,6 +338,16 @@ def write_index(reports: Path) -> None:
         "|---|---|---|---|---|",
     ]
     out += [f"| [{f}](../{f}) | {s} | {p} | {m} | {n} |" for f, s, p, m, n in PHASE1_REPORTS]
+    comparisons = sorted(reports.glob("ablation-*.md"))
+    if comparisons:
+        out += [
+            "",
+            "## Ablation comparisons",
+            "",
+            "Written by `eval/ablation.py` from the runs above; each links the runs it compares.",
+            "",
+            *[f"- [{c.stem}]({c.name})" for c in comparisons],
+        ]
     (reports / "INDEX.md").write_text("\n".join(out) + "\n")
 
 
