@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Nav } from "@/components/nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,14 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="font-semibold tracking-tight text-slate-900">
               ERP Incident Copilot
             </Link>
-            <nav className="flex gap-6 text-sm text-slate-600">
-              <Link href="/" className="hover:text-slate-900">
-                Ticket queue
-              </Link>
-              <Link href="/audit" className="hover:text-slate-900">
-                Audit log
-              </Link>
-            </nav>
+            <Nav />
             <span className="ml-auto rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 ring-1 ring-amber-200">
               Synthetic data · no real SAP system
             </span>
