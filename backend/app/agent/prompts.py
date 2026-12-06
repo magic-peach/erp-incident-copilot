@@ -360,8 +360,9 @@ _OP_SCHEMA: dict[str, Any] = {
     "properties": {
         "op": {"type": "string", "enum": ["insert_row", "update_row", "add_auth_value"]},
         "table": {"type": "string"},
-        "key": {"type": "object"},
-        "values": {"type": "object"},
+        # Maps, not bare objects: Gemini reads a bare object as "no fields" and returns {}.
+        "key": _MAP,
+        "values": {"type": "object", "additionalProperties": {}},
         "field": {"type": "string"},
         "old": {},
         "new": {},

@@ -617,3 +617,27 @@ def test_plan_schema_declares_every_tool_argument() -> None:
     ):
         params = set(inspect.signature(getattr(ToolBox, name)).parameters) - {"self"}
         assert params <= declared, (name, params - declared)
+
+
+def test_no_schema_has_a_bare_object() -> None:
+    """Gemini's structured output returns {} for an object with no declared fields."""
+    from app.agent import prompts
+
+    bare: list[str] = []
+
+    def walk(node: object, path: str) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "object" and not {"properties", "additionalProperties"} & set(
+                node
+            ):
+                bare.append(path)
+            for k, v in node.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                walk(v, f"{path}[{i}]")
+
+    for name in dir(prompts):
+        if name.endswith("_SCHEMA"):
+            walk(getattr(prompts, name), name)
+    assert bare == []
