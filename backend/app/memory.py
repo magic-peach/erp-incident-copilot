@@ -30,7 +30,8 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 _BRACKETS = re.compile(r"\s*\[[^\[\]]*\]")
 K1, B = 1.5, 0.75
 # Words that say nothing about a ticket: without this, two unrelated tickets that both
-# contain "the" or "in" match whenever the library is small.
+# contain "the" or "please" match whenever the library is small. The second half is the
+# conversational filler users write in tickets.
 STOPWORDS = frozenset(
     [
         "a",
@@ -91,8 +92,43 @@ STOPWORDS = frozenset(
         "still",
         "today",
         "yesterday",
+        "hi",
+        "hello",
+        "please",
+        "thanks",
+        "thank",
+        "urgent",
+        "urgently",
+        "asap",
+        "didn",
+        "doesn",
+        "isn",
+        "wasn",
+        "last",
+        "night",
+        "morning",
+        "now",
+        "just",
+        "fine",
+        "worked",
+        "works",
+        "check",
+        "done",
+        "until",
+        "start",
+        "started",
+        "same",
+        "get",
+        "got",
+        "getting",
+        "help",
+        "you",
+        "me",
+        "us",
     ]
 )
+# A past fix counts as similar only if it shares at least this many distinct query terms.
+MIN_SHARED = 2
 
 
 def fix_id(number: int) -> str:
@@ -188,7 +224,10 @@ class FixMemory:
     def search(
         self, query: str, *, exclude_ticket: str | None = None, limit: int | None = None
     ) -> list[tuple[MemoryEntry, float]]:
-        """Entries ranked by BM25 against ``query``; only those with a positive score."""
+        """Entries ranked by BM25 against ``query``.
+
+        Only entries that share at least ``MIN_SHARED`` distinct terms with the query count.
+        """
         pool = [e for e in self.entries if e.ticket_id != exclude_ticket]
         if not pool:
             return []
@@ -202,6 +241,8 @@ class FixMemory:
         scored: list[tuple[MemoryEntry, float]] = []
         for entry, doc in zip(pool, docs, strict=True):
             tf = Counter(doc)
+            if len(q & tf.keys()) < MIN_SHARED:
+                continue
             s = 0.0
             for t in q:
                 if t not in tf:

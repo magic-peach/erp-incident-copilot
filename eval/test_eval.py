@@ -313,7 +313,7 @@ def test_memory_replay_starts_empty_each_run_and_refuses_test(tmp_path: Path) ->
         "LLM_PROVIDER": "mock",
         "MEMORY": "on",
     }
-    ids = split_ids("dev")[:8]
+    ids = split_ids("dev")[:12]  # the first similar past fix appears at the ninth ticket
     cmd = [sys.executable, str(EVAL / "replay.py"), "--split", "dev", "--runs", "2"]
     done = subprocess.run([*cmd, "--tickets", *ids], env=env, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
