@@ -1,0 +1,115 @@
+{
+ "split": "dev",
+ "provider": "gemini",
+ "runs": 1,
+ "seed": 0,
+ "oracle": false,
+ "decoys": 0,
+ "tickets": [
+  "T-2002",
+  "T-2004",
+  "T-2005",
+  "T-2009",
+  "T-2010",
+  "T-2014",
+  "T-2017",
+  "T-2018",
+  "T-2019",
+  "T-2021",
+  "T-2022",
+  "T-2023",
+  "T-2030",
+  "T-2032",
+  "T-2033",
+  "T-2035",
+  "T-2037",
+  "T-2038",
+  "T-2039",
+  "T-2040",
+  "T-2042",
+  "T-2045",
+  "T-2047",
+  "T-2048",
+  "T-2053",
+  "T-2059",
+  "T-2060",
+  "T-2062",
+  "T-2065",
+  "T-2066",
+  "T-2069",
+  "T-2070",
+  "T-2071",
+  "T-2072",
+  "T-2073",
+  "T-2074",
+  "T-2076",
+  "T-2077",
+  "T-2080",
+  "T-2081",
+  "T-2083",
+  "T-2084",
+  "T-2086",
+  "T-2087",
+  "T-2088",
+  "T-2089",
+  "T-2093",
+  "T-2097",
+  "T-2098",
+  "T-2100",
+  "T-2101",
+  "T-2103",
+  "T-2106",
+  "T-2108",
+  "T-2114",
+  "T-2115",
+  "T-2116",
+  "T-2117",
+  "T-2118",
+  "T-2119"
+ ],
+ "commit": "418285a",
+ "started": "2026-12-06T04:19:38.085600+00:00",
+ "cassette": null,
+ "note": "ablation full; Gemini free tier, resumed over several days",
+ "run_id": "20261206T041938Z-418285a-gemini-dev-hints+hybrid+votes3+verifier",
+ "features": {
+  "tool_hints": true,
+  "hybrid": true,
+  "votes": 3,
+  "vote_temperature": 0.7,
+  "vote_discount": 0.85,
+  "verifier": true
+ },
+ "max_calls": 180,
+ "model_hint": "gemini-3.5-flash-lite",
+ "sessions": [
+  {
+   "start": "2026-12-06T04:19:38+00:00",
+   "machine": {
+    "load": [
+     13.4,
+     17.09,
+     21.22
+    ],
+    "ollama_models": [
+     "llama3.1:8b"
+    ]
+   },
+   "tickets": 20,
+   "end": "2026-12-06T04:31:41+00:00",
+   "stopped": "--max-calls 180 reached",
+   "calls": 180,
+   "machine_end": {
+    "load": [
+     9.98,
+     11.7,
+     15.99
+    ],
+    "ollama_models": [
+     "llama3.1:8b"
+    ]
+   }
+  }
+ ],
+ "status": "partial"
+}
