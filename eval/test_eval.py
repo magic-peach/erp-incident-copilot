@@ -301,3 +301,4 @@ def test_index_lists_ablation_comparisons(tmp_path: Path) -> None:
     index = (tmp_path / "INDEX.md").read_text()
     assert "## Ablation comparisons" in index
     assert "(ablation-20261206T000000Z-mock-dev.md)" in index
+    assert "## Runs without a report" in index and "crashed after 25 of 60" in index

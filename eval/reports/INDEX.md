@@ -27,6 +27,12 @@ Written by the phase 1 replay (one diagnosis call, no numbered lists, legacy set
 | [report-router-ollama.md](../report-router-ollama.md) | legacy | router | llama3.1:8b | phase 1 pipeline (one call) |
 | [report-router-groq.md](../report-router-groq.md) | legacy | router | openai/gpt-oss-120b | phase 1, partial record |
 
+## Runs without a report
+
+| Date (UTC) | Commit | Provider / model | Split | What happened |
+|---|---|---|---|---|
+| 2026-12-06 | `82b7f8a` | router / llama3.1:8b | test | crashed after 25 of 60 tickets: the model passed a string where get_master_data expects an object, and the tool dispatcher let the error through (fixed in `2f9bfd5`). No report or scores were written. Not rerun: llama3.1:8b is retired, and the test split is run once, later, with the approved defaults. |
+
 ## Ablation comparisons
 
 Written by `eval/ablation.py` from the runs above; each links the runs it compares.

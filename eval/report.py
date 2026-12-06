@@ -17,6 +17,20 @@ from app.models import Investigation
 if TYPE_CHECKING:
     from replay import RunSpec
 
+# Runs that started but wrote no report, so they appear nowhere else in the index.
+UNREPORTED_RUNS = [
+    (
+        "2026-12-06",
+        "`82b7f8a`",
+        "router / llama3.1:8b",
+        "test",
+        "crashed after 25 of 60 tickets: the model passed a string where get_master_data "
+        "expects an object, and the tool dispatcher let the error through (fixed in "
+        "`2f9bfd5`). No report or scores were written. Not rerun: llama3.1:8b is retired, "
+        "and the test split is run once, later, with the approved defaults.",
+    ),
+]
+
 PHASE1_REPORTS = [
     ("report.md", "legacy", "mock", "rules-v1", "phase 1 pipeline (one call)"),
     (
@@ -338,6 +352,14 @@ def write_index(reports: Path) -> None:
         "|---|---|---|---|---|",
     ]
     out += [f"| [{f}](../{f}) | {s} | {p} | {m} | {n} |" for f, s, p, m, n in PHASE1_REPORTS]
+    out += [
+        "",
+        "## Runs without a report",
+        "",
+        "| Date (UTC) | Commit | Provider / model | Split | What happened |",
+        "|---|---|---|---|---|",
+        *[f"| {d} | {c} | {m} | {sp} | {w} |" for d, c, m, sp, w in UNREPORTED_RUNS],
+    ]
     comparisons = sorted(reports.glob("ablation-*.md"))
     if comparisons:
         out += [
