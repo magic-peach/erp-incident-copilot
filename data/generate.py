@@ -34,6 +34,8 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "backend"))
 
+from deps_map import dependency_map, write_deps  # noqa: E402
+
 from app.agent.tools import ToolBox  # noqa: E402
 from app.fixes.planner import check_change_set  # noqa: E402
 from app.landscape import object_key  # noqa: E402
@@ -2052,6 +2054,9 @@ def main() -> None:
     if problems:
         shutil.rmtree(OUT)
         raise SystemExit("generated set is inconsistent:\n" + "\n".join(problems))
+    # The dependency map (blast radius) for both landscapes; validated as it is written.
+    write_deps(OUT / "landscape", dependency_map())
+    write_deps(LEGACY, dependency_map())
     (OUT / "ground_truth.json").write_text(
         json.dumps(
             {

@@ -221,6 +221,8 @@ class DecisionRequest(BaseModel):
     decision: Literal["approve", "reject"]
     comment: str = ""
     actor: str = "consultant"
+    # BLAST_RADIUS=on: a high-risk approval needs this typed phrase (e.g. "APPROVE T-1102").
+    confirmation: str | None = None
 
 
 class RollbackRequest(BaseModel):

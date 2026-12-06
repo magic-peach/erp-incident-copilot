@@ -26,6 +26,9 @@ class Features:
     vote_temperature: float = 0.7  # VOTE_TEMPERATURE
     vote_discount: float = 0.85  # VOTE_DISCOUNT: confidence factor when agreement isn't unanimous
     verifier: bool = False  # VERIFIER: a call that can reject a dry-run-valid fix
+    # MEMORY: similar approved (or rolled-back) past fixes are shown as citable records.
+    # A past fix can support a diagnosis, never replace current evidence.
+    memory: bool = False
 
     def label(self) -> str:
         on = [
@@ -35,6 +38,7 @@ class Features:
                 ("hybrid", self.hybrid),
                 (f"votes{self.votes}", self.votes > 1),
                 ("verifier", self.verifier),
+                ("memory", self.memory),
             )
             if v
         ]
@@ -69,6 +73,17 @@ class Settings:
     gemini_rpd: int
     features: Features
     cors_origins: tuple[str, ...]
+    # Product features (phase 4). They don't change a diagnosis; all default to off.
+    blast_radius: bool = False  # BLAST_RADIUS: impact and risk shown before approval
+    auditor: bool = False  # AUDITOR: ticketless config audit (API and make audit)
+    intake: bool = False  # INTAKE: email (and optionally Slack) tickets
+    console_url: str = "http://localhost:3000"  # links in intake replies
+    support_address: str = "support@demo.local"  # INTAKE_ADDRESS
+    intake_inbox: Path | None = None  # INTAKE_INBOX: folder of .eml files to read
+    intake_outbox: Path | None = None  # INTAKE_OUTBOX: replies written here when no SMTP
+    smtp_host: str = ""  # SMTP_HOST: send replies through this server (e.g. Mailpit)
+    smtp_port: int = 1025  # SMTP_PORT
+    mailpit_api: str = ""  # MAILPIT_API: read inbound mail from Mailpit's REST API
 
     @property
     def landscape_source(self) -> Path:
@@ -123,8 +138,19 @@ def load_settings() -> Settings:
             vote_temperature=float(env("VOTE_TEMPERATURE", "0.7")),
             vote_discount=float(env("VOTE_DISCOUNT", "0.85")),
             verifier=_on(env("VERIFIER", "off")),
+            memory=_on(env("MEMORY", "off")),
         ),
         cors_origins=tuple(
             o.strip() for o in env("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()
         ),
+        blast_radius=_on(env("BLAST_RADIUS", "off")),
+        auditor=_on(env("AUDITOR", "off")),
+        intake=_on(env("INTAKE", "off")),
+        console_url=env("CONSOLE_URL", "http://localhost:3000").rstrip("/"),
+        support_address=env("INTAKE_ADDRESS", "support@demo.local"),
+        intake_inbox=Path(v) if (v := env("INTAKE_INBOX", "")) else None,
+        intake_outbox=Path(v) if (v := env("INTAKE_OUTBOX", "")) else None,
+        smtp_host=env("SMTP_HOST", ""),
+        smtp_port=int(env("SMTP_PORT", "1025")),
+        mailpit_api=env("MAILPIT_API", "").rstrip("/"),
     )

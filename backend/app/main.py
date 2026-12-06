@@ -13,10 +13,18 @@ from app.agent.investigator import Investigator, agent_limits
 from app.agent.providers import Provider, ProviderError, make_provider
 from app.agent.tools import ToolBox
 from app.config import Settings, load_settings
+from app.deps import BlastRadius, DependencyMap, Rules, blast_radius
 from app.fixes.applier import Applier, ApplyError
 from app.fixes.planner import ChangeSetError, plan_change_set
 from app.landscape import parse_object_key, reset_runtime_copy
-from app.models import DecisionRequest, Investigation, RollbackRequest, Ticket, ToolResult
+from app.models import (
+    DecisionRequest,
+    Investigation,
+    ProposedFix,
+    RollbackRequest,
+    Ticket,
+    ToolResult,
+)
 from app.store import Store
 
 ProviderFactory = Callable[[Settings], Provider]
@@ -63,9 +71,34 @@ def create_app(
             raise HTTPException(404, f"proposal {proposal_id} not found")
         return proposal
 
+    risk_rules = Rules.load()
+
+    def radius_of(proposal: dict[str, Any]) -> BlastRadius | None:
+        """The blast radius of a proposal's fix against the runtime landscape as it is now."""
+        fix = proposal["investigation"]["diagnosis"].get("proposed_fix")
+        if not fix:
+            return None
+        change_set = ProposedFix.model_validate(fix).change_set
+        return blast_radius(
+            change_set,
+            tools.ls,
+            DependencyMap.load(settings.landscape_runtime),
+            risk_rules,
+            ticket_id=proposal["ticket_id"],
+        )
+
     @app.get("/health")
-    def health() -> dict[str, str]:
-        return {"status": "ok", "provider": settings.llm_provider}
+    def health() -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "provider": settings.llm_provider,
+            "features": {
+                "memory": settings.features.memory,
+                "blast_radius": settings.blast_radius,
+                "auditor": settings.auditor,
+                "intake": settings.intake,
+            },
+        }
 
     @app.get("/tickets")
     def list_tickets() -> list[dict[str, Any]]:
@@ -104,7 +137,8 @@ def create_app(
             store.audit("agent", "investigate.failed", ticket_id=ticket_id, error=str(exc))
             raise HTTPException(503, f"model provider unavailable: {exc}") from exc
 
-        plan, plan_error = None, None
+        plan: dict[str, Any] | None = None
+        plan_error: str | None = None
         fix = inv.diagnosis.proposed_fix
         if fix is not None and not inv.diagnosis.escalate:
             try:
@@ -115,6 +149,15 @@ def create_app(
                 }
             except ChangeSetError as exc:
                 plan_error = str(exc)
+            if plan is not None and settings.blast_radius:
+                br = blast_radius(
+                    fix.change_set,
+                    tools.ls,
+                    DependencyMap.load(settings.landscape_runtime),
+                    risk_rules,
+                    ticket_id=ticket_id,
+                )
+                plan["blast_radius"] = br.model_dump()
         proposal_id = store.add_proposal(inv, plan, plan_error)
         d = inv.diagnosis
         store.audit(
@@ -142,6 +185,20 @@ def create_app(
         if proposal["status"] != "proposed":
             raise HTTPException(409, f"proposal is already {proposal['status']}")
         ticket_id = proposal["ticket_id"]
+        risk = radius_of(proposal) if settings.blast_radius else None
+        # A high-risk approval needs the typed phrase and a comment, enforced here and not
+        # only in the console.
+        if (
+            body.decision == "approve"
+            and risk is not None
+            and risk.level == "high"
+            and ((body.confirmation or "").strip() != risk.confirmation or not body.comment.strip())
+        ):
+            raise HTTPException(
+                422,
+                f"high-risk change: type {risk.confirmation!r} and give a comment to approve "
+                f"({'; '.join(risk.reasons)})",
+            )
         store.add_decision(proposal_id, body.decision, body.comment, body.actor)
         store.audit(
             body.actor,
@@ -149,6 +206,7 @@ def create_app(
             ticket_id=ticket_id,
             proposal_id=proposal_id,
             comment=body.comment,
+            **({"risk": risk.level} if risk is not None else {}),
         )
         if body.decision == "reject":
             store.set_status(proposal_id, "rejected")
@@ -190,6 +248,16 @@ def create_app(
             actor, "rollback", ticket_id=proposal["ticket_id"], proposal_id=proposal_id, diff=diff
         )
         return get_proposal(proposal_id)
+
+    @app.get("/proposals/{proposal_id}/blast-radius")
+    def proposal_blast_radius(proposal_id: int) -> dict[str, Any]:
+        """Impact and risk of the proposal's fix, computed now (BLAST_RADIUS=on)."""
+        if not settings.blast_radius:
+            raise HTTPException(404, "blast radius is off (BLAST_RADIUS=on enables it)")
+        br = radius_of(get_proposal(proposal_id))
+        if br is None:
+            raise HTTPException(404, "this proposal has no fix")
+        return br.model_dump()
 
     @app.get("/proposals/{proposal_id}/similar")
     def similar(proposal_id: int) -> list[dict[str, Any]]:
