@@ -81,6 +81,7 @@ def render(
     ]
     features = Features(**spec.features) if spec.features else Features()
     out.append(f"| Features | {_feature_text(features)} |")
+    out.append(f"| Ollama num_ctx | {spec.num_ctx or 'not recorded'} |")
     if spec.cassette:
         out.append(f"| Cassette | `{spec.cassette}` |")
     if spec.max_calls:
@@ -95,7 +96,13 @@ def render(
         m = sess.get("machine") or {}
         load = "/".join(str(x) for x in m.get("load", [])) or "?"
         loaded = m.get("ollama_models")
-        models = "unknown" if loaded is None else ", ".join(loaded) or "none loaded"
+        ctx = m.get("ollama_context") or {}
+        models = (
+            "unknown"
+            if loaded is None
+            else ", ".join(f"{x} (context {ctx[x]})" if x in ctx else x for x in loaded)
+            or "none loaded"
+        )
         stop = f"; stopped: {sess['stopped']}" if sess.get("stopped") else ""
         out.append(
             f"| Session {i} | {sess.get('start', '?')} to {sess.get('end', '?')} UTC, "
@@ -197,6 +204,15 @@ def render(
             out.append(
                 f"- Cost: unknown for {len(answered) - len(known)} of {len(answered)} tickets "
                 "(model not in `config/pricing.toml`); not estimated."
+            )
+        sized = [c for c in calls if c.num_ctx]
+        if sized:
+            tight = [c for c in sized if c.context_tight]
+            out.append(
+                f"- Context check: {len(tight)} of {len(sized)} Ollama calls had prompt + max "
+                f"answer tokens above num_ctx (largest prompt "
+                f"{max(c.prompt_tokens for c in sized)} tokens, num_ctx "
+                f"{', '.join(str(n) for n in sorted({c.num_ctx for c in sized if c.num_ctx}))})"
             )
         latencies = [c.latency_ms for c in calls]
         out += [
@@ -400,23 +416,51 @@ def _feature_sections(scores: list[Score], truth: dict[str, Any], f: Features) -
         out.append("")
         out.append("Below a strict majority the ticket is escalated with the competing hypotheses.")
     if f.verifier:
-        rc = sum(s.ver_reject_correct for s in scores)
-        rw = sum(s.ver_reject_wrong for s in scores)
-        ac = sum(s.ver_accept_correct for s in scores)
-        aw = sum(s.ver_accept_wrong for s in scores)
+        unseen = [s for s in scores if s.ticket_id not in VERIFIER_DESIGN_TICKETS]
+        design = [s for s in scores if s.ticket_id in VERIFIER_DESIGN_TICKETS]
         out += [
             "",
             "## Verifier",
             "",
             "Each dry-run-valid fix the verifier reviewed, scored against the labels (correct = "
-            "the labelled kind of change on the labelled row).",
+            "the labelled kind of change on the labelled row). Verifier v2 was designed by "
+            "reading the 15 fixes verifier v1 reviewed on dev tickets "
+            f"{', '.join(sorted(VERIFIER_DESIGN_TICKETS))}. Only the **unseen** rows measure "
+            "it; the design rows are shown apart and are not evidence that it works.",
             "",
-            "| | Correct fix | Wrong fix |",
-            "|---|---|---|",
-            f"| Accepted | {ac} | {aw} (missed) |",
-            f"| Rejected | {rc} (false rejection) | {rw} (caught) |",
-            "",
-            f"- Catch rate (wrong fixes it rejected): {_rate(rw, rw + aw)}",
-            f"- False-rejection rate (correct fixes it rejected): {_rate(rc, rc + ac)}",
+            "| Tickets | Accepted correct | Accepted wrong (missed) | Rejected correct "
+            "(false rejection) | Rejected wrong (caught) | Catch rate | False-rejection rate |",
+            "|---|---|---|---|---|---|---|",
+            _verifier_row("Unseen", unseen),
         ]
+        if design:
+            out.append(_verifier_row("Used during design", design))
     return out
+
+
+# Dev tickets whose fixes were read to design verifier v2 (the 15 fixes verifier v1 reviewed
+# in run 20261206T041938Z-418285a-gemini-dev-hints+hybrid+votes3+verifier). The verifier's
+# rates on these tickets are reported apart from the rest.
+VERIFIER_DESIGN_TICKETS = frozenset(
+    {
+        "T-2004",
+        "T-2005",
+        "T-2009",
+        "T-2014",
+        "T-2017",
+        "T-2018",
+        "T-2019",
+        "T-2022",
+        "T-2032",
+        "T-2037",
+        "T-2039",
+    }
+)
+
+
+def _verifier_row(label: str, scores: list[Score]) -> str:
+    rc = sum(s.ver_reject_correct for s in scores)
+    rw = sum(s.ver_reject_wrong for s in scores)
+    ac = sum(s.ver_accept_correct for s in scores)
+    aw = sum(s.ver_accept_wrong for s in scores)
+    return f"| {label} | {ac} | {aw} | {rc} | {rw} | {_rate(rw, rw + aw)} | {_rate(rc, rc + ac)} |"

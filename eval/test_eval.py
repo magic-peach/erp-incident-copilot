@@ -238,3 +238,49 @@ def test_rejection_kinds_seen_in_the_llama_run() -> None:
         "VALUES is ['101', '261'], not '101, 261'"
     )
     assert rejection_kind(msg) == "fix: dry run: old value mismatch"
+
+
+def test_gemini_quota_counts_todays_sessions_once_per_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import replay
+    from replay import CountingProvider, DailyQuotaExhausted
+
+    monkeypatch.setattr(replay, "REPORTS", tmp_path)
+    # 2026-12-06 07:30 UTC is still 2026-12-05 in Pacific time; 08:30 UTC is the 6th.
+    old = {"start": "2026-12-06T07:30:00+00:00", "calls": 400}
+    new = {"start": "2026-12-06T08:30:00+00:00", "calls": 120}
+    meta = {"provider": "gemini", "run_id": "r1", "sessions": [old, new]}
+    (tmp_path / "a.scores.json").write_text(json.dumps({"meta": meta, "scores": []}))
+    # The same run's checkpoint is newer and wins over its partial report.
+    (tmp_path / ".runs" / "r1").mkdir(parents=True)
+    later = {**meta, "sessions": [old, new, {"start": "2026-12-06T09:00:00+00:00", "calls": 5}]}
+    (tmp_path / ".runs" / "r1" / "spec.json").write_text(json.dumps(later))
+    other = {"provider": "direct", "run_id": "r2", "sessions": [new]}
+    (tmp_path / "b.scores.json").write_text(json.dumps({"meta": other, "scores": []}))
+    assert replay.gemini_calls_on("2026-12-05") == 400
+    assert replay.gemini_calls_on("2026-12-06") == 125
+
+    p = CountingProvider(MockProvider(scripted=["{}"] * 5), limit=None, quota_left=1)
+    asyncio.run(p.complete(Prompt("plan", "x")))
+    with pytest.raises(DailyQuotaExhausted):
+        asyncio.run(p.complete(Prompt("plan", "x")))
+
+
+def test_verifier_rates_keep_design_tickets_apart() -> None:
+    from report import VERIFIER_DESIGN_TICKETS, _feature_sections
+
+    from app.config import Features
+
+    seen = sorted(VERIFIER_DESIGN_TICKETS)[0]
+    scores = [
+        _s(ticket_id=seen, ver_reject_correct=2),
+        _s(ticket_id="T-2001", ver_accept_correct=3, ver_reject_wrong=1),
+    ]
+    truth = {t: {"root_cause_category": "job"} for t in (seen, "T-2001")}
+    text = "\n".join(_feature_sections(scores, truth, Features(verifier=True)))
+    unseen_row = next(line for line in text.splitlines() if line.startswith("| Unseen"))
+    design_row = next(line for line in text.splitlines() if line.startswith("| Used during"))
+    assert unseen_row.split(" | ")[1:5] == ["3", "0", "0", "1"]
+    assert design_row.split(" | ")[3] == "2"
+    assert seen in text

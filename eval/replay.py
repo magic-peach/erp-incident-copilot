@@ -42,6 +42,7 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "backend"))
@@ -94,6 +95,8 @@ class RunSpec:
     # One entry per process that worked on the run: start, end, tickets done, why it stopped.
     sessions: list[dict[str, Any]] = field(default_factory=list)
     status: str = "running"
+    # What the run sent as Ollama's context size (num_ctx), in words, for the report header.
+    num_ctx: str = ""
 
     def to_json(self) -> dict[str, Any]:
         return {**self.__dict__, "started": self.started.isoformat()}
@@ -197,11 +200,15 @@ class BudgetExhausted(ProviderError):
 class CountingProvider(Provider):
     """Counts model calls and enforces --max-calls before each one."""
 
-    def __init__(self, inner: Provider, limit: int | None, used: int = 0) -> None:
+    def __init__(
+        self, inner: Provider, limit: int | None, used: int = 0, quota_left: int | None = None
+    ) -> None:
         self.inner = inner
         self.name = inner.name
         self.limit = limit
         self.used = used
+        # Gemini: calls left in today's quota, from the calls earlier sessions recorded.
+        self.quota_left = quota_left
 
     async def __aenter__(self) -> CountingProvider:
         await self.inner.__aenter__()
@@ -213,6 +220,10 @@ class CountingProvider(Provider):
     async def complete(self, prompt: Prompt) -> Completion:
         if self.limit is not None and self.used >= self.limit:
             raise BudgetExhausted(f"--max-calls {self.limit} reached")
+        if self.quota_left is not None and self.used >= self.quota_left:
+            raise DailyQuotaExhausted(
+                "today's Gemini quota is used up (calls recorded by earlier sessions today)"
+            )
         self.used += 1
         return await self.inner.complete(prompt)
 
@@ -240,15 +251,70 @@ def build_provider(args: argparse.Namespace, settings: Settings, spec: RunSpec) 
     return inner
 
 
-def estimate_calls(spec: RunSpec, settings: Settings) -> tuple[int, int]:
-    """(typical, worst case) model calls for the run, counting votes and verifier calls."""
+def estimate_calls(
+    spec: RunSpec, settings: Settings, remaining: int | None = None
+) -> tuple[int, int]:
+    """(typical, worst case) model calls for ``remaining`` ticket runs (default: the whole
+    run), counting votes and verifier calls. A rough guide, not a measurement."""
     f = Features(**spec.features)
     plan_typical, plan_max = (0, 0) if spec.oracle else (3, 4 * 2)
     verify_typical, verify_max = (1, 2) if f.verifier else (0, 0)
     typical = plan_typical + f.votes + 1 + verify_typical
     worst = plan_max + f.votes * settings.diagnose_attempts + settings.fix_attempts + verify_max
-    n = len(spec.tickets) * spec.runs
+    n = len(spec.tickets) * spec.runs if remaining is None else remaining
     return n * typical, n * worst
+
+
+QUOTA_TZ = ZoneInfo("America/Los_Angeles")  # Gemini's daily quotas reset at midnight Pacific
+
+
+def quota_day(when: datetime) -> str:
+    return when.astimezone(QUOTA_TZ).date().isoformat()
+
+
+def gemini_calls_on(day: str) -> int:
+    """Gemini calls recorded by replay sessions that started on ``day`` (Pacific).
+
+    Read from every run's checkpoint and every report, once per run. It only knows calls
+    made through this tool; the server's 429 still decides in the end.
+    """
+    specs: dict[str, dict[str, Any]] = {}
+    for path in sorted(REPORTS.glob("*.scores.json")):
+        meta = json.loads(path.read_text()).get("meta", {})
+        if meta.get("provider") == "gemini":
+            specs[meta.get("run_id") or path.name] = meta
+    for path in sorted((REPORTS / ".runs").glob("*/spec.json")):
+        raw = json.loads(path.read_text())
+        if raw.get("provider") == "gemini":
+            specs[raw.get("run_id") or str(path)] = raw
+    total = 0
+    for raw in specs.values():
+        for sess in raw.get("sessions") or []:
+            start = sess.get("start")
+            if start and quota_day(datetime.fromisoformat(start)) == day:
+                total += int(sess.get("calls") or 0)
+    return total
+
+
+def gemini_quota(settings: Settings) -> tuple[str, int, int]:
+    """(today's quota day, calls recorded on it, calls left of GEMINI_RPD)."""
+    day = quota_day(datetime.now(UTC))
+    used = gemini_calls_on(day)
+    return day, used, max(settings.gemini_rpd - used, 0)
+
+
+def num_ctx_text(provider: str, settings: Settings) -> str:
+    """What this run sends as Ollama's context size, for the report header."""
+    if provider == "router":
+        return (
+            "not sent: the router doesn't forward it, so an Ollama backend uses its default "
+            "(see docs/ROUTER_FOLLOWUPS.md)"
+        )
+    if provider == "direct" and settings.direct_api == "ollama":
+        if settings.ollama_num_ctx:
+            return f"{settings.ollama_num_ctx} (sent with every call)"
+        return "not sent (Ollama's default)"
+    return "n/a (not an Ollama run)"
 
 
 def machine_state() -> dict[str, Any]:
@@ -259,6 +325,10 @@ def machine_state() -> dict[str, Any]:
 
         ps = httpx.get("http://localhost:11434/api/ps", timeout=10).json()
         state["ollama_models"] = [m["name"] for m in ps.get("models", [])]
+        # The context size each model was actually loaded with.
+        state["ollama_context"] = {
+            m["name"]: m["context_length"] for m in ps.get("models", []) if "context_length" in m
+        }
     except Exception:  # Ollama may simply not be running
         state["ollama_models"] = None
     return state
@@ -308,8 +378,11 @@ async def replay(args: argparse.Namespace, spec: RunSpec) -> str:
     done = {(s.run, s.ticket_id) for s in done_scores}
     d = run_dir(spec.run_id)
     # --max-calls is a budget per session (a free tier's limit is per day), not per run.
+    quota_left = gemini_quota(base)[2] if spec.provider == "gemini" else None
     provider = CountingProvider(
-        build_provider(args, replace(base, seed=spec.seed), spec), spec.max_calls
+        build_provider(args, replace(base, seed=spec.seed), spec),
+        spec.max_calls,
+        quota_left=quota_left,
     )
     session: dict[str, Any] = {
         "start": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -491,6 +564,7 @@ def main() -> None:
             features=features.__dict__.copy(),
             max_calls=args.max_calls,
             model_hint=model_hint,
+            num_ctx="n/a (cassette)" if args.cassette else num_ctx_text(provider, settings),
         )
         label = features.label() + ("-oracle" if spec.oracle else "")
         spec.run_id = unique_run_id(
@@ -498,13 +572,28 @@ def main() -> None:
         )
         save_spec(spec)
 
-    typical, worst = estimate_calls(spec, load_settings())
+    settings = load_settings()
+    left_runs = len(spec.tickets) * spec.runs - len(load_state(spec)[0])
+    typical, worst = estimate_calls(spec, settings, left_runs)
     print(
-        f"run {spec.run_id}: {len(spec.tickets)} tickets x {spec.runs} run(s), features "
-        f"{Features(**spec.features).label()}; about {typical} model calls (at most {worst})"
-        + (f", hard limit {spec.max_calls}" if spec.max_calls else ""),
+        f"run {spec.run_id}: {left_runs} of {len(spec.tickets) * spec.runs} ticket runs left, "
+        f"features {Features(**spec.features).label()}; about {typical} model calls "
+        f"(at most {worst})" + (f", hard limit {spec.max_calls}" if spec.max_calls else ""),
         flush=True,
     )
+    if spec.provider == "gemini" and not args.cassette:
+        day, used, left = gemini_quota(settings)
+        print(
+            f"Gemini quota day {day} (resets at midnight Pacific): {used} calls recorded so "
+            f"far, {left} left of GEMINI_RPD={settings.gemini_rpd}. This session estimates "
+            f"about {typical} calls"
+            + (
+                "; it will checkpoint and stop when the quota runs out."
+                if typical > min(left, spec.max_calls or left)
+                else "."
+            ),
+            flush=True,
+        )
     try:
         status = asyncio.run(replay(args, spec))
     except BaseException:
