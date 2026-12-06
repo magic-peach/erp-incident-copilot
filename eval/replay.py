@@ -559,7 +559,7 @@ def main() -> None:
             tickets=ids,
             commit=commit,
             started=started,
-            cassette=str(args.cassette.resolve().relative_to(REPO)) if args.cassette else None,
+            cassette=_shown_path(args.cassette) if args.cassette else None,
             note=args.note,
             features=features.__dict__.copy(),
             max_calls=args.max_calls,
@@ -623,6 +623,12 @@ def main() -> None:
             raise SystemExit("worse than the baseline: " + "; ".join(problems))
     if not finished:
         raise SystemExit(3)
+
+
+def _shown_path(path: Path) -> str:
+    """A path relative to the repo when it is inside it, else absolute."""
+    full = path.resolve()
+    return str(full.relative_to(REPO)) if full.is_relative_to(REPO) else str(full)
 
 
 def unique_run_id(run_id: str) -> str:

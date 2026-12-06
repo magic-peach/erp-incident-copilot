@@ -284,3 +284,10 @@ def test_verifier_rates_keep_design_tickets_apart() -> None:
     assert unseen_row.split(" | ")[1:5] == ["3", "0", "0", "1"]
     assert design_row.split(" | ")[3] == "2"
     assert seen in text
+
+
+def test_cassette_path_is_shown_relative_inside_the_repo_only(tmp_path: Path) -> None:
+    from replay import REPO, _shown_path
+
+    assert _shown_path(REPO / "eval" / "x.json.gz") == "eval/x.json.gz"
+    assert _shown_path(tmp_path / "x.json.gz") == str((tmp_path / "x.json.gz").resolve())
