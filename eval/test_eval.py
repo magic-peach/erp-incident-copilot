@@ -224,3 +224,17 @@ def test_ablation_maps_recorded_flags_to_configs() -> None:
     full = {"tool_hints": True, "hybrid": True, "votes": 3, "verifier": True}
     assert config_of({"features": full}) == "full"
     assert config_of({"features": {**full, "hybrid": False}}) == "custom"
+
+
+def test_rejection_kinds_seen_in_the_llama_run() -> None:
+    assert rejection_kind("diagnose attempt 1: E2 cited, but the evidence list is empty") == (
+        "diagnose: number outside the lists"
+    )
+    assert rejection_kind("fix attempt 2: op 1 (update_row): T001 has no field AFKURS") == (
+        "fix: dry run: unknown table or field"
+    )
+    msg = (
+        "fix attempt 1: op 1 (update_row): AGR_1251 {'AGR_NAME': 'Z', 'FIELD': 'BWART'} "
+        "VALUES is ['101', '261'], not '101, 261'"
+    )
+    assert rejection_kind(msg) == "fix: dry run: old value mismatch"

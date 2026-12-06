@@ -112,7 +112,8 @@ _REJECTION_KINDS: list[tuple[str, re.Pattern[str]]] = [
     (
         "number outside the lists",
         re.compile(
-            r"is not in the (evidence|candidate objects) list|is not a number like",
+            r"is not in the (evidence|candidate objects) list|is not a number like"
+            r"|cited, but the evidence list is empty",
             re.I,
         ),
     ),
@@ -128,13 +129,16 @@ _REJECTION_KINDS: list[tuple[str, re.Pattern[str]]] = [
     ("dry run: read-only table", re.compile(r"read-only", re.I)),
     (
         "dry run: unknown table or field",
-        re.compile(r"unknown (table|field|role|object)", re.I),
+        re.compile(r"unknown (table|field|role|object)|has no field", re.I),
     ),
     (
         "dry run: row exists / missing",
         re.compile(r"already exists|does not exist|no row", re.I),
     ),
-    ("dry run: old value mismatch", re.compile(r"old value|current value", re.I)),
+    (
+        "dry run: old value mismatch",
+        re.compile(r"old value|current value|\} \w+ is .+, not ", re.I),
+    ),
     ("dry run: key fields", re.compile(r"key", re.I)),
     ("unparseable plan", re.compile(r"^plan round", re.I)),
 ]
