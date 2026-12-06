@@ -589,3 +589,10 @@ def test_prompt_sample_offsets_the_seed_and_sets_temperature(
     _run(go())
     assert [o["temperature"] for o in seen] == [0.7, 0.7]
     assert seen[0]["seed"] == 7 and seen[1]["seed"] == 7 + 7919
+
+
+def test_provider_errors_name_the_exception_type() -> None:
+    from app.agent.providers import _describe
+
+    assert _describe(httpx.ReadTimeout("")) == "ReadTimeout"
+    assert _describe(ValueError("bad")) == "ValueError: bad"

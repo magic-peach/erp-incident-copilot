@@ -169,7 +169,7 @@ class RouterProvider(Provider):
                 read_timeout_seconds=self._settings.timeout_s,
             )
         except MCPError as exc:
-            raise ProviderError(f"router call failed: {exc}") from exc
+            raise ProviderError(f"router call failed: {_describe(exc)}") from exc
         texts = [c.text for c in result.content if getattr(c, "type", "") == "text"]
         if result.is_error:
             raise ProviderError(f"router error: {' '.join(texts)}")
@@ -376,7 +376,7 @@ class DirectProvider(Provider):
             else:
                 text, usage = await self._openai(prompt)
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
-            raise ProviderError(f"{self._api} call failed: {exc}") from exc
+            raise ProviderError(f"{self._api} call failed: {_describe(exc)}") from exc
         latency = (time.perf_counter() - start) * 1000
         if usage is None:
             return Completion.with_estimate(
@@ -507,6 +507,12 @@ class DirectProvider(Provider):
             else None
         )
         return text, usage
+
+
+def _describe(exc: BaseException) -> str:
+    """Exception text with its type: some (httpx timeouts) have an empty message."""
+    text = str(exc).strip()
+    return f"{type(exc).__name__}: {text}" if text else type(exc).__name__
 
 
 # --------------------------------------------------------------------------- mock
