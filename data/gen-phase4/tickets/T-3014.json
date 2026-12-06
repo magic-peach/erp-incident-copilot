@@ -1,0 +1,9 @@
+{
+  "id": "T-3014",
+  "title": "WMS cannot put away FG-4334 in warehouse 496",
+  "description": "Putaway of FG-4334 in warehouse 496 fails in WMS with an error from S4. Other materials work.",
+  "reported_by": "NPILLAI",
+  "priority": "P2",
+  "system": "WMS",
+  "created_at": "2026-11-26T18:32:00+05:30"
+}

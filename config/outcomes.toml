@@ -1,0 +1,13 @@
+# Assumptions behind the "hours saved" estimate on the console's /dashboard.
+# They are NOT measured: change them to your team's numbers. The dashboard prints
+# them next to the estimate, and labels the estimate as resting on them.
+
+[assumptions]
+# Minutes an L2 consultant spends diagnosing and fixing a ticket by hand.
+manual_minutes = 45
+# Minutes spent reviewing an agent proposal before approving or rejecting it.
+review_minutes = 10
+# Minutes the handover note saves on an escalated ticket.
+escalation_minutes_saved = 10
+# A rolled-back fix costs the review plus this many extra minutes of clean-up.
+rollback_minutes_lost = 30

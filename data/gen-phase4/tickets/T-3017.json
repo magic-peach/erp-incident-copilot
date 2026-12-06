@@ -1,0 +1,9 @@
+{
+  "id": "T-3017",
+  "title": "No goods receipts in plant 2500 from the new warehouse 712",
+  "description": "Since go-live of warehouse 712 for plant 2500, inbound deliveries (e.g. 182488337) are put away in the warehouse but never get a goods receipt in S4.",
+  "reported_by": "MGUPTA",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T16:42:00+05:30"
+}

@@ -1,0 +1,23 @@
+{
+  "table": "T001",
+  "description": "Company codes",
+  "key": [
+    "BUKRS"
+  ],
+  "rows": [
+    {
+      "BUKRS": "1000",
+      "BUTXT": "Kestrel Manufacturing India Pvt Ltd",
+      "LAND1": "IN",
+      "WAERS": "INR",
+      "KTOPL": "INT"
+    },
+    {
+      "BUKRS": "2000",
+      "BUTXT": "Kestrel Manufacturing GmbH",
+      "LAND1": "DE",
+      "WAERS": "EUR",
+      "KTOPL": "INT"
+    }
+  ]
+}

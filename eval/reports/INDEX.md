@@ -39,3 +39,11 @@ Written by the phase 1 replay (one diagnosis call, no numbered lists, legacy set
 Written by `eval/ablation.py` from the runs above; each links the runs it compares.
 
 - [ablation-20261206T042025Z-mock-dev](ablation-20261206T042025Z-mock-dev.md)
+
+## Config auditor
+
+Written by `eval/auditor_eval.py` on seeded landscape variants (no model).
+
+| Report | Date (UTC) | Commit | Variant | Recall | Precision | Near misses reported |
+|---|---|---|---|---|---|---|
+| [20261206T072429Z-4a0d426-auditor-dev](20261206T072429Z-4a0d426-auditor-dev.md) | 2026-12-06 07:24 | `4a0d426` | dev | 100% (8/8) | 100% (8/8) | 0 of 10 |

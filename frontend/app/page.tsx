@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-import { CategoryBadge, ConfidenceBadge, PriorityBadge, StatusBadge } from "@/components/badges";
+import {
+  CategoryBadge,
+  ConfidenceBadge,
+  PriorityBadge,
+  SourceBadge,
+  StatusBadge,
+} from "@/components/badges";
 import { ErrorBox, Loading } from "@/components/states";
 import { api, formatTime, type QueueItem } from "@/lib/api";
 
@@ -74,7 +80,8 @@ export default function QueuePage() {
               <tr key={t.id} className="hover:bg-slate-50">
                 <td className="px-4 py-3">
                   <Link href={`/tickets/${t.id}`} className="group block">
-                    <span className="font-mono text-xs text-slate-500">{t.id}</span>
+                    <span className="font-mono text-xs text-slate-500">{t.id}</span>{" "}
+                    <SourceBadge source={t.source} />
                     <span className="block font-medium text-slate-900 group-hover:text-indigo-700">
                       {t.title}
                     </span>

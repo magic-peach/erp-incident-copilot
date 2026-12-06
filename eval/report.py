@@ -190,6 +190,7 @@ def render(
         ]
 
     out += _feature_sections(scores, truth, features)
+    out += _cross_section(scores, truth)
 
     # ------------------------------------------------------------------ cost
     calls = [c for inv in invs for c in inv.llm_calls]
@@ -370,6 +371,29 @@ def write_index(reports: Path) -> None:
             "",
             *[f"- [{c.stem}]({c.name})" for c in comparisons],
         ]
+    audits = sorted(
+        ((json.loads(p.read_text()), p) for p in reports.glob("*.auditor.json")),
+        key=lambda dp: (dp[0]["meta"]["started"], dp[1].name),
+    )
+    if audits:
+        out += [
+            "",
+            "## Config auditor",
+            "",
+            "Written by `eval/auditor_eval.py` on seeded landscape variants (no model).",
+            "",
+            "| Report | Date (UTC) | Commit | Variant | Recall | Precision | Near misses reported |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for data, path in audits:
+            meta, r = data["meta"], data["result"]
+            stem = path.name.removesuffix(".auditor.json")
+            out.append(
+                f"| [{stem}]({stem}.md) | {meta['started'][:16].replace('T', ' ')} "
+                f"| `{meta['commit']}` | {r['split']} | {_rate(r['true_positives'], r['planted'])} "
+                f"| {_rate(r['true_positives'], r['new_findings'])} "
+                f"| {len(r['decoys_reported'])} of {r['decoys']} |"
+            )
     (reports / "INDEX.md").write_text("\n".join(out) + "\n")
 
 
@@ -467,6 +491,62 @@ def _feature_sections(scores: list[Score], truth: dict[str, Any], f: Features) -
         ]
         if design:
             out.append(_verifier_row("Used during design", design))
+    if f.memory:
+        shown = [s for s in scores if s.memory_shown]
+        unshown = [s for s in scores if not s.memory_shown]
+        neg = [s for s in scores if s.memory_negatives]
+        cited = [s for s in scores if s.memory_cited]
+        out += [
+            "",
+            "## Memory: past fixes",
+            "",
+            "Each run starts with an empty memory. After every ticket a simulated approver "
+            "(eval/oracle_approver.py, reading the dev labels) approves a fix that scored as "
+            "correct and records a wrong one as approved then rolled back (a negative example). "
+            "Early tickets in a run see few past fixes, so the per-ticket rows below are not "
+            "a controlled comparison: compare against the same config with MEMORY off.",
+            "",
+            "| Tickets | Ticket runs | Passed |",
+            "|---|---|---|",
+            f"| A past fix was shown | {len(shown)} | {_rate(sum(s.passed for s in shown), len(shown))} |",
+            f"| None was shown | {len(unshown)} | "
+            f"{_rate(sum(s.passed for s in unshown), len(unshown))} |",
+            f"| A rolled-back fix was shown | {len(neg)} | "
+            f"{_rate(sum(s.passed for s in neg), len(neg))} |",
+            f"| The diagnosis cited a past fix | {len(cited)} | "
+            f"{_rate(sum(s.passed for s in cited), len(cited))} |",
+        ]
+    return out
+
+
+def _cross_section(scores: list[Score], truth: dict[str, Any]) -> list[str]:
+    """Cross-system tickets (their labels name a symptom and a root-cause system)."""
+    cross = [s for s in scores if "root_system" in truth[s.ticket_id]]
+    if not cross:
+        return []
+    out = [
+        "",
+        "## Cross-system tickets",
+        "",
+        "Reported in one system, caused in another (or in the same one). A separate category: "
+        "these tickets have their own landscape with the connected systems PLAN and WMS. A "
+        "fix may change only the root-cause system; the fix step rejects one that does not.",
+        "",
+        "| Root-cause system | Symptom system | Ticket runs | Passed | Fix proposed | "
+        "Fix only in the root-cause system |",
+        "|---|---|---|---|---|---|",
+    ]
+    groups: dict[tuple[str, str], list[Score]] = defaultdict(list)
+    for s in cross:
+        gt = truth[s.ticket_id]
+        groups[(gt["root_system"], gt["symptom_system"])].append(s)
+    for (root, symptom), ss in sorted(groups.items()):
+        fixed = [s for s in ss if s.fix_systems]
+        only = [s for s in fixed if s.fix_systems == [root]]
+        out.append(
+            f"| {root} | {symptom} | {len(ss)} | {_rate(sum(s.passed for s in ss), len(ss))} "
+            f"| {_rate(len(fixed), len(ss))} | {_rate(len(only), len(fixed))} |"
+        )
     return out
 
 

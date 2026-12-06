@@ -1,0 +1,25 @@
+{
+  "table": "MARV",
+  "description": "Materials management posting periods",
+  "key": [
+    "BUKRS"
+  ],
+  "rows": [
+    {
+      "BUKRS": "1000",
+      "LFGJA": "2026",
+      "LFMON": "12",
+      "VMGJA": "2026",
+      "VMMON": "11",
+      "XRUEM": "X"
+    },
+    {
+      "BUKRS": "2000",
+      "LFGJA": "2026",
+      "LFMON": "12",
+      "VMGJA": "2026",
+      "VMMON": "11",
+      "XRUEM": "X"
+    }
+  ]
+}

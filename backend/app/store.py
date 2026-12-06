@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from app.landscape import parse_object_key
-from app.models import Investigation
+from app.models import Investigation, Ticket
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS proposals (
@@ -76,6 +76,16 @@ CREATE TABLE IF NOT EXISTS fix_library (
     rolled_back       INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS fix_library_lookup ON fix_library(category, table_name);
+
+-- Tickets created at runtime (config auditor, email or Slack intake). Shipped tickets
+-- stay files in data/; these get ids from T-8001 up so they never clash.
+CREATE TABLE IF NOT EXISTS runtime_tickets (
+    id         TEXT PRIMARY KEY,
+    source     TEXT NOT NULL,
+    origin     TEXT NOT NULL,
+    ticket     TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 """
 
 
@@ -112,15 +122,68 @@ class Store:
         *,
         ticket_id: str | None = None,
         proposal_id: int | None = None,
+        at: str | None = None,
         **detail: Any,
     ) -> None:
-        """Append one entry to the audit log."""
+        """Append one entry to the audit log (``at`` is only for ``make demo-seed``)."""
         with self._conn() as c:
             c.execute(
                 "INSERT INTO audit_log (at, actor, action, ticket_id, proposal_id, detail) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
-                (now(), actor, action, ticket_id, proposal_id, json.dumps(detail, default=str)),
+                (
+                    at or now(),
+                    actor,
+                    action,
+                    ticket_id,
+                    proposal_id,
+                    json.dumps(detail, default=str),
+                ),
             )
+
+    # ------------------------------------------------------------------ runtime tickets
+
+    FIRST_RUNTIME_TICKET = 8001
+
+    def add_ticket(self, make: Any, source: str, origin: str) -> Ticket:
+        """Store a new ticket; ``make(ticket_id)`` builds it once the id is allocated.
+
+        ``origin`` identifies what it came from (a finding id, a message id), so the same
+        finding or message never makes two tickets: the existing one is returned instead.
+        """
+        with self._conn() as c:
+            row = c.execute(
+                "SELECT ticket FROM runtime_tickets WHERE source = ? AND origin = ?",
+                (source, origin),
+            ).fetchone()
+            if row is not None:
+                return Ticket.model_validate_json(row["ticket"])
+            n = c.execute("SELECT COUNT(*) FROM runtime_tickets").fetchone()[0]
+            ticket: Ticket = make(f"T-{self.FIRST_RUNTIME_TICKET + n}")
+            c.execute(
+                "INSERT INTO runtime_tickets (id, source, origin, ticket, created_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (ticket.id, source, origin, ticket.model_dump_json(), now()),
+            )
+        return ticket
+
+    def ticket_origins(self, source: str) -> dict[str, str]:
+        """origin -> ticket id for the runtime tickets from ``source``."""
+        with self._conn() as c:
+            rows = c.execute(
+                "SELECT origin, id FROM runtime_tickets WHERE source = ?", (source,)
+            ).fetchall()
+        return {r["origin"]: r["id"] for r in rows}
+
+    def runtime_tickets(self) -> list[tuple[Ticket, str]]:
+        with self._conn() as c:
+            rows = c.execute("SELECT ticket, source FROM runtime_tickets ORDER BY id").fetchall()
+        return [(Ticket.model_validate_json(r["ticket"]), r["source"]) for r in rows]
+
+    def all_audit_entries(self) -> list[dict[str, Any]]:
+        """Every audit entry, oldest first (the dashboard reads the whole log)."""
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM audit_log ORDER BY id").fetchall()
+        return [{**dict(r), "detail": json.loads(r["detail"])} for r in rows]
 
     def audit_entries(self, limit: int = 500) -> list[dict[str, Any]]:
         with self._conn() as c:
@@ -287,6 +350,19 @@ class Store:
                     now(),
                 ),
             )
+
+    def fix_library(self) -> list[dict[str, Any]]:
+        """Every recorded fix, rolled-back ones included, oldest first."""
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM fix_library ORDER BY proposal_id").fetchall()
+        return [
+            {
+                **dict(r),
+                "change_set": json.loads(r["change_set"]),
+                "rolled_back": bool(r["rolled_back"]),
+            }
+            for r in rows
+        ]
 
     def similar_fixes(
         self,

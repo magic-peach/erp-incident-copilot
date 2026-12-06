@@ -1,0 +1,67 @@
+{
+  "table": "EDP21",
+  "description": "Inbound partner profiles",
+  "key": [
+    "SNDPRN",
+    "SNDPRT",
+    "MESTYP"
+  ],
+  "rows": [
+    {
+      "SNDPRN": "CUST_200099",
+      "SNDPRT": "KU",
+      "SNDPFC": "SP",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "CUST_200120",
+      "SNDPRT": "KU",
+      "SNDPFC": "SP",
+      "MESTYP": "ORDERS",
+      "EVCODE": "ORDE",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "SNDPFC": "LF",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVL",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_100771",
+      "SNDPRT": "LI",
+      "SNDPFC": "LF",
+      "MESTYP": "INVOIC",
+      "EVCODE": "INVL",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "SNDPFC": "LF",
+      "MESTYP": "DESADV",
+      "EVCODE": "DELS",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "SNDPFC": "",
+      "MESTYP": "REMADV",
+      "EVCODE": "REMA",
+      "INMOD": "1"
+    },
+    {
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "SNDPFC": "",
+      "MESTYP": "BOMMAT",
+      "EVCODE": "BOMM",
+      "INMOD": "1"
+    }
+  ]
+}

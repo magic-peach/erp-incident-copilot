@@ -1,0 +1,261 @@
+{
+  "_note": "Synthetic dependency map for the demo landscape (see data/deps_map.py). Coarse by design: processes use whole tables; rows are linked by the field references below.",
+  "processes": [
+    {
+      "id": "order_to_cash",
+      "name": "Order to cash",
+      "tables": [
+        "T001W",
+        "TVAK",
+        "A305",
+        "KNA1",
+        "KNVV",
+        "MARA",
+        "MARC",
+        "T007A",
+        "NRIV"
+      ],
+      "job_programs": [
+        "ZSD_"
+      ],
+      "message_types": [
+        "ORDERS",
+        "INVOIC",
+        "DESADV"
+      ],
+      "role_prefixes": [
+        "Z_SD_"
+      ]
+    },
+    {
+      "id": "procure_to_pay",
+      "name": "Procure to pay",
+      "tables": [
+        "LFA1",
+        "LFB1",
+        "T001",
+        "T001W",
+        "MARA",
+        "MARC",
+        "NRIV",
+        "T007A"
+      ],
+      "job_programs": [
+        "ZMM_",
+        "ZFI_PAY",
+        "ZFI_INTERFACE"
+      ],
+      "message_types": [
+        "ORDERS",
+        "INVOIC",
+        "ORDRSP"
+      ],
+      "role_prefixes": [
+        "Z_MM_",
+        "Z_FI_AP"
+      ]
+    },
+    {
+      "id": "record_to_report",
+      "name": "Record to report",
+      "tables": [
+        "T001",
+        "T001K",
+        "T030",
+        "T003",
+        "MARV",
+        "NRIV",
+        "CDHDR"
+      ],
+      "job_programs": [
+        "ZFI_",
+        "ZCO_"
+      ],
+      "message_types": [],
+      "role_prefixes": [
+        "Z_FI_",
+        "Z_CO_"
+      ]
+    },
+    {
+      "id": "plan_to_produce",
+      "name": "Plan to produce",
+      "tables": [
+        "MARA",
+        "MARC",
+        "T001W",
+        "T001K"
+      ],
+      "job_programs": [
+        "ZPP_",
+        "ZMM_MRP"
+      ],
+      "message_types": [],
+      "role_prefixes": [
+        "Z_PP_"
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory and warehouse",
+      "tables": [
+        "T001W",
+        "T001K",
+        "T030",
+        "MARC",
+        "MARV"
+      ],
+      "job_programs": [
+        "ZWM_",
+        "ZMM_STOCK",
+        "ZQM_"
+      ],
+      "message_types": [
+        "DESADV",
+        "WMMBXY"
+      ],
+      "role_prefixes": [
+        "Z_WM_",
+        "Z_QM_"
+      ]
+    },
+    {
+      "id": "edi_integration",
+      "name": "EDI integration",
+      "tables": [
+        "EDPP1",
+        "EDP21",
+        "EDIMSG",
+        "EDIDC",
+        "EDIDS"
+      ],
+      "job_programs": [],
+      "message_types": [
+        "ORDERS",
+        "INVOIC",
+        "DESADV",
+        "ORDRSP",
+        "WMMBXY"
+      ],
+      "role_prefixes": []
+    },
+    {
+      "id": "payroll",
+      "name": "Payroll",
+      "tables": [
+        "T001"
+      ],
+      "job_programs": [
+        "ZHR_"
+      ],
+      "message_types": [],
+      "role_prefixes": [
+        "Z_HR_"
+      ]
+    },
+    {
+      "id": "access_management",
+      "name": "Access management",
+      "tables": [
+        "USR02",
+        "AGR_USERS",
+        "AGR_1251"
+      ],
+      "job_programs": [],
+      "message_types": [],
+      "role_prefixes": []
+    }
+  ],
+  "references": [
+    {
+      "from_table": "MARC",
+      "from_field": "WERKS",
+      "to_table": "T001W",
+      "to_field": "WERKS"
+    },
+    {
+      "from_table": "MARC",
+      "from_field": "MATNR",
+      "to_table": "MARA",
+      "to_field": "MATNR"
+    },
+    {
+      "from_table": "T001W",
+      "from_field": "BWKEY",
+      "to_table": "T001K",
+      "to_field": "BWKEY"
+    },
+    {
+      "from_table": "T001K",
+      "from_field": "BUKRS",
+      "to_table": "T001",
+      "to_field": "BUKRS"
+    },
+    {
+      "from_table": "LFB1",
+      "from_field": "LIFNR",
+      "to_table": "LFA1",
+      "to_field": "LIFNR"
+    },
+    {
+      "from_table": "LFB1",
+      "from_field": "BUKRS",
+      "to_table": "T001",
+      "to_field": "BUKRS"
+    },
+    {
+      "from_table": "KNVV",
+      "from_field": "KUNNR",
+      "to_table": "KNA1",
+      "to_field": "KUNNR"
+    },
+    {
+      "from_table": "A305",
+      "from_field": "KUNNR",
+      "to_table": "KNA1",
+      "to_field": "KUNNR"
+    },
+    {
+      "from_table": "A305",
+      "from_field": "MATNR",
+      "to_table": "MARA",
+      "to_field": "MATNR"
+    },
+    {
+      "from_table": "EDP21",
+      "from_field": "SNDPRN",
+      "to_table": "EDPP1",
+      "to_field": "PARNUM"
+    },
+    {
+      "from_table": "EDP21",
+      "from_field": "MESTYP",
+      "to_table": "EDIMSG",
+      "to_field": "MESTYP"
+    },
+    {
+      "from_table": "EDIDC",
+      "from_field": "SNDPRN",
+      "to_table": "EDPP1",
+      "to_field": "PARNUM"
+    },
+    {
+      "from_table": "AGR_USERS",
+      "from_field": "AGR_NAME",
+      "to_table": "AGR_1251",
+      "to_field": "AGR_NAME"
+    },
+    {
+      "from_table": "AGR_USERS",
+      "from_field": "UNAME",
+      "to_table": "USR02",
+      "to_field": "BNAME"
+    },
+    {
+      "from_table": "TBTCP",
+      "from_field": "AUTHCKNAM",
+      "to_table": "USR02",
+      "to_field": "BNAME"
+    }
+  ]
+}

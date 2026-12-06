@@ -1,0 +1,189 @@
+{
+  "table": "EDIDC",
+  "description": "IDoc control records",
+  "key": [
+    "DOCNUM"
+  ],
+  "rows": [
+    {
+      "DOCNUM": "0000000000004702",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200099",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004709",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200120",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004711",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200017",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004712",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200017",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004715",
+      "MESTYP": "ORDERS",
+      "IDOCTYP": "ORDERS05",
+      "SNDPRN": "CUST_200017",
+      "SNDPRT": "KU",
+      "DIRECT": "2",
+      "CREDAT": "20261126",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004730",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100771",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004733",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004739",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261127",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004650",
+      "MESTYP": "INVOIC",
+      "IDOCTYP": "INVOIC02",
+      "SNDPRN": "VEND_100234",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261121",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004750",
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY07",
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261130",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004752",
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY07",
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261130",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004690",
+      "MESTYP": "DESADV",
+      "IDOCTYP": "DELVRY03",
+      "SNDPRN": "VEND_100388",
+      "SNDPRT": "LI",
+      "DIRECT": "2",
+      "CREDAT": "20261125",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004761",
+      "MESTYP": "MATMAS",
+      "IDOCTYP": "MATMAS05",
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004762",
+      "MESTYP": "MATMAS",
+      "IDOCTYP": "MATMAS05",
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004763",
+      "MESTYP": "BOMMAT",
+      "IDOCTYP": "BOMMAT04",
+      "SNDPRN": "PLMCLNT100",
+      "SNDPRT": "LS",
+      "DIRECT": "2",
+      "CREDAT": "20261201",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004640",
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "DIRECT": "2",
+      "CREDAT": "20261119",
+      "STATUS": "53"
+    },
+    {
+      "DOCNUM": "0000000000004671",
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "DIRECT": "2",
+      "CREDAT": "20261121",
+      "STATUS": "51"
+    },
+    {
+      "DOCNUM": "0000000000004699",
+      "MESTYP": "REMADV",
+      "IDOCTYP": "PEXR2002",
+      "SNDPRN": "BANK_NB01",
+      "SNDPRT": "B",
+      "DIRECT": "2",
+      "CREDAT": "20261124",
+      "STATUS": "51"
+    }
+  ]
+}

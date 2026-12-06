@@ -1,0 +1,273 @@
+{
+  "table": "PLAN_RUNLOG",
+  "description": "Planning run log (PLAN, read-only)",
+  "key": [
+    "RUNID"
+  ],
+  "rows": [
+    {
+      "RUNID": "R70001",
+      "RUNDATE": "20261121",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 58 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70002",
+      "RUNDATE": "20261121",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 24 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70003",
+      "RUNDATE": "20261122",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 44 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70004",
+      "RUNDATE": "20261122",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 35 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70005",
+      "RUNDATE": "20261123",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 40 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70006",
+      "RUNDATE": "20261123",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 60 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70007",
+      "RUNDATE": "20261124",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 39 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70008",
+      "RUNDATE": "20261124",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 45 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70009",
+      "RUNDATE": "20261125",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 42 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70010",
+      "RUNDATE": "20261125",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 53 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70011",
+      "RUNDATE": "20261126",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 52 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70012",
+      "RUNDATE": "20261126",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 52 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70013",
+      "RUNDATE": "20261127",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 53 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70014",
+      "RUNDATE": "20261127",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 24 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70015",
+      "RUNDATE": "20261128",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 47 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70016",
+      "RUNDATE": "20261128",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 26 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70017",
+      "RUNDATE": "20261129",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 29 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70018",
+      "RUNDATE": "20261129",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 56 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70019",
+      "RUNDATE": "20261130",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 26 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70020",
+      "RUNDATE": "20261130",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 42 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70021",
+      "RUNDATE": "20261201",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 58 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70022",
+      "RUNDATE": "20261201",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 28 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70023",
+      "RUNDATE": "20261202",
+      "PAREA": "PA-FG",
+      "TEXT": "Run finished: 44 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70024",
+      "RUNDATE": "20261202",
+      "PAREA": "PA-RAW",
+      "TEXT": "Run finished: 59 planned orders published to S4-PRD (horizon 90 days, 3 locations)."
+    },
+    {
+      "RUNID": "R70025",
+      "RUNDATE": "20261123",
+      "PAREA": "PA-IM1",
+      "TEXT": "Run finished: 29 planned orders published to S4-PRD plant 1200 (horizon 120 days, 1 location)."
+    },
+    {
+      "RUNID": "R70026",
+      "RUNDATE": "20261125",
+      "PAREA": "PA-IM1",
+      "TEXT": "Run finished: 0 planned orders published to S4-PRD (horizon 0 days, 1 location)."
+    },
+    {
+      "RUNID": "R70027",
+      "RUNDATE": "20261201",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-3200: 23 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70028",
+      "RUNDATE": "20261202",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-3200: 15 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70029",
+      "RUNDATE": "20261129",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-2100: 25 planned orders published to S4-PRD plant 1200."
+    },
+    {
+      "RUNID": "R70030",
+      "RUNDATE": "20261130",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-2100: 23 planned orders published to S4-PRD plant 1200."
+    },
+    {
+      "RUNID": "R70031",
+      "RUNDATE": "20261130",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-3400: 25 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70032",
+      "RUNDATE": "20261201",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-3400: 23 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70033",
+      "RUNDATE": "20261128",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-3500: 11 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70034",
+      "RUNDATE": "20261129",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-3500: 7 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70035",
+      "RUNDATE": "20261127",
+      "PAREA": "PA-SP2",
+      "TEXT": "Run finished: 32 planned orders published to S4-PRD plant 1000 (horizon 120 days, 1 location)."
+    },
+    {
+      "RUNID": "R70036",
+      "RUNDATE": "20261201",
+      "PAREA": "PA-SP2",
+      "TEXT": "Run finished: 0 planned orders published to S4-PRD (horizon 0 days, 1 location)."
+    },
+    {
+      "RUNID": "R70037",
+      "RUNDATE": "20261126",
+      "PAREA": "PA-SP5",
+      "TEXT": "Run finished: 18 planned orders published to S4-PRD plant 1100 (horizon 120 days, 1 location)."
+    },
+    {
+      "RUNID": "R70038",
+      "RUNDATE": "20261129",
+      "PAREA": "PA-SP5",
+      "TEXT": "Run finished: 0 planned orders published to S4-PRD (horizon 0 days, 1 location)."
+    },
+    {
+      "RUNID": "R70039",
+      "RUNDATE": "20261129",
+      "PAREA": "PA-CO8",
+      "TEXT": "Run finished: 29 planned orders published to S4-PRD plant 1200 (horizon 90 days, 1 location)."
+    },
+    {
+      "RUNID": "R70040",
+      "RUNDATE": "20261201",
+      "PAREA": "PA-CO8",
+      "TEXT": "Run finished: 0 planned orders published to S4-PRD (horizon 0 days, 1 location)."
+    },
+    {
+      "RUNID": "R70041",
+      "RUNDATE": "20261126",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-1600: 15 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70042",
+      "RUNDATE": "20261127",
+      "PAREA": "PA-FG",
+      "TEXT": "Location L-1600: 11 planned orders published to S4-PRD plant 1100."
+    },
+    {
+      "RUNID": "R70043",
+      "RUNDATE": "20261127",
+      "PAREA": "PA-EX1",
+      "TEXT": "Run finished: 14 planned orders published to S4-PRD plant 1200 (horizon 120 days, 1 location)."
+    },
+    {
+      "RUNID": "R70044",
+      "RUNDATE": "20261130",
+      "PAREA": "PA-EX1",
+      "TEXT": "Run finished: 0 planned orders published to S4-PRD (horizon 0 days, 1 location)."
+    }
+  ]
+}

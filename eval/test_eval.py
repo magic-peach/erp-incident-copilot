@@ -302,3 +302,88 @@ def test_index_lists_ablation_comparisons(tmp_path: Path) -> None:
     assert "## Ablation comparisons" in index
     assert "(ablation-20261206T000000Z-mock-dev.md)" in index
     assert "## Runs without a report" in index and "crashed after 25 of 60" in index
+
+
+def test_memory_replay_starts_empty_each_run_and_refuses_test(tmp_path: Path) -> None:
+    import os
+    import subprocess
+
+    env = {
+        **os.environ,
+        "EVAL_REPORTS_DIR": str(tmp_path),
+        "LLM_PROVIDER": "mock",
+        "MEMORY": "on",
+    }
+    ids = split_ids("dev")[:12]  # the first similar past fix appears at the ninth ticket
+    cmd = [sys.executable, str(EVAL / "replay.py"), "--split", "dev", "--runs", "2"]
+    done = subprocess.run([*cmd, "--tickets", *ids], env=env, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    (scores_file,) = tmp_path.glob("*.scores.json")
+    scores = json.loads(scores_file.read_text())["scores"]
+    for run in (1, 2):
+        mine = [s for s in scores if s["run"] == run]
+        assert mine[0]["memory_shown"] == 0  # nothing carried over from the previous run
+        assert any(s["memory_shown"] for s in mine)
+    (report,) = [p for p in tmp_path.glob("*.md") if p.name != "INDEX.md"]
+    assert "## Memory: past fixes" in report.read_text()
+    test = subprocess.run(
+        [sys.executable, str(EVAL / "replay.py"), "--split", "test"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert test.returncode != 0 and "dev split only" in test.stderr
+
+
+def test_auditor_eval_on_the_dev_variant() -> None:
+    from auditor_eval import evaluate
+
+    r = evaluate("dev")
+    assert r["planted"] >= 8 and r["decoys"] >= 10
+    assert r["recall"] == 1.0 and r["precision"] == 1.0 and not r["decoys_reported"]
+
+
+def test_cross_labels_name_both_systems_and_fixes_stay_in_one() -> None:
+    from app.fixes.planner import system_problems
+    from app.models import ProposedFix
+
+    labels = json.loads((REPO / "data" / "gen-phase4" / "ground_truth.json").read_text())
+    truth = {t: gt for t, gt in labels["tickets"].items() if "root_system" in gt}
+    assert len(truth) == 24
+    roots = {gt["root_system"] for gt in truth.values()}
+    assert roots == {"PLAN", "WMS", "S4-PRD"}
+    assert any(gt["root_system"] != gt["symptom_system"] for gt in truth.values())
+    for gt in truth.values():
+        fix = ProposedFix.model_validate(
+            {
+                "type": gt["expected_fix_type"],
+                "description": "-",
+                "change_set": gt["expected_change_set"],
+            }
+        )
+        assert system_problems(gt["root_cause_object"], fix.change_set) == []
+
+
+def test_risk_dev_fixes_are_high_risk_and_need_the_typed_phrase() -> None:
+    from app.deps import DependencyMap, Rules, blast_radius
+    from app.landscape import Landscape
+    from app.models import ProposedFix
+
+    land = REPO / "data" / "gen-phase4" / "landscape"
+    truth = json.loads((REPO / "data" / "gen-phase4" / "ground_truth.json").read_text())["tickets"]
+    risk = split_ids("risk_dev")
+    assert len(risk) >= 3
+    for tid in risk:
+        gt = truth[tid]
+        assert gt["high_risk"] and "root_system" not in gt
+        fix = ProposedFix.model_validate(
+            {
+                "type": gt["expected_fix_type"],
+                "description": "-",
+                "change_set": gt["expected_change_set"],
+            }
+        )
+        br = blast_radius(
+            fix.change_set, Landscape(land), DependencyMap.load(land), Rules.load(), ticket_id=tid
+        )
+        assert br.level == "high" and br.confirmation == f"APPROVE {tid}"

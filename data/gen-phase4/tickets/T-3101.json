@@ -1,0 +1,9 @@
+{
+  "id": "T-3101",
+  "title": "Cannot create sales orders for sales org 2000",
+  "description": "Our desk now also takes orders for sales org 2000, but VA01 says I am not authorized.",
+  "reported_by": "NSEN86",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-29T10:56:00+05:30"
+}

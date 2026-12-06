@@ -1,0 +1,25 @@
+# Risk rules for the blast radius shown before approval (BLAST_RADIUS=on).
+# backend/app/deps.py applies them to every proposed change set. They are simple on
+# purpose: each rule that fires is shown with its reason, and the highest level wins.
+# The thresholds are assumptions for the synthetic landscape, not measured values.
+
+[high]
+# Changing an existing row of a table that more than this many processes use.
+update_table_processes = 3
+# Adding an authorization to a role assigned to more than this many users.
+role_users = 20
+# More than this many jobs read the changed rows (their variants or step user name them).
+jobs = 5
+# More than this many other rows point at the changed rows.
+dependent_rows = 25
+
+[medium]
+# Any change (insert or update) to a table that more than this many processes use.
+table_processes = 1
+# Adding an authorization to a role assigned to more than this many users.
+role_users = 5
+# At least this many jobs or interfaces read the changed rows.
+jobs = 1
+interfaces = 1
+# More than this many other rows point at the changed rows.
+dependent_rows = 5

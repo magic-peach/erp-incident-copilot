@@ -1,0 +1,40 @@
+{
+  "table": "T007A",
+  "description": "Tax codes",
+  "key": [
+    "KALSM",
+    "MWSKZ"
+  ],
+  "rows": [
+    {
+      "KALSM": "TAXINN",
+      "MWSKZ": "G0",
+      "TEXT1": "GST 0%"
+    },
+    {
+      "KALSM": "TAXINN",
+      "MWSKZ": "G1",
+      "TEXT1": "GST 5%"
+    },
+    {
+      "KALSM": "TAXINN",
+      "MWSKZ": "G3",
+      "TEXT1": "GST 12%"
+    },
+    {
+      "KALSM": "TAXINN",
+      "MWSKZ": "G7",
+      "TEXT1": "GST 28%"
+    },
+    {
+      "KALSM": "TAXD",
+      "MWSKZ": "V1",
+      "TEXT1": "Input tax 19%"
+    },
+    {
+      "KALSM": "TAXD",
+      "MWSKZ": "A1",
+      "TEXT1": "Output tax 19%"
+    }
+  ]
+}

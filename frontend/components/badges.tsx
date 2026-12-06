@@ -1,4 +1,4 @@
-import type { Category, ProposalStatus } from "@/lib/api";
+import type { Category, ProposalStatus, RiskLevel, TicketSource } from "@/lib/api";
 
 const base = "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset";
 
@@ -69,4 +69,33 @@ export function ConfidenceBadge({ value }: { value: number }) {
         ? "bg-amber-50 text-amber-800 ring-amber-200"
         : "bg-red-50 text-red-700 ring-red-200";
   return <span className={`${base} ${style} tabular-nums`}>{pct}%</span>;
+}
+
+const riskStyle: Record<RiskLevel, string> = {
+  low: "bg-emerald-50 text-emerald-800 ring-emerald-200",
+  medium: "bg-amber-50 text-amber-800 ring-amber-200",
+  high: "bg-red-50 text-red-700 ring-red-200",
+};
+
+// Risk always shows its word, never color alone.
+export function RiskBadge({ level, prefix = "" }: { level: RiskLevel; prefix?: string }) {
+  return (
+    <span className={`${base} ${riskStyle[level]}`}>
+      {level === "high" ? "▲ " : ""}
+      {prefix}
+      {level}
+    </span>
+  );
+}
+
+const sourceLabel: Record<TicketSource, string> = {
+  console: "Console",
+  auditor: "Config audit",
+  email: "Email",
+  slack: "Slack",
+};
+
+export function SourceBadge({ source }: { source?: TicketSource }) {
+  if (!source || source === "console") return null;
+  return <span className={`${base} bg-white text-slate-600 ring-slate-300`}>via {sourceLabel[source]}</span>;
 }

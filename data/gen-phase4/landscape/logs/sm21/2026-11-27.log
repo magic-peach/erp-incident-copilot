@@ -1,0 +1,22 @@
+00:51:46 Work process 12 restarted after timeout (dialog step > 600s)
+03:14:30 Database: connection pool size 40/60
+04:30:39 Work process 12 restarted after timeout (dialog step > 600s)
+04:33:32 Transaction Canceled 00 058 ( SE16N authority check )
+04:35:35 Logon successful (type=A, method=password) user AFERNANDES
+04:37:57 Gateway: connection from 10.4.2.17 accepted
+05:27:50 RFC destination PLM_HTTP: connection ok (230ms)
+05:38:00 Logon successful (type=A, method=password) user LWONG
+06:01:16 Database: connection pool size 40/60
+06:10:02 Transport DEVK900812 imported into S4-PRD (TMS_ADMIN)
+06:30:39 Transaction Canceled 00 058 ( SE16N authority check )
+12:50:45 Database: connection pool size 40/60
+13:52:58 Logon successful (type=A, method=password) user ANAIR
+16:15:48 RFC destination PLM_HTTP: connection ok (230ms)
+17:26:53 Logon successful (type=A, method=password) user AFERNANDES
+19:52:38 Gateway: connection from 10.4.2.17 accepted
+20:22:51 Work process 12 restarted after timeout (dialog step > 600s)
+23:10:10 Logon successful (type=A, method=password) user AFERNANDES
+23:22:23 Work process 12 restarted after timeout (dialog step > 600s)
+23:22:57 Gateway: connection from 10.4.2.17 accepted
+23:25:29 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
+23:59:08 Background job SAP_COLLECTOR_FOR_PERFMONITOR started
