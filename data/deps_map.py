@@ -86,7 +86,8 @@ PROCESSES: list[dict[str, Any]] = [
 ]
 
 # ``from_table.from_field`` holds a value of ``to_table.to_field``: a row of ``to_table``
-# has dependents wherever its value appears there.
+# has dependents wherever its value appears there. ``to_field`` must be a key field of
+# ``to_table``, so a reference names one row (validated below).
 REFERENCES: list[dict[str, str]] = [
     {"from_table": "MARC", "from_field": "WERKS", "to_table": "T001W", "to_field": "WERKS"},
     {"from_table": "MARC", "from_field": "MATNR", "to_table": "MARA", "to_field": "MATNR"},
@@ -108,8 +109,6 @@ REFERENCES: list[dict[str, str]] = [
     },
     {"from_table": "AGR_USERS", "from_field": "UNAME", "to_table": "USR02", "to_field": "BNAME"},
     {"from_table": "TBTCP", "from_field": "AUTHCKNAM", "to_table": "USR02", "to_field": "BNAME"},
-    {"from_table": "T030", "from_field": "BWMOD", "to_table": "T001K", "to_field": "BWMOD"},
-    {"from_table": "T030", "from_field": "KTOPL", "to_table": "T001", "to_field": "KTOPL"},
 ]
 
 # The connected systems of the cross-system landscape (data/gen-cross).
@@ -153,12 +152,12 @@ def dependency_map(
     }
 
 
-def _tables(landscape: Path) -> dict[str, list[dict[str, Any]]]:
-    out: dict[str, list[dict[str, Any]]] = {}
+def _tables(landscape: Path) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
     for path in sorted(landscape.glob("*/*.json")):
         raw = json.loads(path.read_text())
         if isinstance(raw, dict) and "rows" in raw and "table" in raw:
-            out[raw["table"]] = raw["rows"]
+            out[raw["table"]] = raw
     return out
 
 
@@ -166,7 +165,8 @@ def validate_deps(landscape: Path, deps: dict[str, Any]) -> list[str]:
     """Problems with ``deps`` against the tables in ``landscape``; empty if consistent.
 
     Every process names at least one table, every table exists, every reference names
-    existing tables and a field some row actually has, and process ids are unique.
+    existing tables and a field some row actually has, points at a key field, and
+    process ids are unique.
     """
     tables = _tables(landscape)
     problems: list[str] = []
@@ -184,8 +184,14 @@ def validate_deps(landscape: Path, deps: dict[str, Any]) -> list[str]:
             t, f = r[f"{side}_table"], r[f"{side}_field"]
             if t not in tables:
                 problems.append(f"reference names unknown table {t}")
-            elif tables[t] and not any(f in row for row in tables[t]):
+            elif tables[t]["rows"] and not any(f in row for row in tables[t]["rows"]):
                 problems.append(f"reference names field {t}.{f}, which no row has")
+        to = tables.get(r["to_table"])
+        if to is not None and r["to_field"] not in to["key"]:
+            problems.append(
+                f"reference target {r['to_table']}.{r['to_field']} is not a key field, so it "
+                "names no single row"
+            )
     return problems
 
 

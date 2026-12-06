@@ -43,7 +43,11 @@ def test_validation_catches_unknown_tables_and_fields() -> None:
             }
         ],
     )
+    bad["references"].append(
+        {"from_table": "T030", "from_field": "BWMOD", "to_table": "T001K", "to_field": "BWMOD"}
+    )
     problems = validate_deps(SOURCE_LANDSCAPE, bad)
+    assert any("T001K.BWMOD is not a key field" in p for p in problems)
     assert any("unknown table NOPE" in p for p in problems)
     assert any("MARC.NOFIELD" in p for p in problems)
 
@@ -57,7 +61,7 @@ def test_insert_into_a_shared_table_is_medium_and_names_what_will_resolve() -> N
     assert br.level == "medium"
     assert {"record_to_report", "plan_to_produce", "inventory"} <= {p["id"] for p in br.processes}
     # Plant 1100 already points at valuation area 1100: the insert makes it resolve.
-    assert "T001W/WERKS=1100" in br.dependent_rows
+    assert br.dependent_rows == ["T001W/WERKS=1100"]
     assert br.confirmation is None
 
 

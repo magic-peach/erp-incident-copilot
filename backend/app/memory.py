@@ -29,6 +29,70 @@ TOOL = "similar_fixes"
 _TOKEN = re.compile(r"[a-z0-9]+")
 _BRACKETS = re.compile(r"\s*\[[^\[\]]*\]")
 K1, B = 1.5, 0.75
+# Words that say nothing about a ticket: without this, two unrelated tickets that both
+# contain "the" or "in" match whenever the library is small.
+STOPWORDS = frozenset(
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "but",
+        "by",
+        "can",
+        "cannot",
+        "could",
+        "did",
+        "do",
+        "does",
+        "for",
+        "from",
+        "has",
+        "have",
+        "i",
+        "in",
+        "is",
+        "it",
+        "its",
+        "my",
+        "no",
+        "not",
+        "of",
+        "on",
+        "or",
+        "our",
+        "since",
+        "so",
+        "that",
+        "the",
+        "their",
+        "there",
+        "this",
+        "to",
+        "was",
+        "we",
+        "were",
+        "what",
+        "when",
+        "with",
+        "without",
+        "won",
+        "t",
+        "s",
+        "again",
+        "any",
+        "all",
+        "also",
+        "been",
+        "some",
+        "still",
+        "today",
+        "yesterday",
+    ]
+)
 
 
 def fix_id(number: int) -> str:
@@ -40,7 +104,7 @@ def is_memory(evidence_id: str) -> bool:
 
 
 def tokens(text: str) -> list[str]:
-    return _TOKEN.findall(text.lower())
+    return [t for t in _TOKEN.findall(text.lower()) if len(t) > 1 and t not in STOPWORDS]
 
 
 @dataclass(frozen=True)

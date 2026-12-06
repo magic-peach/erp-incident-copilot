@@ -43,6 +43,9 @@ def test_bm25_ranks_by_overlap_and_skips_the_same_ticket() -> None:
     # Entry 2 only shares the object and summary words, so it ranks below entry 1.
     assert [e.number for e, _ in hits] == [1, 2] and hits[0][1] > 2 * hits[1][1]
     assert mem.search("completely unrelated words") == []
+    # Sharing only words like "the" and "in" is no similarity.
+    lone = FixMemory([_entry(9, "T-9", "Month-end close batch did not run in the night")])
+    assert lone.search("Goods receipt failing in the new plant") == []
     rec = _entry(3, "T-3", "x", rolled_back=True).record()
     assert rec.id == "memory:FIX-0003" and "ROLLED BACK" in rec.text
     assert "[config:" not in rec.text  # citations of the old ticket are not shown

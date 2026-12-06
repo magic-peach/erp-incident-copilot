@@ -291,18 +291,6 @@
       "to_field": "BNAME"
     },
     {
-      "from_table": "T030",
-      "from_field": "BWMOD",
-      "to_table": "T001K",
-      "to_field": "BWMOD"
-    },
-    {
-      "from_table": "T030",
-      "from_field": "KTOPL",
-      "to_table": "T001",
-      "to_field": "KTOPL"
-    },
-    {
       "from_table": "WMS_WHSE",
       "from_field": "WERKS",
       "to_table": "T001W",

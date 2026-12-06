@@ -256,18 +256,6 @@
       "from_field": "AUTHCKNAM",
       "to_table": "USR02",
       "to_field": "BNAME"
-    },
-    {
-      "from_table": "T030",
-      "from_field": "BWMOD",
-      "to_table": "T001K",
-      "to_field": "BWMOD"
-    },
-    {
-      "from_table": "T030",
-      "from_field": "KTOPL",
-      "to_table": "T001",
-      "to_field": "KTOPL"
     }
   ]
 }
