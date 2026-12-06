@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+import httpx
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 
+from app import intake
 from app.agent.investigator import Investigator, agent_limits
 from app.agent.providers import Provider, ProviderError, make_provider
 from app.agent.tools import ToolBox
@@ -54,14 +57,15 @@ def create_app(
     for t, source in store.runtime_tickets():
         tickets[t.id], sources[t.id] = t, source
 
-    def add_ticket(make: Any, source: str, origin: str, **detail: Any) -> Ticket:
-        """Create (or find) a runtime ticket and log where it came from."""
+    def add_ticket(make: Any, source: str, origin: str, **detail: Any) -> tuple[Ticket, bool]:
+        """Create (or find) a runtime ticket and log where it came from. True if new."""
         known = len(tickets)
         t = store.add_ticket(make, source, origin)
         tickets[t.id], sources[t.id] = t, source
-        if len(tickets) > known:
+        created = len(tickets) > known
+        if created:
             store.audit("system", "ticket.created", ticket_id=t.id, source=source, **detail)
-        return t
+        return t, created
 
     tools = ToolBox(settings.landscape_runtime, hints=settings.features.tool_hints)
     applier = Applier(settings.landscape_runtime, protected_root=settings.landscape_source)
@@ -366,8 +370,83 @@ def create_app(
                 created_at=datetime.now(UTC).isoformat(timespec="seconds"),
             )
 
-        t = add_ticket(make, "auditor", f.id, finding=f.id, rule=f.rule)
+        t, _ = add_ticket(make, "auditor", f.id, finding=f.id, rule=f.rule)
         return {**t.model_dump(), "source": "auditor"}
+
+    # ------------------------------------------------------------------ intake
+
+    def intake_on() -> None:
+        if not settings.intake:
+            raise HTTPException(404, "intake is off (INTAKE=on enables it)")
+
+    def take_email(raw: bytes) -> dict[str, Any]:
+        msg = intake.parse_email(raw)
+        t, created = add_ticket(
+            lambda tid: intake.ticket_from(msg, tid), "email", msg.origin, sender=msg.sender
+        )
+        reply = None
+        if created:
+            store.audit("system", "intake.email", ticket_id=t.id, message_id=msg.origin)
+            reply = intake.send_email(settings, intake.reply_email(settings, msg, t))
+        return {"ticket": t.model_dump(), "created": created, "reply": reply}
+
+    @app.post("/intake/email")
+    async def intake_email(request: Request) -> dict[str, Any]:
+        """One raw RFC 822 message (e.g. curl --data-binary @mail.eml) becomes a ticket."""
+        intake_on()
+        raw = await request.body()
+        if not raw.strip():
+            raise HTTPException(422, "empty message")
+        return take_email(raw)
+
+    @app.post("/intake/email/poll")
+    def intake_poll() -> list[dict[str, Any]]:
+        """Read the inbox folder and/or the local SMTP catcher; one ticket per new message."""
+        intake_on()
+        raw: list[tuple[str, bytes]] = []
+        if settings.intake_inbox is not None:
+            raw += intake.inbox_files(settings.intake_inbox, set())
+        if settings.mailpit_api:
+            try:
+                raw += intake.mailpit_messages(settings.mailpit_api, set())
+            except httpx.HTTPError as exc:
+                raise HTTPException(503, f"mail catcher unavailable: {exc}") from exc
+        return [r for _, data in raw if (r := take_email(data))["created"]]
+
+    @app.post("/intake/slack/events")
+    async def intake_slack(request: Request) -> dict[str, Any]:
+        """Slack Events API: signed requests only; an app mention becomes a ticket."""
+        intake_on()
+        body = await request.body()
+        ok = intake.verify_slack(
+            intake.slack_secret(),
+            request.headers.get("X-Slack-Request-Timestamp", ""),
+            body,
+            request.headers.get("X-Slack-Signature", ""),
+        )
+        if not ok:
+            raise HTTPException(401, "bad or missing Slack signature")
+        payload = json.loads(body or b"{}")
+        if payload.get("type") == "url_verification":
+            return {"challenge": payload.get("challenge", "")}
+        msg = intake.parse_slack_event(payload)
+        if msg is None:
+            return {"ok": True, "ignored": True}
+        t, created = add_ticket(
+            lambda tid: intake.ticket_from(msg, tid), "slack", msg.origin, sender=msg.sender
+        )
+        blocks = intake.slack_blocks(settings, t)
+        posted = None
+        if created:
+            store.audit("system", "intake.slack", ticket_id=t.id, event_id=msg.origin)
+            posted = intake.post_slack(msg, blocks, f"Logged {t.id}: {t.title}")
+        return {
+            "ok": True,
+            "ticket": t.model_dump(),
+            "created": created,
+            "blocks": blocks,
+            "posted": posted,
+        }
 
     @app.get("/outcomes")
     def outcomes() -> dict[str, Any]:
