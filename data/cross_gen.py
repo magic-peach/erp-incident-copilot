@@ -1,7 +1,8 @@
 """Cross-system tickets: a symptom in one system, the cause in another.
 
-Called by ``generate.py``; writes ``data/gen-cross/`` (tickets, landscape, labels) and
-the ``cross_dev``/``cross_test`` lists in ``data/splits.json``. It has its own seed, so
+Called by ``generate.py``; writes ``data/gen-phase4/`` (tickets, landscape, labels) and
+the ``cross_dev``/``cross_test`` lists in ``data/splits.json``, plus the high-risk
+``risk_dev`` tickets from ``risk_gen.py`` in the same landscape. It has its own seed, so
 the dev and test sets in ``data/gen/`` are unchanged.
 
 The landscape is a copy of the legacy one (S4-PRD) plus two connected systems:
@@ -126,6 +127,7 @@ class Cross:
                 "rows": [],
             }
             self.folders[name] = meta["folder"]
+        self.su53: dict[str, Any] = json.loads((legacy / "auth" / "su53.json").read_text())
         self.counters: dict[str, int] = {}
         self.used: set[str] = set()
         self._background()
@@ -173,6 +175,74 @@ class Cross:
             {"RUNID": f"R{n}", "RUNDATE": when.strftime("%Y%m%d"), "PAREA": parea, "TEXT": text},
         )
         return f"plan:PLAN_RUNLOG/RUNID=R{n}"
+
+    def cdhdr(
+        self,
+        when: datetime,
+        user: str,
+        tcode: str,
+        table: str,
+        key: str,
+        fname: str,
+        old: str,
+        new: str,
+    ) -> str:
+        nr = f"{self.next('changenr', 790001):010d}"
+        self.add(
+            "CDHDR",
+            {
+                "CHANGENR": nr,
+                "UDATE": when.strftime("%Y%m%d"),
+                "UTIME": when.strftime("%H:%M:%S"),
+                "USERNAME": user,
+                "TCODE": tcode,
+                "TABNAME": table,
+                "TABKEY": key,
+                "CHNGIND": "U",
+                "FNAME": fname,
+                "VALUE_OLD": old,
+                "VALUE_NEW": new,
+                "NOTE": "",
+            },
+        )
+        return f"config:CDHDR/CHANGENR={nr}"
+
+    def su53_entry(
+        self, user: str, when: datetime, tcode: str, obj: str, checked: dict[str, str]
+    ) -> str:
+        ts = when.strftime("%Y-%m-%dT%H:%M:%S")
+        self.su53["entries"].append(
+            {
+                "user": user,
+                "timestamp": ts,
+                "tcode": tcode,
+                "object": obj,
+                "checked": checked,
+                "rc": 4,
+            }
+        )
+        return f"auth:SU53/{user}/{ts}"
+
+    def user(self, kind: str = "A", cls: str = "BUSINESS") -> str:
+        name = self.fresh(
+            lambda: (
+                f"{self.rng.choice('ABDGHKMNPRSTV')}{self.rng.choice(['SETH', 'KHAN', 'DUTTA', 'BHAT', 'SEN', 'RANA', 'JAIN', 'LAL'])}{self.rng.randint(1, 99)}"
+                if kind == "A"
+                else f"BATCH_X{self.rng.randint(10, 99)}"
+            )
+        )
+        self.add(
+            "USR02",
+            {
+                "BNAME": name,
+                "USTYP": kind,
+                "UFLAG": "0",
+                "GLTGV": "20200101",
+                "GLTGB": "99991231",
+                "CLASS": cls,
+            },
+        )
+        return name
 
     def plant(self) -> str:
         werks = self.fresh(lambda: str(self.rng.randint(13, 39) * 100))
@@ -264,6 +334,7 @@ class Cross:
             path = land / self.folders[name] / f"{name}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n")
+        (land / "auth" / "su53.json").write_text(json.dumps(self.su53, indent=2) + "\n")
 
 
 def _when(rng: random.Random) -> datetime:
@@ -684,16 +755,40 @@ def validate(root: Path, cases: dict[str, XCase]) -> list[str]:
     return problems
 
 
-def generate(legacy: Path, out: Path) -> dict[str, list[str]]:
-    """Write ``out`` (tickets, landscape, labels); returns the split lists."""
+def _check_high_risk(root: Path, risk: dict[str, XCase]) -> list[str]:
+    """Each risk_dev ticket's labelled fix must be high risk under the documented rules."""
+    from app.deps import DependencyMap, Rules, blast_radius
+    from app.landscape import Landscape
+    from app.models import ProposedFix
+
+    land = root / "landscape"
+    problems = []
+    for tid, case in risk.items():
+        fix = ProposedFix.model_validate(
+            {"type": case.fix_type, "description": "-", "change_set": case.change_set}
+        )
+        br = blast_radius(fix.change_set, Landscape(land), DependencyMap.load(land), Rules.load())
+        if br.level != "high":
+            problems.append(f"{tid}: expected fix is {br.level} risk, not high ({br.reasons})")
+    return problems
+
+
+def generate(legacy: Path, out: Path, deps: dict[str, Any]) -> dict[str, list[str]]:
+    """Write ``out`` (tickets, landscape, dependency map, labels); returns the split lists."""
+    from deps_map import write_deps
+    from risk_gen import build_risk
+
     c, cases, split = build(legacy)
+    risk = build_risk(c)
+    split["risk_dev"] = sorted(risk)
     if out.exists():
         shutil.rmtree(out)
     c.write(out)
+    write_deps(out / "landscape", deps)
     tickets = out / "tickets"
     tickets.mkdir(parents=True)
     truth: dict[str, Any] = {}
-    for tid, case in cases.items():
+    for tid, case in {**cases, **risk}.items():
         ticket = {
             "id": tid,
             "title": case.title,
@@ -713,10 +808,13 @@ def generate(legacy: Path, out: Path) -> dict[str, list[str]]:
             "misleading_symptom": case.misleading,
             "template": case.template,
             "key_evidence": case.evidence,
-            "symptom_system": case.symptom_system,
-            "root_system": case.root_system,
         }
-    problems = validate(out, cases)
+        if tid in cases:
+            truth[tid]["symptom_system"] = case.symptom_system
+            truth[tid]["root_system"] = case.root_system
+        else:
+            truth[tid]["high_risk"] = True
+    problems = validate(out, {**cases, **risk}) + _check_high_risk(out, risk)
     if problems:
         shutil.rmtree(out)
         raise SystemExit("cross-system set is inconsistent:\n" + "\n".join(problems))

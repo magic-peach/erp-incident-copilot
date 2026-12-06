@@ -240,6 +240,48 @@
         "BEZEI": "Export order"
       },
       "NOTE": "New order type for export business"
+    },
+    {
+      "CHANGENR": "0000790001",
+      "UDATE": "20261127",
+      "UTIME": "14:04:00",
+      "USERNAME": "NPILLAI",
+      "TCODE": "OX10",
+      "TABNAME": "T001W",
+      "TABKEY": "WERKS=1900",
+      "CHNGIND": "U",
+      "FNAME": "BWKEY",
+      "VALUE_OLD": "1000",
+      "VALUE_NEW": "1009",
+      "NOTE": ""
+    },
+    {
+      "CHANGENR": "0000790002",
+      "UDATE": "20261201",
+      "UTIME": "11:51:00",
+      "USERNAME": "AVERMA",
+      "TCODE": "MM06",
+      "TABNAME": "MARC",
+      "TABKEY": "MATNR=FG-5955,WERKS=1100",
+      "CHNGIND": "U",
+      "FNAME": "LVORM",
+      "VALUE_OLD": "",
+      "VALUE_NEW": "X",
+      "NOTE": ""
+    },
+    {
+      "CHANGENR": "0000790003",
+      "UDATE": "20261202",
+      "UTIME": "11:53:00",
+      "USERNAME": "KRAO",
+      "TCODE": "SU01",
+      "TABNAME": "USR02",
+      "TABKEY": "BNAME=BATCH_X66",
+      "CHNGIND": "U",
+      "FNAME": "UFLAG",
+      "VALUE_OLD": "0",
+      "VALUE_NEW": "64",
+      "NOTE": ""
     }
   ]
 }

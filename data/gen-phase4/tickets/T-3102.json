@@ -1,0 +1,9 @@
+{
+  "id": "T-3102",
+  "title": "Goods receipt in plant 1900: valuation area 1009 not defined",
+  "description": "Since yesterday every goods receipt in plant 1900 fails with 'Valuation area 1009 is not defined'.",
+  "reported_by": "TJOSHI",
+  "priority": "P2",
+  "system": "S4-PRD",
+  "created_at": "2026-11-28T14:04:00+05:30"
+}

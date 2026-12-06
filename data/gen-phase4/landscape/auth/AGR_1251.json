@@ -258,6 +258,24 @@
         "1000",
         "2000"
       ]
+    },
+    {
+      "AGR_NAME": "Z_SD_DESK_ALL",
+      "OBJECT": "V_VBAK_VKO",
+      "FIELD": "VKORG",
+      "VALUES": [
+        "1000"
+      ]
+    },
+    {
+      "AGR_NAME": "Z_SD_DESK_ALL",
+      "OBJECT": "V_VBAK_VKO",
+      "FIELD": "ACTVT",
+      "VALUES": [
+        "01",
+        "02",
+        "03"
+      ]
     }
   ]
 }

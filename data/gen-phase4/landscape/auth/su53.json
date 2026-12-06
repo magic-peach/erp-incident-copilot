@@ -77,6 +77,17 @@
         "ACTVT": "01"
       },
       "rc": 4
+    },
+    {
+      "user": "NSEN86",
+      "timestamp": "2026-11-29T10:50:00",
+      "tcode": "VA01",
+      "object": "V_VBAK_VKO",
+      "checked": {
+        "VKORG": "2000",
+        "ACTVT": "01"
+      },
+      "rc": 4
     }
   ]
 }

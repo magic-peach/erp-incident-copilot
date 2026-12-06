@@ -346,7 +346,9 @@ def test_cross_labels_name_both_systems_and_fixes_stay_in_one() -> None:
     from app.fixes.planner import system_problems
     from app.models import ProposedFix
 
-    truth = json.loads((REPO / "data" / "gen-cross" / "ground_truth.json").read_text())["tickets"]
+    labels = json.loads((REPO / "data" / "gen-phase4" / "ground_truth.json").read_text())
+    truth = {t: gt for t, gt in labels["tickets"].items() if "root_system" in gt}
+    assert len(truth) == 24
     roots = {gt["root_system"] for gt in truth.values()}
     assert roots == {"PLAN", "WMS", "S4-PRD"}
     assert any(gt["root_system"] != gt["symptom_system"] for gt in truth.values())
@@ -359,3 +361,28 @@ def test_cross_labels_name_both_systems_and_fixes_stay_in_one() -> None:
             }
         )
         assert system_problems(gt["root_cause_object"], fix.change_set) == []
+
+
+def test_risk_dev_fixes_are_high_risk_and_need_the_typed_phrase() -> None:
+    from app.deps import DependencyMap, Rules, blast_radius
+    from app.landscape import Landscape
+    from app.models import ProposedFix
+
+    land = REPO / "data" / "gen-phase4" / "landscape"
+    truth = json.loads((REPO / "data" / "gen-phase4" / "ground_truth.json").read_text())["tickets"]
+    risk = split_ids("risk_dev")
+    assert len(risk) >= 3
+    for tid in risk:
+        gt = truth[tid]
+        assert gt["high_risk"] and "root_system" not in gt
+        fix = ProposedFix.model_validate(
+            {
+                "type": gt["expected_fix_type"],
+                "description": "-",
+                "change_set": gt["expected_change_set"],
+            }
+        )
+        br = blast_radius(
+            fix.change_set, Landscape(land), DependencyMap.load(land), Rules.load(), ticket_id=tid
+        )
+        assert br.level == "high" and br.confirmation == f"APPROVE {tid}"

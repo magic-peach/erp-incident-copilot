@@ -13,7 +13,7 @@ from app.models import InsertRow, Ticket, UpdateRow
 
 from .conftest import REPO, SOURCE_LANDSCAPE
 
-CROSS = REPO / "data" / "gen-cross"
+CROSS = REPO / "data" / "gen-phase4"
 
 
 def _ticket() -> Ticket:

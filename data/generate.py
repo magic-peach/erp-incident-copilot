@@ -46,7 +46,7 @@ SEED = 20261205
 N_TICKETS = 120
 LEGACY = REPO / "data" / "landscape"
 OUT = REPO / "data" / "gen"
-CROSS_OUT = REPO / "data" / "gen-cross"
+CROSS_OUT = REPO / "data" / "gen-phase4"
 SPLITS = REPO / "data" / "splits.json"
 SNAPSHOT = date(2026, 12, 3)
 FIRST_DAY = date(2026, 11, 20)
@@ -2060,8 +2060,7 @@ def main() -> None:
     write_deps(OUT / "landscape", dependency_map())
     write_deps(LEGACY, dependency_map())
     # Cross-system tickets: their own seed and landscape (data/gen-cross).
-    cross = cross_gen.generate(LEGACY, CROSS_OUT)
-    write_deps(CROSS_OUT / "landscape", dependency_map(CROSS_PROCESSES, CROSS_REFERENCES))
+    cross = cross_gen.generate(LEGACY, CROSS_OUT, dependency_map(CROSS_PROCESSES, CROSS_REFERENCES))
     (OUT / "ground_truth.json").write_text(
         json.dumps(
             {
@@ -2078,7 +2077,8 @@ def main() -> None:
         json.dumps(
             {
                 "_note": "legacy = the original 25 tickets (data/); dev and test = generated (data/gen/); "
-                "cross_dev and cross_test = cross-system tickets (data/gen-cross/). "
+                "cross_dev and cross_test = cross-system tickets, risk_dev = high-risk "
+                "fixes (data/gen-phase4/). "
                 "Prompt examples and tuning may use dev and cross_dev only.",
                 "seed": SEED,
                 "legacy": legacy,
@@ -2094,7 +2094,7 @@ def main() -> None:
     print(
         f"{len(cases)} tickets ({len(split['dev'])} dev, {len(split['test'])} test), "
         f"{n_mis} misleading, {n_esc} to escalate; {len(cross['cross_dev'])} + "
-        f"{len(cross['cross_test'])} cross-system. Wrote {OUT.relative_to(REPO)}, "
+        f"{len(cross['cross_test'])} cross-system, {len(cross['risk_dev'])} high-risk. Wrote {OUT.relative_to(REPO)}, "
         f"{CROSS_OUT.relative_to(REPO)} and {SPLITS.relative_to(REPO)}."
     )
 

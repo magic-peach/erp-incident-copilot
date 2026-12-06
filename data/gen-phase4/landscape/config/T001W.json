@@ -148,6 +148,12 @@
       "NAME1": "Vizag DC 1600",
       "BWKEY": "1000",
       "LAND1": "IN"
+    },
+    {
+      "WERKS": "1900",
+      "NAME1": "Indore DC 1900",
+      "BWKEY": "1009",
+      "LAND1": "IN"
     }
   ]
 }

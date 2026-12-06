@@ -1,5 +1,5 @@
 {
-  "_note": "legacy = the original 25 tickets (data/); dev and test = generated (data/gen/); cross_dev and cross_test = cross-system tickets (data/gen-cross/). Prompt examples and tuning may use dev and cross_dev only.",
+  "_note": "legacy = the original 25 tickets (data/); dev and test = generated (data/gen/); cross_dev and cross_test = cross-system tickets, risk_dev = high-risk fixes (data/gen-phase4/). Prompt examples and tuning may use dev and cross_dev only.",
   "seed": 20261205,
   "legacy": [
     "T-1001",
@@ -179,5 +179,11 @@
     "T-3018",
     "T-3019",
     "T-3024"
+  ],
+  "risk_dev": [
+    "T-3101",
+    "T-3102",
+    "T-3103",
+    "T-3104"
   ]
 }

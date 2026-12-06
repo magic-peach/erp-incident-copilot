@@ -61,6 +61,62 @@
       "VARIANT": "",
       "AUTHCKNAM": "AFERNANDES",
       "SCHEDULE": "once"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_01",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_02",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_03",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_04",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_05",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_06",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
+    },
+    {
+      "JOBNAME": "ZFI_SETTLE_07",
+      "STEPCOUNT": "1",
+      "PROGNAME": "ZFI_SETTLEMENT",
+      "VARIANT": "",
+      "AUTHCKNAM": "BATCH_X66",
+      "SCHEDULE": "daily 01:00"
     }
   ]
 }

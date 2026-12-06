@@ -67,6 +67,13 @@
       "MAKTX": "Pump set 4334",
       "MEINS": "EA",
       "LVORM": ""
+    },
+    {
+      "MATNR": "FG-5955",
+      "MTART": "FERT",
+      "MAKTX": "Drive unit 5955",
+      "MEINS": "EA",
+      "LVORM": ""
     }
   ]
 }

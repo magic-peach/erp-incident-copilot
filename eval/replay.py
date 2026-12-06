@@ -112,8 +112,8 @@ def split_paths(split: str) -> tuple[Path, Path]:
     """(data dir, labels file) for a split."""
     if split == "legacy":
         return REPO / "data", REPO / "data" / "ground_truth.json"
-    if split.startswith("cross_"):
-        return REPO / "data" / "gen-cross", REPO / "data" / "gen-cross" / "ground_truth.json"
+    if split.startswith(("cross_", "risk_")):
+        return REPO / "data" / "gen-phase4", REPO / "data" / "gen-phase4" / "ground_truth.json"
     return REPO / "data" / "gen", REPO / "data" / "gen" / "ground_truth.json"
 
 
@@ -519,7 +519,9 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--split", default="dev", choices=["dev", "test", "legacy", "cross_dev", "cross_test"]
+        "--split",
+        default="dev",
+        choices=["dev", "test", "legacy", "cross_dev", "cross_test", "risk_dev"],
     )
     parser.add_argument(
         "--provider", default="mock", choices=["mock", "router", "direct", "gemini"]
@@ -577,7 +579,7 @@ def main() -> None:
             ids = [t for t in ids if t in set(args.tickets)]
         settings = load_settings()
         features = settings.features
-        if features.memory and args.split not in ("dev", "cross_dev"):
+        if features.memory and args.split not in ("dev", "cross_dev", "risk_dev"):
             parser.error("MEMORY=on is evaluated on the dev split only (its approver reads labels)")
         provider = "cassette" if args.cassette else args.provider
         started = datetime.now(UTC)

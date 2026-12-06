@@ -671,6 +671,106 @@
       ],
       "symptom_system": "S4-PRD",
       "root_system": "PLAN"
+    },
+    "T-3101": {
+      "root_cause_category": "auth",
+      "root_cause_object": "AGR_1251/AGR_NAME=Z_SD_DESK_ALL,FIELD=VKORG,OBJECT=V_VBAK_VKO",
+      "expected_fix_type": "add_auth_value",
+      "expected_change_set": [
+        {
+          "op": "add_auth_value",
+          "role": "Z_SD_DESK_ALL",
+          "object": "V_VBAK_VKO",
+          "field": "VKORG",
+          "value": "2000"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "r_role_value_wide",
+      "key_evidence": [
+        "auth:SU53/NSEN86/2026-11-29T10:50:00",
+        "auth:AGR_1251/AGR_NAME=Z_SD_DESK_ALL,FIELD=VKORG,OBJECT=V_VBAK_VKO"
+      ],
+      "high_risk": true
+    },
+    "T-3102": {
+      "root_cause_category": "config",
+      "root_cause_object": "T001W/WERKS=1900",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "T001W",
+          "key": {
+            "WERKS": "1900"
+          },
+          "field": "BWKEY",
+          "old": "1009",
+          "new": "1000"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "r_plant_valuation",
+      "key_evidence": [
+        "config:CDHDR/CHANGENR=0000790001",
+        "config:T001W/WERKS=1900",
+        "config:T001K/BWKEY=1009#absent"
+      ],
+      "high_risk": true
+    },
+    "T-3103": {
+      "root_cause_category": "master_data",
+      "root_cause_object": "MARC/MATNR=FG-5955,WERKS=1100",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "MARC",
+          "key": {
+            "MATNR": "FG-5955",
+            "WERKS": "1100"
+          },
+          "field": "LVORM",
+          "old": "X",
+          "new": ""
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "r_material_deletion_flag",
+      "key_evidence": [
+        "config:CDHDR/CHANGENR=0000790002",
+        "md:MARC/MATNR=FG-5955,WERKS=1100"
+      ],
+      "high_risk": true
+    },
+    "T-3104": {
+      "root_cause_category": "job",
+      "root_cause_object": "USR02/BNAME=BATCH_X66",
+      "expected_fix_type": "update_row",
+      "expected_change_set": [
+        {
+          "op": "update_row",
+          "table": "USR02",
+          "key": {
+            "BNAME": "BATCH_X66"
+          },
+          "field": "UFLAG",
+          "old": "64",
+          "new": "0"
+        }
+      ],
+      "should_escalate": false,
+      "misleading_symptom": false,
+      "template": "r_batch_user_many_jobs",
+      "key_evidence": [
+        "config:CDHDR/CHANGENR=0000790003",
+        "auth:USR02/BNAME=BATCH_X66",
+        "config:TBTCP/JOBNAME=ZFI_SETTLE_01,STEPCOUNT=1"
+      ],
+      "high_risk": true
     }
   }
 }
