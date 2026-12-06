@@ -72,7 +72,12 @@ def render(
         f"| Provider / model | {spec.provider} / {model} |",
         f"| Split | {spec.split} ({n_tickets} tickets) |",
         f"| Mode | {mode} |",
-        f"| Runs | {spec.runs} (seeds {spec.seed} to {spec.seed + spec.runs - 1}) |",
+        f"| Runs | {spec.runs} "
+        + (
+            "(not seeded: Gemini's OpenAI-compatible endpoint has no seed parameter) |"
+            if spec.provider == "gemini"
+            else f"(seeds {spec.seed} to {spec.seed + spec.runs - 1}) |"
+        ),
     ]
     features = Features(**spec.features) if spec.features else Features()
     out.append(f"| Features | {_feature_text(features)} |")

@@ -451,7 +451,9 @@ class DirectProvider(Provider):
                     body["response_format"] = fmt
                 if with_temperature:
                     body["temperature"] = self._temp(prompt)
-                if (seed := self._seed_for(prompt)) is not None:
+                # Gemini's OpenAI-compatible endpoint rejects "seed" with a 400
+                # ('Unknown name "seed"'), so Gemini runs are not seeded.
+                if self._api != "gemini" and (seed := self._seed_for(prompt)) is not None:
                     body["seed"] = seed
                 resp = await self._post(
                     f"{self._base}/chat/completions",

@@ -512,12 +512,14 @@ def test_gemini_mode_uses_openai_endpoint_key_and_model(monkeypatch: pytest.Monk
         return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
 
     monkeypatch.setenv("GEMINI_API_KEY", "gm-key")
-    settings = replace(load_settings(), direct_api="gemini", direct_model="", seed=None)
+    # A seed is set, as replay.py always does: Gemini's endpoint rejects "seed", so it's dropped.
+    settings = replace(load_settings(), direct_api="gemini", direct_model="", seed=3)
     p = DirectProvider(settings, client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
     _complete(p)
     assert seen["url"] == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     assert seen["auth"] == "Bearer gm-key" and seen["model"] == settings.gemini_model
     assert seen["response_format"]["type"] == "json_schema"
+    assert "seed" not in seen
 
 
 def test_daily_quota_429_stops_instead_of_waiting(monkeypatch: pytest.MonkeyPatch) -> None:
