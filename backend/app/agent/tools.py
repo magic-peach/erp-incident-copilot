@@ -163,7 +163,9 @@ class ToolBox:
             )
         try:
             return fn(**args)
-        except (TypeError, ValueError, KeyError) as exc:
+        except (TypeError, ValueError, KeyError, AttributeError) as exc:
+            # AttributeError: a string where a JSON object was expected (e.g. org="1000"),
+            # which once crashed a whole eval run instead of becoming a note.
             return ToolResult(tool=name, args=args, note=f"invalid arguments: {exc}")
 
     # ------------------------------------------------------------------ tools

@@ -110,6 +110,9 @@ def test_search_logs_all_words_across_sources(tools: ToolBox) -> None:
 def test_call_rejects_unknown_tool_and_bad_args(tools: ToolBox) -> None:
     assert "unknown tool" in (tools.call("delete_everything", {}).note or "")
     assert "invalid arguments" in (tools.call("get_job_log", {"job": "X"}).note or "")
+    # A string where an object belongs (seen from llama3.1:8b on the test split).
+    org = tools.call("get_master_data", {"object_type": "vendor", "key": "100512", "org": "1000"})
+    assert "invalid arguments" in (org.note or "")
 
 
 def test_resolve_round_trips_every_returned_id(tools: ToolBox) -> None:
