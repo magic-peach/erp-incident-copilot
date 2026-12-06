@@ -112,15 +112,29 @@ class Store:
         *,
         ticket_id: str | None = None,
         proposal_id: int | None = None,
+        at: str | None = None,
         **detail: Any,
     ) -> None:
-        """Append one entry to the audit log."""
+        """Append one entry to the audit log (``at`` is only for ``make demo-seed``)."""
         with self._conn() as c:
             c.execute(
                 "INSERT INTO audit_log (at, actor, action, ticket_id, proposal_id, detail) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
-                (now(), actor, action, ticket_id, proposal_id, json.dumps(detail, default=str)),
+                (
+                    at or now(),
+                    actor,
+                    action,
+                    ticket_id,
+                    proposal_id,
+                    json.dumps(detail, default=str),
+                ),
             )
+
+    def all_audit_entries(self) -> list[dict[str, Any]]:
+        """Every audit entry, oldest first (the dashboard reads the whole log)."""
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM audit_log ORDER BY id").fetchall()
+        return [{**dict(r), "detail": json.loads(r["detail"])} for r in rows]
 
     def audit_entries(self, limit: int = 500) -> list[dict[str, Any]]:
         with self._conn() as c:

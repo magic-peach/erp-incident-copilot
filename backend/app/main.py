@@ -8,6 +8,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 
 from app.agent.investigator import Investigator, agent_limits
 from app.agent.providers import Provider, ProviderError, make_provider
@@ -26,6 +27,7 @@ from app.models import (
     Ticket,
     ToolResult,
 )
+from app.outcomes import summarize, to_csv
 from app.store import Store
 
 ProviderFactory = Callable[[Settings], Provider]
@@ -304,6 +306,19 @@ def create_app(
                 }
             )
         return out
+
+    @app.get("/outcomes")
+    def outcomes() -> dict[str, Any]:
+        """The dashboard's numbers, from the audit log; hours saved is a labelled estimate."""
+        return summarize(store.all_audit_entries())
+
+    @app.get("/outcomes.csv", response_class=PlainTextResponse)
+    def outcomes_csv() -> PlainTextResponse:
+        return PlainTextResponse(
+            to_csv(store.all_audit_entries()),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="outcomes.csv"'},
+        )
 
     @app.get("/audit")
     def audit(limit: int = 500) -> list[dict[str, Any]]:

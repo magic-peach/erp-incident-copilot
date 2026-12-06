@@ -8,7 +8,7 @@ PYTHON  ?= python3.11
 RUNS    ?= 1
 PROVIDER ?= $(or $(LLM_PROVIDER),mock)
 
-.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold qwen-eval cassette
+.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold qwen-eval cassette demo-seed
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -54,6 +54,9 @@ threshold: ## Sweep the escalation threshold over saved dev-split reports (repor
 
 reset: ## Throw away runtime state (applied fixes, proposals, audit log)
 	rm -rf runtime
+
+demo-seed: ## Add 14 days of SIMULATED history to the audit log for /dashboard (make reset removes it)
+	cd backend && .venv/bin/python -m app.demo_seed
 
 build: ## Production build of the console
 	cd frontend && npm run build
