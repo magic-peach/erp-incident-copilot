@@ -37,7 +37,7 @@ def create_app(
         reset_runtime_copy(settings.landscape_source, settings.landscape_runtime)
     store = Store(settings.db_path)
     tickets = load_tickets(settings.tickets_dir)
-    tools = ToolBox(settings.landscape_runtime)
+    tools = ToolBox(settings.landscape_runtime, hints=settings.features.tool_hints)
     applier = Applier(settings.landscape_runtime, protected_root=settings.landscape_source)
 
     app = FastAPI(

@@ -9,6 +9,38 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def _on(value: str) -> bool:
+    return value.strip().lower() in ("1", "on", "true", "yes")
+
+
+@dataclass(frozen=True)
+class Features:
+    """Accuracy features, each behind its own flag so its effect can be measured alone.
+
+    All default to off; eval/ablation.py measures them before any default changes.
+    """
+
+    tool_hints: bool = False  # TOOL_HINTS: no-match lookups name near misses (notes only)
+    hybrid: bool = False  # HYBRID: rule candidates are shown to the model to confirm or reject
+    votes: int = 1  # VOTES: diagnosis samples; a majority is needed, else escalate
+    vote_temperature: float = 0.7  # VOTE_TEMPERATURE
+    vote_discount: float = 0.85  # VOTE_DISCOUNT: confidence factor when agreement isn't unanimous
+    verifier: bool = False  # VERIFIER: a call that can reject a dry-run-valid fix
+
+    def label(self) -> str:
+        on = [
+            n
+            for n, v in (
+                ("hints", self.tool_hints),
+                ("hybrid", self.hybrid),
+                (f"votes{self.votes}", self.votes > 1),
+                ("verifier", self.verifier),
+            )
+            if v
+        ]
+        return "+".join(on) or "baseline"
+
+
 @dataclass(frozen=True)
 class Settings:
     """Runtime configuration. Every field can be overridden by an env var."""
@@ -31,6 +63,11 @@ class Settings:
     diagnose_attempts: int
     fix_attempts: int
     evidence_top_k: int
+    ollama_num_ctx: int | None
+    gemini_model: str
+    gemini_rpm: int
+    gemini_rpd: int
+    features: Features
     cors_origins: tuple[str, ...]
 
     @property
@@ -74,6 +111,19 @@ def load_settings() -> Settings:
         diagnose_attempts=int(env("DIAGNOSE_ATTEMPTS", "2")),
         fix_attempts=int(env("FIX_ATTEMPTS", "3")),
         evidence_top_k=int(env("EVIDENCE_TOP_K", "40")),
+        # 0 sends no num_ctx (Ollama's default, 4096 for the models used here).
+        ollama_num_ctx=int(env("OLLAMA_NUM_CTX", "8192")) or None,
+        gemini_model=env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        gemini_rpm=int(env("GEMINI_RPM", "15")),
+        gemini_rpd=int(env("GEMINI_RPD", "500")),
+        features=Features(
+            tool_hints=_on(env("TOOL_HINTS", "off")),
+            hybrid=_on(env("HYBRID", "off")),
+            votes=max(1, int(env("VOTES", "1"))),
+            vote_temperature=float(env("VOTE_TEMPERATURE", "0.7")),
+            vote_discount=float(env("VOTE_DISCOUNT", "0.85")),
+            verifier=_on(env("VERIFIER", "off")),
+        ),
         cors_origins=tuple(
             o.strip() for o in env("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()
         ),

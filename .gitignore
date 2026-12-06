@@ -26,3 +26,6 @@ frontend/next-env.d.ts
 
 # Demo recordings (large; not committed)
 demo/
+
+# Checkpoints of runs in progress (eval/replay.py --resume)
+eval/reports/.runs/

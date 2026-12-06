@@ -8,7 +8,7 @@ PYTHON  ?= python3.11
 RUNS    ?= 1
 PROVIDER ?= $(or $(LLM_PROVIDER),mock)
 
-.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold cassette
+.PHONY: help setup dev backend frontend test lint typecheck check eval reset build clean data data-check threshold qwen-eval cassette
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -73,3 +73,7 @@ cassette: ## Re-record the legacy llama cassette CI replays (needs Ollama + the 
 	rm -f $(CASSETTE)
 	ROUTER_CONFIG=$${ROUTER_CONFIG:-$(CURDIR)/config/router.ollama.toml} $(PY) eval/replay.py --split legacy \
 		--provider router --record $(CASSETTE) --note "re-recorded CI cassette"
+
+qwen-eval: ## Replay a split with qwen2.5:7b via direct Ollama (schema-constrained, 8k context)
+	DIRECT_API=ollama DIRECT_MODEL=qwen2.5:7b OLLAMA_NUM_CTX=8192 PYTHONUNBUFFERED=1 \
+		$(PY) eval/replay.py --split $(SPLIT) --provider direct --runs $(RUNS)

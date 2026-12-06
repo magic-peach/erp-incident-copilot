@@ -428,6 +428,37 @@ def test_ollama_passes_schema_as_format(monkeypatch: pytest.MonkeyPatch) -> None
     c = _complete(_direct("ollama", handler, monkeypatch))
     assert seen["format"] == SCHEMA and seen["options"]["temperature"] == 0
     assert seen["options"]["seed"] == 7 and c.prompt_tokens == 30
+    # num_ctx defaults to 8192 and is recorded on the call.
+    assert seen["options"]["num_ctx"] == 8192 and c.num_ctx == 8192 and not c.context_tight
+
+
+def test_ollama_warns_when_prompt_and_answer_exceed_num_ctx(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    monkeypatch.setenv("OLLAMA_NUM_CTX", "4096")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = {"message": {"content": "{}"}, "prompt_eval_count": 3625, "eval_count": 9}
+        return httpx.Response(200, json=body)
+
+    with caplog.at_level("WARNING"):
+        c = _complete(_direct("ollama", handler, monkeypatch))
+    # 3625 prompt tokens + 1500 allowed answer tokens > 4096
+    assert c.num_ctx == 4096 and c.context_tight
+    assert "num_ctx 4096" in caplog.text
+
+
+def test_num_ctx_zero_sends_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OLLAMA_NUM_CTX", "0")
+    seen: dict = {}  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        body = {"message": {"content": "{}"}, "prompt_eval_count": 9000, "eval_count": 9}
+        return httpx.Response(200, json=body)
+
+    c = _complete(_direct("ollama", handler, monkeypatch))
+    assert "num_ctx" not in seen["options"] and c.num_ctx is None and not c.context_tight
 
 
 def test_direct_provider_wraps_http_errors(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -500,3 +531,144 @@ def test_rate_limit_wait_parses_durations_and_caps() -> None:
     assert rate_limit_wait(httpx.Headers({"x-ratelimit-reset-tokens": "450ms"}), 0) == 0.5
     assert rate_limit_wait(httpx.Headers({"retry-after": "9999"}), 0) == 120.0
     assert rate_limit_wait(httpx.Headers({}), 2) == 8.0
+
+
+def test_gemini_mode_uses_openai_endpoint_key_and_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict = {}  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["url"] = str(request.url)
+        seen["auth"] = request.headers["authorization"]
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    monkeypatch.setenv("GEMINI_API_KEY", "gm-key")
+    # A seed is set, as replay.py always does: Gemini's endpoint rejects "seed", so it's dropped.
+    settings = replace(load_settings(), direct_api="gemini", direct_model="", seed=3)
+    p = DirectProvider(settings, client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    _complete(p)
+    assert seen["url"] == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    assert seen["auth"] == "Bearer gm-key" and seen["model"] == settings.gemini_model
+    assert seen["response_format"]["type"] == "json_schema"
+    assert "seed" not in seen
+
+
+def test_daily_quota_429_stops_instead_of_waiting(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.agent.providers import DailyQuotaExhausted
+
+    body = {
+        "error": {
+            "status": "RESOURCE_EXHAUSTED",
+            "details": [
+                {"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}
+            ],
+        }
+    }
+    p = _direct("openai", lambda r: httpx.Response(429, json=body), monkeypatch)
+    with pytest.raises(DailyQuotaExhausted):
+        _complete(p)
+
+
+def test_retry_delay_from_the_error_body() -> None:
+    from app.agent.providers import rate_limit_wait
+
+    body = '[{"error": {"details": [{"@type": "x.RetryInfo", "retryDelay": "17s"}]}}]'
+    assert rate_limit_wait(httpx.Headers({}), 0, body) == 17.0
+
+
+def test_request_limiter_waits_per_minute_and_stops_per_day(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.agent import providers
+    from app.agent.providers import DailyQuotaExhausted, RequestLimiter
+
+    now = [0.0]
+    slept: list[float] = []
+
+    async def fake_sleep(s: float) -> None:
+        slept.append(s)
+        now[0] += s
+
+    monkeypatch.setattr(providers.asyncio, "sleep", fake_sleep)
+    lim = RequestLimiter(rpm=2, rpd=3, clock=lambda: now[0])
+
+    async def go() -> None:
+        await lim.acquire()
+        await lim.acquire()
+        await lim.acquire()  # third in the same minute waits
+        with pytest.raises(DailyQuotaExhausted):
+            await lim.acquire()
+
+    _run(go())
+    assert slept and 59.0 < slept[0] <= 60.1
+
+
+def test_prompt_sample_offsets_the_seed_and_sets_temperature(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: list = []  # type: ignore[type-arg]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content)["options"])
+        return httpx.Response(200, json={"message": {"content": "{}"}})
+
+    p = _direct("ollama", handler, monkeypatch)
+
+    async def go() -> None:
+        async with p:
+            await p.complete(Prompt("diagnose", "x", temperature=0.7, sample=0))
+            await p.complete(Prompt("diagnose", "x", temperature=0.7, sample=1))
+
+    _run(go())
+    assert [o["temperature"] for o in seen] == [0.7, 0.7]
+    assert seen[0]["seed"] == 7 and seen[1]["seed"] == 7 + 7919
+
+
+def test_provider_errors_name_the_exception_type() -> None:
+    from app.agent.providers import _describe
+
+    assert _describe(httpx.ReadTimeout("")) == "ReadTimeout"
+    assert _describe(ValueError("bad")) == "ValueError: bad"
+
+
+def test_plan_schema_declares_every_tool_argument() -> None:
+    import inspect
+
+    from app.agent.prompts import TOOL_ARGS_SCHEMA
+
+    declared = set(TOOL_ARGS_SCHEMA["properties"])
+    for name in (
+        "get_job_log",
+        "get_short_dumps",
+        "lookup_config",
+        "get_user_authorizations",
+        "get_idoc_status",
+        "get_master_data",
+        "search_logs",
+    ):
+        params = set(inspect.signature(getattr(ToolBox, name)).parameters) - {"self"}
+        assert params <= declared, (name, params - declared)
+
+
+def test_no_schema_has_a_bare_object() -> None:
+    """Gemini's structured output returns {} for an object with no declared fields."""
+    from app.agent import prompts
+
+    bare: list[str] = []
+
+    def walk(node: object, path: str) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "object" and not {"properties", "additionalProperties"} & set(
+                node
+            ):
+                bare.append(path)
+            for k, v in node.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                walk(v, f"{path}[{i}]")
+
+    for name in dir(prompts):
+        if name.endswith("_SCHEMA"):
+            walk(getattr(prompts, name), name)
+    assert bare == []

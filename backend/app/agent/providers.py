@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import re
 import time
 from collections.abc import Callable
 from contextlib import AsyncExitStack
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from types import TracebackType
 from typing import Any, ClassVar, Literal, TextIO
@@ -23,7 +24,9 @@ import httpx
 
 from app.config import Settings
 
-Purpose = Literal["plan", "diagnose", "fix"]
+log = logging.getLogger(__name__)
+
+Purpose = Literal["plan", "diagnose", "fix", "verify"]
 
 # Environment variables the router subprocess may need. The MCP SDK gives a stdio
 # server an allow-listed environment, so these are passed through explicitly.
@@ -40,6 +43,10 @@ class ProviderError(RuntimeError):
     """A provider could not produce a completion."""
 
 
+class DailyQuotaExhausted(ProviderError):
+    """The API's per-day quota is used up: stop the run cleanly and resume another day."""
+
+
 @dataclass
 class Prompt:
     """What to send. ``schema`` is the JSON schema of the expected reply (used where the
@@ -49,6 +56,10 @@ class Prompt:
     text: str
     context: dict[str, Any] = field(default_factory=dict)
     schema: dict[str, Any] | None = None
+    # Per-call sampling (voting): a temperature override and the sample number, which
+    # offsets the seed so samples differ even when LLM_SEED is fixed.
+    temperature: float | None = None
+    sample: int = 0
 
 
 def estimate_tokens(text: str) -> int:
@@ -69,6 +80,8 @@ class Completion:
     completion_tokens: int = 0
     tokens_estimated: bool = True
     cost_usd: float | None = None
+    num_ctx: int | None = None
+    context_tight: bool = False
 
     @classmethod
     def with_estimate(cls, prompt: Prompt, text: str, **kw: Any) -> Completion:
@@ -161,7 +174,7 @@ class RouterProvider(Provider):
                 read_timeout_seconds=self._settings.timeout_s,
             )
         except MCPError as exc:
-            raise ProviderError(f"router call failed: {exc}") from exc
+            raise ProviderError(f"router call failed: {_describe(exc)}") from exc
         texts = [c.text for c in result.content if getattr(c, "type", "") == "text"]
         if result.is_error:
             raise ProviderError(f"router error: {' '.join(texts)}")
@@ -187,6 +200,45 @@ class RouterProvider(Provider):
 # --------------------------------------------------------------------------- direct
 
 
+GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+_RETRY_DELAY = re.compile(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
+
+
+def is_daily_quota(body: str) -> bool:
+    """A 429 whose quota is per day (Gemini names it, e.g. ...PerDayPerProjectPerModel...)."""
+    low = body.lower()
+    return "perday" in low or "per day" in low or "requests per day" in low
+
+
+class RequestLimiter:
+    """Client-side requests-per-minute and per-day limits (Gemini free tier).
+
+    Waits before a request that would exceed the per-minute limit; raises
+    ``DailyQuotaExhausted`` before one that would exceed the per-day limit.
+    The day count lives in this process: a resumed run starts a fresh count, and the
+    server's own 429 is still honoured.
+    """
+
+    def __init__(self, rpm: int, rpd: int, clock: Callable[[], float] = time.monotonic) -> None:
+        self.rpm = rpm
+        self.rpd = rpd
+        self.clock = clock
+        self.recent: list[float] = []
+        self.today = 0
+
+    async def acquire(self) -> None:
+        if self.rpd and self.today >= self.rpd:
+            raise DailyQuotaExhausted(f"client-side daily limit of {self.rpd} requests reached")
+        while self.rpm:
+            now = self.clock()
+            self.recent = [t for t in self.recent if now - t < 60.0]
+            if len(self.recent) < self.rpm:
+                break
+            await asyncio.sleep(60.0 - (now - self.recent[0]) + 0.05)
+        self.recent.append(self.clock())
+        self.today += 1
+
+
 _DURATION = re.compile(
     r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m(?!s))?(?:(\d+(?:\.\d+)?)s)?(?:(\d+)ms)?$"
 )
@@ -207,8 +259,10 @@ def _seconds(value: str) -> float | None:
     return h * 3600 + mi * 60 + sec + ms / 1000
 
 
-def rate_limit_wait(headers: httpx.Headers, attempt: int) -> float:
+def rate_limit_wait(headers: httpx.Headers, attempt: int, body: str = "") -> float:
     """How long to wait after a 429: the server's hint, else exponential backoff; capped."""
+    if m := _RETRY_DELAY.search(body):
+        return min(max(float(m[1]), 0.5), MAX_RATE_LIMIT_WAIT_S)
     for name in ("retry-after", "x-ratelimit-reset-tokens", "x-ratelimit-reset-requests"):
         if name in headers and (secs := _seconds(headers[name])) is not None:
             return min(max(secs, 0.5), MAX_RATE_LIMIT_WAIT_S)
@@ -226,6 +280,10 @@ class DirectProvider(Provider):
     - ``openai_compatible``: the same at ``DIRECT_BASE_URL`` (Groq, vLLM, LM Studio...),
       with the key read from the env var named by ``DIRECT_API_KEY_ENV``.
     - ``ollama``: ``/api/chat`` at ``DIRECT_BASE_URL`` with ``format`` set to the schema.
+    - ``gemini``: Gemini's OpenAI-compatible endpoint (``response_format`` json_schema), key
+      from ``GEMINI_API_KEY``, model ``GEMINI_MODEL``; requests pass a client-side
+      per-minute/per-day limiter (``GEMINI_RPM``/``GEMINI_RPD``) and a per-day quota
+      429 raises ``DailyQuotaExhausted`` so the eval can checkpoint and resume.
 
     Temperature comes from ``LLM_TEMPERATURE`` (default 0); ``LLM_SEED`` is passed where
     supported. Token counts come from the API's usage report.
@@ -237,25 +295,33 @@ class DirectProvider(Provider):
         "openai": "gpt-5-mini",
         "openai_compatible": "",
         "ollama": "llama3.1:8b",
+        "gemini": "gemini-3.5-flash-lite",
     }
     DEFAULT_URLS: ClassVar[dict[str, str]] = {
         "anthropic": "https://api.anthropic.com/v1",
         "openai": "https://api.openai.com/v1",
         "openai_compatible": "",
         "ollama": "http://localhost:11434",
+        # Gemini's OpenAI-compatible endpoint, which accepts response_format json_schema:
+        # https://ai.google.dev/gemini-api/docs/openai (checked 2026-12-05).
+        "gemini": GEMINI_OPENAI_URL,
     }
     KEY_VARS: ClassVar[dict[str, str]] = {
         "anthropic": "ANTHROPIC_API_KEY",
         "openai": "OPENAI_API_KEY",
+        "gemini": "GEMINI_API_KEY",
     }
 
     def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None) -> None:
         api = settings.direct_api
         if api not in self.DEFAULT_MODELS:
-            raise ProviderError("DIRECT_API must be anthropic, openai, openai_compatible or ollama")
+            raise ProviderError(
+                "DIRECT_API must be anthropic, openai, openai_compatible, gemini or ollama"
+            )
         self._api = api
         self._base = (settings.direct_base_url or self.DEFAULT_URLS[api]).rstrip("/")
-        self._model = settings.direct_model or self.DEFAULT_MODELS[api]
+        default_model = settings.gemini_model if api == "gemini" else self.DEFAULT_MODELS[api]
+        self._model = settings.direct_model or default_model
         if not self._base or not self._model:
             raise ProviderError(f"DIRECT_API={api} needs DIRECT_BASE_URL and DIRECT_MODEL")
         self._key = ""
@@ -265,10 +331,15 @@ class DirectProvider(Provider):
                 raise ProviderError(f"{key_var or 'DIRECT_API_KEY_ENV'} is not set")
             self._key = os.environ[key_var]
         self._max_tokens = settings.max_tokens
+        self._num_ctx = settings.ollama_num_ctx
         self._temperature = settings.temperature
         self._seed = settings.seed
         self._http = client or httpx.AsyncClient(timeout=settings.timeout_s)
         self._rate_limit_retries = settings.rate_limit_retries
+        # Gemini's free tier counts requests per minute and per day, per project.
+        self._limiter = (
+            RequestLimiter(settings.gemini_rpm, settings.gemini_rpd) if api == "gemini" else None
+        )
 
     async def __aexit__(
         self,
@@ -279,13 +350,26 @@ class DirectProvider(Provider):
         await self._http.aclose()
 
     async def _post(self, url: str, **kw: Any) -> httpx.Response:
-        """POST, waiting out HTTP 429 as the API asks (Retry-After or the reset headers)."""
+        """POST, waiting out HTTP 429 as the API asks (Retry-After, reset headers or the
+        body's retryDelay). A per-day quota error stops the run instead of waiting."""
         for attempt in range(self._rate_limit_retries + 1):
+            if self._limiter is not None:
+                await self._limiter.acquire()
             resp = await self._http.post(url, **kw)
-            if resp.status_code != 429 or attempt == self._rate_limit_retries:
+            if resp.status_code != 429:
                 return resp
-            await asyncio.sleep(rate_limit_wait(resp.headers, attempt))
+            if is_daily_quota(resp.text):
+                raise DailyQuotaExhausted(f"{self._api}: daily quota exhausted (HTTP 429)")
+            if attempt == self._rate_limit_retries:
+                return resp
+            await asyncio.sleep(rate_limit_wait(resp.headers, attempt, resp.text))
         return resp
+
+    def _temp(self, prompt: Prompt) -> float:
+        return self._temperature if prompt.temperature is None else prompt.temperature
+
+    def _seed_for(self, prompt: Prompt) -> int | None:
+        return None if self._seed is None else self._seed + 7919 * prompt.sample
 
     async def complete(self, prompt: Prompt) -> Completion:
         start = time.perf_counter()
@@ -297,7 +381,7 @@ class DirectProvider(Provider):
             else:
                 text, usage = await self._openai(prompt)
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
-            raise ProviderError(f"{self._api} call failed: {exc}") from exc
+            raise ProviderError(f"{self._api} call failed: {_describe(exc)}") from exc
         latency = (time.perf_counter() - start) * 1000
         if usage is None:
             return Completion.with_estimate(
@@ -308,6 +392,7 @@ class DirectProvider(Provider):
                 model=self._model,
                 latency_ms=latency,
             )
+        num_ctx = self._num_ctx if self._api == "ollama" else None
         return Completion(
             text=text,
             provider=self.name,
@@ -317,13 +402,15 @@ class DirectProvider(Provider):
             prompt_tokens=usage[0],
             completion_tokens=usage[1],
             tokens_estimated=False,
+            num_ctx=num_ctx,
+            context_tight=context_tight(usage[0], self._max_tokens, num_ctx, prompt.purpose),
         )
 
     async def _anthropic(self, prompt: Prompt) -> tuple[str, tuple[int, int] | None]:
         body: dict[str, Any] = {
             "model": self._model,
             "max_tokens": self._max_tokens,
-            "temperature": self._temperature,
+            "temperature": self._temp(prompt),
             "messages": [{"role": "user", "content": prompt.text}],
         }
         if prompt.schema:
@@ -371,9 +458,11 @@ class DirectProvider(Provider):
                 if fmt is not None:
                     body["response_format"] = fmt
                 if with_temperature:
-                    body["temperature"] = self._temperature
-                if self._seed is not None:
-                    body["seed"] = self._seed
+                    body["temperature"] = self._temp(prompt)
+                # Gemini's OpenAI-compatible endpoint rejects "seed" with a 400
+                # ('Unknown name "seed"'), so Gemini runs are not seeded.
+                if self._api != "gemini" and (seed := self._seed_for(prompt)) is not None:
+                    body["seed"] = seed
                 resp = await self._post(
                     f"{self._base}/chat/completions",
                     headers={"authorization": f"Bearer {self._key}"},
@@ -402,11 +491,14 @@ class DirectProvider(Provider):
 
     async def _ollama(self, prompt: Prompt) -> tuple[str, tuple[int, int] | None]:
         options: dict[str, Any] = {
-            "temperature": self._temperature,
+            "temperature": self._temp(prompt),
             "num_predict": self._max_tokens,
         }
-        if self._seed is not None:
-            options["seed"] = self._seed
+        if (seed := self._seed_for(prompt)) is not None:
+            options["seed"] = seed
+        if self._num_ctx:
+            # Ollama silently drops the start of a prompt longer than its context window.
+            options["num_ctx"] = self._num_ctx
         body: dict[str, Any] = {
             "model": self._model,
             "messages": [{"role": "user", "content": prompt.text}],
@@ -425,6 +517,30 @@ class DirectProvider(Provider):
             else None
         )
         return text, usage
+
+
+def context_tight(prompt_tokens: int, max_tokens: int, num_ctx: int | None, purpose: str) -> bool:
+    """True, with a warning, when the prompt plus the largest allowed answer exceed num_ctx.
+
+    Ollama doesn't fail then: it drops the start of the prompt or stops the answer early,
+    so the only sign is this check.
+    """
+    if not num_ctx or prompt_tokens + max_tokens <= num_ctx:
+        return False
+    log.warning(
+        "%s: prompt %d tokens + max answer %d > num_ctx %d; Ollama may cut the prompt or answer",
+        purpose,
+        prompt_tokens,
+        max_tokens,
+        num_ctx,
+    )
+    return True
+
+
+def _describe(exc: BaseException) -> str:
+    """Exception text with its type: some (httpx timeouts) have an empty message."""
+    text = str(exc).strip()
+    return f"{type(exc).__name__}: {text}" if text else type(exc).__name__
 
 
 # --------------------------------------------------------------------------- mock
@@ -461,6 +577,17 @@ class MockProvider(Provider):
             answer = heuristics.diagnose(prompt.context)
             answer.pop("proposed_fix", None)
             text = json.dumps(answer)
+        elif prompt.purpose == "verify":
+            # The rules can't review a fix; the mock accepts so the pipeline can be exercised.
+            refs = prompt.context.get("refs", [])
+            text = json.dumps(
+                {
+                    "checks": [
+                        {"ref": r, "kind": "error", "explained": True, "why": "mock"} for r in refs
+                    ],
+                    "verdict": "accept",
+                }
+            )
         else:
             text = json.dumps(heuristics.fix(prompt.context))
         return Completion.with_estimate(
@@ -484,8 +611,10 @@ def make_provider(settings: Settings) -> Provider:
                 raise ProviderError(f"{router_error}; no direct fallback: {direct_error}") from None
     if settings.llm_provider == "direct":
         return DirectProvider(settings)
+    if settings.llm_provider == "gemini":
+        return DirectProvider(replace(settings, direct_api="gemini"))
     if settings.llm_provider == "mock":
         return MockProvider()
     raise ProviderError(
-        f"LLM_PROVIDER must be router, direct or mock, not {settings.llm_provider!r}"
+        f"LLM_PROVIDER must be router, direct, gemini or mock, not {settings.llm_provider!r}"
     )

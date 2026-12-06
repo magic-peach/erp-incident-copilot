@@ -280,6 +280,51 @@ def diagnose(ctx: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+MAX_CANDIDATES = 3
+RULES = ("auth", "job", "idoc", "config", "master_data")
+
+
+def candidates(ctx: dict[str, Any]) -> list[dict[str, Any]]:
+    """The rules as a candidate generator (HYBRID=on): up to 3 distinct diagnoses.
+
+    Every rule runs (not only the first that fires), on the evidence the tools returned;
+    nothing here sees labels. Each candidate has a category, the object, the evidence IDs
+    it cites, a proposed change set and a short rationale. A ticket for another system
+    gets no candidates. The model confirms or rejects each one; the answer it gives still
+    goes through every validation check.
+    """
+    ticket: dict[str, Any] = ctx["ticket"]
+    evidence: list[Record] = ctx["evidence"]
+    if ticket["system"] != LANDSCAPE_SYSTEM:
+        return []
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    rules = (_rule_auth, _rule_job, _rule_idoc, _rule_config, _rule_master_data)
+    for name, rule in zip(RULES, rules, strict=True):
+        answer = rule(ticket, evidence)
+        if answer is None or not answer.get("root_cause_object"):
+            continue
+        obj = str(answer["root_cause_object"])
+        if obj in seen:
+            continue
+        seen.add(obj)
+        fix_ = answer.get("proposed_fix") or {}
+        out.append(
+            {
+                "rule": name,
+                "category": answer["root_cause_category"],
+                "object": obj,
+                "cited": [e["id"] for e in answer["evidence"]],
+                "fix_type": fix_.get("type", ""),
+                "change_set": fix_.get("change_set", []),
+                "rationale": answer["root_cause"],
+            }
+        )
+        if len(out) == MAX_CANDIDATES:
+            break
+    return out
+
+
 def fix(ctx: dict[str, Any]) -> dict[str, Any]:
     """The fix call: the change set the rules would propose for the same evidence.
 

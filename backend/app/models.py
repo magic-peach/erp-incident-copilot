@@ -167,6 +167,10 @@ class LLMCall(BaseModel):
     tokens_estimated: bool = True
     # USD as reported by the provider (the router); None means the eval prices the tokens.
     cost_usd: float | None = None
+    # Ollama only: the context size sent with the call, and whether the prompt plus the
+    # largest allowed answer exceeded it (Ollama would cut the prompt or the answer).
+    num_ctx: int | None = None
+    context_tight: bool = False
 
     @property
     def total_tokens(self) -> int:
@@ -180,6 +184,10 @@ class FixAttempt(BaseModel):
     ok: bool
     problems: list[str] = Field(default_factory=list)
     matched_suggestion: str | None = None
+    # The change set tried (so the eval can score fixes the verifier rejected).
+    change_set: list[dict[str, Any]] | None = None
+    # VERIFIER=on: {"verdict": "accept"|"reject", "unexplained": [...], "notes": [...]}.
+    verifier: dict[str, Any] | None = None
 
 
 class Investigation(BaseModel):
@@ -195,6 +203,11 @@ class Investigation(BaseModel):
     draft: DiagnosisDraft | None = None
     fix_attempts: list[FixAttempt] = Field(default_factory=list)
     fix_suggestions: list[dict[str, Any]] = Field(default_factory=list)
+    # HYBRID=on: rule candidates shown, the model's verdicts and which path won.
+    hybrid: dict[str, Any] | None = None
+    # VOTES>1: each sample's (category, object) answer and the share that agreed.
+    votes: list[dict[str, Any]] = Field(default_factory=list)
+    vote_agreement: float | None = None
 
     def evidence_pool(self) -> dict[str, EvidenceRecord]:
         """All records the tools returned, keyed by evidence ID."""

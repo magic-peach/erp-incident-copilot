@@ -128,6 +128,28 @@ def _examples() -> str:
 # --------------------------------------------------------------------------- plan
 
 
+_STR: dict[str, Any] = {"type": "string"}
+_MAP: dict[str, Any] = {"type": "object", "additionalProperties": {"type": "string"}}
+# Every tool argument, all optional. A bare {"type": "object"} reads as "no fields" to
+# Gemini's structured output, which then always returns "args": {}.
+TOOL_ARGS_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "job_name": _STR,
+        "date": _STR,
+        "date_range": _STR,
+        "program": _STR,
+        "table": _STR,
+        "filters": _MAP,
+        "user": _STR,
+        "idoc_number": _STR,
+        "object_type": _STR,
+        "key": _STR,
+        "org": _MAP,
+        "query": _STR,
+    },
+}
+
 PLAN_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
@@ -136,7 +158,7 @@ PLAN_SCHEMA: dict[str, Any] = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"tool": {"type": "string"}, "args": {"type": "object"}},
+                "properties": {"tool": {"type": "string"}, "args": TOOL_ARGS_SCHEMA},
                 "required": ["tool", "args"],
             },
         },
@@ -222,12 +244,54 @@ DIAGNOSE_SCHEMA: dict[str, Any] = {
 }
 
 
+# HYBRID=on: the same reply plus a verdict on each rule candidate.
+DIAGNOSE_HYBRID_SCHEMA: dict[str, Any] = {
+    **DIAGNOSE_SCHEMA,
+    "properties": {
+        **DIAGNOSE_SCHEMA["properties"],
+        "candidate_verdicts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "candidate": {"type": "string"},
+                    "verdict": {"type": "string", "enum": ["confirm", "reject"]},
+                    "why": {"type": "string"},
+                },
+                "required": ["candidate", "verdict", "why"],
+            },
+        },
+        "chosen_candidate": {"type": ["string", "null"]},
+    },
+    "required": [*DIAGNOSE_SCHEMA["required"], "candidate_verdicts", "chosen_candidate"],
+}
+
+
+def _candidates_block(candidates: list[str] | None) -> str:
+    if not candidates:
+        return ""
+    body = "\n".join(candidates)
+    return f"""
+Rule-based candidates. A rule set proposed these from the same evidence. Rules are often
+fooled by a misleading symptom or by a decoy in the logs, so check each one against the
+evidence before you use it:
+{body}
+For each candidate give a verdict in candidate_verdicts ("confirm" if the evidence supports
+it, "reject" if it contradicts or doesn't explain the ticket), citing evidence numbers in
+"why". Then give your own final diagnosis below: you may keep a confirmed candidate (set
+chosen_candidate to its ID), edit one, or give a different answer (chosen_candidate null)
+if every candidate is contradicted by the evidence. Your final answer is checked exactly like
+any other answer.
+"""
+
+
 def diagnose_prompt(
     ticket: Ticket,
     refs: References,
     schemas: list[TableSchema],
     writable: list[str],
     feedback: str | None = None,
+    candidates: list[str] | None = None,
 ) -> str:
     """Ask for the diagnosis only (no fix), answering with numbers from the two lists."""
     retry = (
@@ -256,7 +320,7 @@ what changed, never as the root-cause object.
 
 Investigation playbooks by category:
 {_playbooks()}
-{_examples()}{retry}
+{_examples()}{_candidates_block(candidates)}{retry}
 Rules:
 1. Every sentence of root_cause must cite at least one evidence number inline, like
    "The step user is locked [E2]." Only cite numbers from the evidence list.
@@ -277,7 +341,16 @@ Do not propose a fix yet; that is a separate step.
 Reply with one JSON object and nothing else:
 {{"root_cause": "... [E1] ...", "root_cause_category": "...", "root_cause_object_index": 1,
  "evidence": [{{"ref": 1, "why": "..."}}], "confidence": 0.0, "escalate": false,
- "escalation_reason": null}}"""
+ "escalation_reason": null{_candidate_fields(candidates)}}}"""
+
+
+def _candidate_fields(candidates: list[str] | None) -> str:
+    if not candidates:
+        return ""
+    return (
+        ',\n "candidate_verdicts": [{"candidate": "C1", "verdict": "confirm", "why": "... [E2]"}],'
+        '\n "chosen_candidate": "C1"'
+    )
 
 
 # --------------------------------------------------------------------------- fix
@@ -287,8 +360,9 @@ _OP_SCHEMA: dict[str, Any] = {
     "properties": {
         "op": {"type": "string", "enum": ["insert_row", "update_row", "add_auth_value"]},
         "table": {"type": "string"},
-        "key": {"type": "object"},
-        "values": {"type": "object"},
+        # Maps, not bare objects: Gemini reads a bare object as "no fields" and returns {}.
+        "key": _MAP,
+        "values": {"type": "object", "additionalProperties": {}},
         "field": {"type": "string"},
         "old": {},
         "new": {},
@@ -377,3 +451,60 @@ def parse_json_object(text: str) -> dict[str, Any]:
     if not isinstance(obj, dict):
         raise ValueError("reply is not a JSON object")
     return obj
+
+
+# --------------------------------------------------------------------------- verify
+
+VERIFY_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "checks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "ref": {"type": "string"},
+                    "kind": {"type": "string", "enum": ["error", "context"]},
+                    "explained": {"type": "boolean"},
+                    "why": {"type": "string"},
+                },
+                "required": ["ref", "kind", "explained", "why"],
+            },
+        },
+        "verdict": {"type": "string", "enum": ["accept", "reject"]},
+    },
+    "required": ["checks", "verdict"],
+}
+
+
+def verify_prompt(ticket: Ticket, root_cause: str, errors: list[str], diff: list[str]) -> str:
+    """Ask whether the dry-run diff explains each cited error. It can only reject a fix."""
+    error_lines = "\n".join(errors)
+    diff_lines = "\n".join(diff) or "(no rows change)"
+    return f"""You are reviewing a proposed fix before a consultant sees it. Be strict.
+
+{_ticket_block(ticket)}
+
+Diagnosis: {root_cause}
+
+Records the diagnosis cites (V1, V2, ...):
+{error_lines}
+
+What the fix would change (dry run, before -> after):
+{diff_lines}
+
+Check EVERY record above:
+1. "kind": "error" if it records a failure or symptom (an error message, a cancelled job, an
+   error status, a failed authorization check); "context" if it is reference data shown to
+   support the diagnosis (a master-data or config row, a change document).
+2. For an error, "explained": true only if this change removes its cause, so that repeating
+   the failed step would not produce this error again. The change usually edits a different
+   row from the one the error is logged on (an IDoc error is fixed in its configuration, a
+   cancelled job by fixing what it needed); that is expected and is not a reason to reject.
+   Set "explained": false if the change leaves the cause in place, fixes something that would
+   not produce this error, or you can't tell. For context records set "explained": true.
+In "why", quote what in the record or the diff decides it.
+verdict is "accept" only if every error is explained and at least one record is an error.
+
+Reply with one JSON object and nothing else:
+{{"checks": [{{"ref": "V1", "kind": "error", "explained": true, "why": "..."}}], "verdict": "accept"}}"""

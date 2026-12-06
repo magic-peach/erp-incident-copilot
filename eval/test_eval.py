@@ -89,7 +89,12 @@ def test_threshold_outcome() -> None:
         fix_valid_attempt=1,
     )
     assert outcome(right, 0.5) and not outcome(right, 0.6)
-    esc = _s(should_escalate=True, draft_made=True, draft_confidence=0.55, fix_valid_attempt=1)
+    esc = _s(
+        should_escalate=True,
+        draft_made=True,
+        draft_confidence=0.55,
+        fix_valid_attempt=1,
+    )
     assert outcome(esc, 0.6) and not outcome(esc, 0.5)
 
 
@@ -141,3 +146,148 @@ def test_oracle_evidence_has_the_labels_and_fixed_decoys() -> None:
     for key in truth[tid]["key_evidence"]:
         assert key in ids
     assert len(ids) >= 8 + 1
+
+
+def test_counting_provider_enforces_the_budget() -> None:
+    from replay import BudgetExhausted, CountingProvider
+
+    p = CountingProvider(MockProvider(scripted=["{}"] * 5), limit=2)
+    prompt = Prompt("plan", "x")
+    asyncio.run(p.complete(prompt))
+    asyncio.run(p.complete(prompt))
+    with pytest.raises(BudgetExhausted):
+        asyncio.run(p.complete(prompt))
+    assert p.used == 2
+
+
+def test_correct_change_matches_the_labelled_row() -> None:
+    from scoring import correct_change
+
+    gt = {
+        "should_escalate": False,
+        "root_cause_object": "T001K/BWKEY=1100",
+        "expected_fix_type": "insert_row",
+        "expected_change_set": None,
+    }
+    ok = [{"op": "insert_row", "table": "T001K", "key": {"BWKEY": "1100"}, "values": {}}]
+    wrong = [{"op": "insert_row", "table": "T001K", "key": {"BWKEY": "9999"}, "values": {}}]
+    assert correct_change(ok, gt) and not correct_change(wrong, gt)
+    assert not correct_change(ok, {**gt, "should_escalate": True})
+
+
+def test_stopped_run_resumes_without_redoing_tickets(tmp_path: Path) -> None:
+    import os
+    import subprocess
+
+    env = {**os.environ, "EVAL_REPORTS_DIR": str(tmp_path), "LLM_PROVIDER": "mock"}
+    ids = split_ids("dev")[:6]
+    cmd = [
+        sys.executable,
+        str(EVAL / "replay.py"),
+        "--split",
+        "dev",
+        "--max-calls",
+        "8",
+    ]
+    first = subprocess.run([*cmd, "--tickets", *ids], env=env, capture_output=True, text=True)
+    assert first.returncode == 3, first.stderr
+    (run_id,) = [d.name for d in (tmp_path / ".runs").iterdir()]
+    done = len((tmp_path / ".runs" / run_id / "scores.jsonl").read_text().splitlines())
+    assert 0 < done < 6
+    assert len(list(tmp_path.glob("*-partial.md"))) == 1
+    second = subprocess.run(
+        [
+            sys.executable,
+            str(EVAL / "replay.py"),
+            "--resume",
+            run_id,
+            "--max-calls",
+            "200",
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert second.returncode == 0, second.stderr
+    assert "(6 of 6 ticket runs done)" in second.stdout
+    assert not (tmp_path / ".runs" / run_id).exists()
+    final = [p for p in tmp_path.glob("*.md") if "partial" not in p.name and p.name != "INDEX.md"]
+    (report,) = final
+    text = report.read_text()
+    assert "| Session 1 |" in text and "| Session 2 |" in text
+
+
+def test_ablation_maps_recorded_flags_to_configs() -> None:
+    from ablation import config_of
+
+    assert config_of({"features": {"votes": 1}}) == "baseline"
+    full = {"tool_hints": True, "hybrid": True, "votes": 3, "verifier": True}
+    assert config_of({"features": full}) == "full"
+    assert config_of({"features": {**full, "hybrid": False}}) == "custom"
+
+
+def test_rejection_kinds_seen_in_the_llama_run() -> None:
+    assert rejection_kind("diagnose attempt 1: E2 cited, but the evidence list is empty") == (
+        "diagnose: number outside the lists"
+    )
+    assert rejection_kind("fix attempt 2: op 1 (update_row): T001 has no field AFKURS") == (
+        "fix: dry run: unknown table or field"
+    )
+    msg = (
+        "fix attempt 1: op 1 (update_row): AGR_1251 {'AGR_NAME': 'Z', 'FIELD': 'BWART'} "
+        "VALUES is ['101', '261'], not '101, 261'"
+    )
+    assert rejection_kind(msg) == "fix: dry run: old value mismatch"
+
+
+def test_gemini_quota_counts_todays_sessions_once_per_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import replay
+    from replay import CountingProvider, DailyQuotaExhausted
+
+    monkeypatch.setattr(replay, "REPORTS", tmp_path)
+    # 2026-12-06 07:30 UTC is still 2026-12-05 in Pacific time; 08:30 UTC is the 6th.
+    old = {"start": "2026-12-06T07:30:00+00:00", "calls": 400}
+    new = {"start": "2026-12-06T08:30:00+00:00", "calls": 120}
+    meta = {"provider": "gemini", "run_id": "r1", "sessions": [old, new]}
+    (tmp_path / "a.scores.json").write_text(json.dumps({"meta": meta, "scores": []}))
+    # The same run's checkpoint is newer and wins over its partial report.
+    (tmp_path / ".runs" / "r1").mkdir(parents=True)
+    later = {**meta, "sessions": [old, new, {"start": "2026-12-06T09:00:00+00:00", "calls": 5}]}
+    (tmp_path / ".runs" / "r1" / "spec.json").write_text(json.dumps(later))
+    other = {"provider": "direct", "run_id": "r2", "sessions": [new]}
+    (tmp_path / "b.scores.json").write_text(json.dumps({"meta": other, "scores": []}))
+    assert replay.gemini_calls_on("2026-12-05") == 400
+    assert replay.gemini_calls_on("2026-12-06") == 125
+
+    p = CountingProvider(MockProvider(scripted=["{}"] * 5), limit=None, quota_left=1)
+    asyncio.run(p.complete(Prompt("plan", "x")))
+    with pytest.raises(DailyQuotaExhausted):
+        asyncio.run(p.complete(Prompt("plan", "x")))
+
+
+def test_verifier_rates_keep_design_tickets_apart() -> None:
+    from report import VERIFIER_DESIGN_TICKETS, _feature_sections
+
+    from app.config import Features
+
+    seen = sorted(VERIFIER_DESIGN_TICKETS)[0]
+    scores = [
+        _s(ticket_id=seen, ver_reject_correct=2),
+        _s(ticket_id="T-2001", ver_accept_correct=3, ver_reject_wrong=1),
+    ]
+    truth = {t: {"root_cause_category": "job"} for t in (seen, "T-2001")}
+    text = "\n".join(_feature_sections(scores, truth, Features(verifier=True)))
+    unseen_row = next(line for line in text.splitlines() if line.startswith("| Unseen"))
+    design_row = next(line for line in text.splitlines() if line.startswith("| Used during"))
+    assert unseen_row.split(" | ")[1:5] == ["3", "0", "0", "1"]
+    assert design_row.split(" | ")[3] == "2"
+    assert seen in text
+
+
+def test_cassette_path_is_shown_relative_inside_the_repo_only(tmp_path: Path) -> None:
+    from replay import REPO, _shown_path
+
+    assert _shown_path(REPO / "eval" / "x.json.gz") == "eval/x.json.gz"
+    assert _shown_path(tmp_path / "x.json.gz") == str((tmp_path / "x.json.gz").resolve())
