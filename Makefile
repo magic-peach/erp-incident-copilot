@@ -67,12 +67,13 @@ data: ## Regenerate the dev/test tickets and landscape in data/gen (deterministi
 data-check: ## Fail if data/gen differs from what data/generate.py produces
 	$(PY) data/generate.py && git diff --exit-code --stat -- data/gen data/splits.json
 
-CASSETTE := backend/tests/cassettes/legacy-router-llama3.1-8b.json.gz
+CASSETTE := backend/tests/cassettes/legacy-direct-qwen2.5-7b.json.gz
 
-cassette: ## Re-record the legacy llama cassette CI replays (needs Ollama + the router); then update eval/baseline.json
+cassette: ## Re-record the legacy qwen2.5:7b cassette CI replays (needs Ollama); then update eval/baseline.json
 	rm -f $(CASSETTE)
-	ROUTER_CONFIG=$${ROUTER_CONFIG:-$(CURDIR)/config/router.ollama.toml} $(PY) eval/replay.py --split legacy \
-		--provider router --record $(CASSETTE) --note "re-recorded CI cassette"
+	DIRECT_API=ollama DIRECT_MODEL=qwen2.5:7b OLLAMA_NUM_CTX=8192 PYTHONUNBUFFERED=1 \
+		$(PY) eval/replay.py --split legacy --provider direct --record $(CASSETTE) \
+		--note "re-recorded CI cassette"
 
 qwen-eval: ## Replay a split with qwen2.5:7b via direct Ollama (schema-constrained, 8k context)
 	DIRECT_API=ollama DIRECT_MODEL=qwen2.5:7b OLLAMA_NUM_CTX=8192 PYTHONUNBUFFERED=1 \

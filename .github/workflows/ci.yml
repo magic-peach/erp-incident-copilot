@@ -35,11 +35,11 @@ jobs:
         run: |
           python eval/replay.py --split legacy --no-report
           python eval/replay.py --split dev --no-report
-      - name: Replay the recorded llama run (cassette) against the baseline
+      - name: Replay the recorded qwen2.5:7b run (cassette) against the baseline
         working-directory: .
         run: >
           python eval/replay.py --split legacy --no-report
-          --cassette backend/tests/cassettes/legacy-router-llama3.1-8b.json.gz
+          --cassette backend/tests/cassettes/legacy-direct-qwen2.5-7b.json.gz
           --check eval/baseline.json
 
   frontend:

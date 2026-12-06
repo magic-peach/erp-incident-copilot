@@ -343,9 +343,11 @@ its catch rate (wrong fixes rejected) and false-rejection rate (correct fixes re
   Ollama models loaded, so a run spread over days says so. Before starting, the replay prints
   the expected and worst-case number of model calls.
 - **Cassettes.** `--record` saves every reply under a hash of its prompt; `--cassette` replays
-  one with no model, and CI replays the recorded legacy llama run against `eval/baseline.json`.
-  A prompt change makes the replay stop with a cassette miss: re-record with
-  `make cassette` (needs Ollama and the router) and update the baseline in the same commit.
+  one with no model, and CI replays the recorded legacy qwen2.5:7b run (direct Ollama, 8,192-token
+  context) against `eval/baseline.json`. A prompt change makes the replay stop with a cassette
+  miss: re-record with `make cassette` (needs Ollama) and update the baseline in the same
+  commit. The first cassette was a llama3.1:8b run through the router (4,096-token context); it
+  was retired when the phase 3 prompts changed, since llama3.1:8b is no longer evaluated.
 
 ## Extension points
 
