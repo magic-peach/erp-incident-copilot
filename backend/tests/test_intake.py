@@ -204,3 +204,30 @@ def test_intake_is_off_by_default(tmp_path: Path) -> None:
     client = TestClient(create_app(s))
     assert client.post("/intake/email", content=b"x").status_code == 404
     assert client.post("/intake/slack/events", content=b"{}").status_code == 404
+
+
+def test_replies_go_to_the_runtime_outbox_by_default(settings) -> None:  # type: ignore[no-untyped-def]
+    s = replace(settings, intake_outbox=None, smtp_host="")
+    msg = intake.parse_email(_mail("[P3] x", "y", "<e@x>"))
+    where = intake.send_email(s, intake.reply_email(s, msg, intake.ticket_from(msg, "T-8010")))
+    assert Path(where).parent == s.runtime_dir / "intake" / "outbox"
+    assert b"http://console.test/tickets/T-8010" in Path(where).read_bytes()
+
+
+def test_own_replies_and_auto_mail_never_become_tickets(settings, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    # With Mailpit, our replies land in the same inbox the poll reads.
+    client = TestClient(create_app(settings))
+    client.post("/intake/email", content=_mail("[P2] GR blocked", "Plant 1100.", "<f@x>"))
+    (reply,) = (tmp_path / "outbox").glob("*.eml")
+    assert b"Auto-Submitted: auto-replied" in reply.read_bytes()
+    again = client.post("/intake/email", content=reply.read_bytes()).json()
+    assert again["ignored"] and again["ticket"] is None
+    bounce = _mail("Out of office", "Back Monday.", "<g@x>").replace(
+        b"Subject:", b"Auto-Submitted: auto-generated\nSubject:", 1
+    )
+    assert client.post("/intake/email", content=bounce).json()["ignored"]
+    spoof = _mail("Hi", "x", "<h@x>", sender="support@demo.local")
+    assert client.post("/intake/email", content=spoof).json()["ignored"]
+    assert [t["id"] for t in client.get("/tickets").json() if t.get("source") == "email"] == [
+        "T-8001"
+    ]

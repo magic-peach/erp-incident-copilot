@@ -88,10 +88,34 @@ curl -s -X POST --data-binary @/tmp/demo.eml localhost:8000/intake/email
 
 - The response contains the new ticket (`T-8001`, P1, WMS), and the queue shows it
   "via Email".
-- With no `SMTP_HOST`, the reply is not sent. Set `INTAKE_OUTBOX=/tmp/outbox` to see the `.eml`
-  reply with its console link.
+- By default the reply is written to `runtime/intake/outbox/` as an `.eml` file with the
+  console link (`INTAKE_OUTBOX` moves it). Nothing is sent anywhere.
 - Posting the same message again returns the same ticket. Slack events work the same way at
   `/intake/slack/events`, with a signature check (see `backend/tests/test_intake.py`).
+
+### Optional: a real inbox with Mailpit
+
+Mailpit is a local test mail server. It runs only under the `email` profile, uses a pinned
+version, binds to 127.0.0.1, and has no relay configured, so no mail leaves the machine.
+
+```bash
+docker compose --profile email up -d mailpit     # SMTP on 127.0.0.1:1025, inbox on :8025
+SMTP_HOST=localhost MAILPIT_API=http://localhost:8025 INTAKE=on make dev
+```
+
+1. Send a mail into Mailpit, from any client or with Python:
+
+   ```bash
+   python3 -c "import smtplib; smtplib.SMTP('localhost', 1025).sendmail('asha@plant.example', \
+     ['support@demo.local'], open('/tmp/demo.eml','rb').read())"
+   ```
+
+2. Run `curl -s -X POST localhost:8000/intake/email/poll`. It reads new messages from the
+   Mailpit API and makes one ticket per message.
+3. Open http://127.0.0.1:8025. The reply with the console link is in the inbox.
+
+Inside Docker (`docker compose --profile email up`), use `SMTP_HOST=mailpit` and
+`MAILPIT_API=http://mailpit:8025` instead. `docker compose down` stops it.
 
 ## Reset
 

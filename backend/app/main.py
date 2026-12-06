@@ -381,6 +381,9 @@ def create_app(
 
     def take_email(raw: bytes) -> dict[str, Any]:
         msg = intake.parse_email(raw)
+        if intake.is_own_or_automated(settings, msg):
+            store.audit("system", "intake.ignored", message_id=msg.origin, sender=msg.sender)
+            return {"ticket": None, "created": False, "reply": None, "ignored": True}
         t, created = add_ticket(
             lambda tid: intake.ticket_from(msg, tid), "email", msg.origin, sender=msg.sender
         )

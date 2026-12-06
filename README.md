@@ -198,7 +198,7 @@ Each is behind a flag and stays off until a real run measures it. Details are in
 | `MEMORY=on` | similar past fixes (rolled-back ones as negatives) as citable `memory:FIX-…` records; current evidence is still required in every sentence | "Similar past fixes", `/fixes` |
 | `BLAST_RADIUS=on` | processes, dependent rows, jobs, users and the rollback plan above each diff; high-risk approvals need a typed phrase and a comment | ticket page |
 | `AUDITOR=on` | config findings with no ticket (QAS drift, SoD, locked job users, number ranges, …); one click makes a ticket | `/findings` |
-| `INTAKE=on` | tickets from email (raw, `.eml` folder or a Mailpit API) and signed Slack events, with one reply each | source badge |
+| `INTAKE=on` | tickets from email (raw or an `.eml` folder) and signed Slack events, with one reply each, written to `runtime/intake/outbox/` by default; opt-in local inbox via `docker compose --profile email` (Mailpit, pinned, 127.0.0.1 only) and `SMTP_HOST` / `MAILPIT_API` | source badge |
 | (always) | outcomes from the audit log, with CSV export; hours saved is labelled an estimate | `/dashboard` |
 | (data) | planning and WMS systems with their own tools, for incidents whose cause is in another system | — |
 

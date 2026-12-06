@@ -80,7 +80,7 @@ class Settings:
     console_url: str = "http://localhost:3000"  # links in intake replies
     support_address: str = "support@demo.local"  # INTAKE_ADDRESS
     intake_inbox: Path | None = None  # INTAKE_INBOX: folder of .eml files to read
-    intake_outbox: Path | None = None  # INTAKE_OUTBOX: replies written here when no SMTP
+    intake_outbox: Path | None = None  # INTAKE_OUTBOX (default runtime/intake/outbox)
     smtp_host: str = ""  # SMTP_HOST: send replies through this server (e.g. Mailpit)
     smtp_port: int = 1025  # SMTP_PORT
     mailpit_api: str = ""  # MAILPIT_API: read inbound mail from Mailpit's REST API

@@ -56,6 +56,7 @@ class IntakeMessage(BaseModel):
     body: str
     reply_to: str = ""  # email address, or Slack channel id
     thread: str = ""  # Slack thread ts
+    automated: bool = False  # Auto-Submitted mail (RFC 3834), e.g. our own replies
 
 
 def _clean(text: str, limit: int) -> str:
@@ -98,7 +99,15 @@ def parse_email(raw: bytes) -> IntakeMessage:
         subject=str(mail.get("Subject", "")),
         body=str(body),
         reply_to=address,
+        automated=str(mail.get("Auto-Submitted", "no")).strip().lower() != "no",
     )
+
+
+def is_own_or_automated(settings: Settings, msg: IntakeMessage) -> bool:
+    """Mail intake must not answer: our own replies (which land in the same Mailpit inbox)
+    and any auto-submitted message. Answering them would make a ticket per reply, forever."""
+    own = parseaddr(settings.support_address)[1].lower()
+    return msg.automated or msg.sender.lower() == own
 
 
 def reply_email(settings: Settings, msg: IntakeMessage, ticket: Ticket) -> EmailMessage:
@@ -106,6 +115,7 @@ def reply_email(settings: Settings, msg: IntakeMessage, ticket: Ticket) -> Email
     out["From"] = settings.support_address
     out["To"] = msg.reply_to
     out["Subject"] = f"[{ticket.id}] {ticket.title}"
+    out["Auto-Submitted"] = "auto-replied"
     if msg.origin and not msg.origin.startswith("sha256:"):
         out["In-Reply-To"] = msg.origin
     out.set_content(
@@ -117,16 +127,19 @@ def reply_email(settings: Settings, msg: IntakeMessage, ticket: Ticket) -> Email
 
 
 def send_email(settings: Settings, mail: EmailMessage) -> str:
-    """Send through SMTP_HOST (e.g. Mailpit on port 1025), else write it to the outbox."""
+    """Write the reply to the outbox folder (the default), or send it through SMTP_HOST.
+
+    The outbox is INTAKE_OUTBOX, or ``runtime/intake/outbox`` when that is unset. SMTP is
+    opt-in: set SMTP_HOST (e.g. the local Mailpit from ``docker compose --profile email``).
+    """
     if settings.smtp_host:
         with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as smtp:
             smtp.send_message(mail)
         return f"smtp://{settings.smtp_host}:{settings.smtp_port}"
-    if settings.intake_outbox is None:
-        return "not sent (no SMTP_HOST or INTAKE_OUTBOX)"
-    settings.intake_outbox.mkdir(parents=True, exist_ok=True)
+    outbox = settings.intake_outbox or settings.runtime_dir / "intake" / "outbox"
+    outbox.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
-    path = settings.intake_outbox / f"{stamp}-{mail['Subject'].split(']')[0].strip('[')}.eml"
+    path = outbox / f"{stamp}-{mail['Subject'].split(']')[0].strip('[')}.eml"
     path.write_bytes(mail.as_bytes())
     return str(path)
 
