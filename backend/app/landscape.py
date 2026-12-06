@@ -1,7 +1,8 @@
 """Access to the mock SAP landscape on disk, and the evidence-ID scheme.
 
 Tables are JSON files: ``{"table", "description", "key", "rows"}`` under
-``config/``, ``auth/``, ``master/`` and ``idoc/``. The read helpers here are used
+``config/``, ``auth/``, ``master/`` and ``idoc/`` (system S4-PRD), and in a cross-system
+landscape also ``planning/`` (system PLAN, tables PLAN_*) and ``wms/`` (WMS, WMS_*). The read helpers here are used
 by the read-only tools; only ``fixes/applier.py`` calls ``save_table``.
 """
 
@@ -14,7 +15,25 @@ from pathlib import Path
 from typing import Any
 
 # Folder -> evidence ID prefix.
-TABLE_FOLDERS: dict[str, str] = {"config": "config", "auth": "auth", "master": "md", "idoc": "idoc"}
+TABLE_FOLDERS: dict[str, str] = {
+    "config": "config",
+    "auth": "auth",
+    "master": "md",
+    "idoc": "idoc",
+    "planning": "plan",
+    "wms": "wms",
+}
+MAIN_SYSTEM = "S4-PRD"
+# Connected systems: table-name prefix -> system. Every other table is in MAIN_SYSTEM.
+CONNECTED_SYSTEMS: dict[str, str] = {"PLAN_": "PLAN", "WMS_": "WMS"}
+
+
+def system_of(table: str) -> str:
+    """The system a table belongs to, from its name (PLAN_* -> PLAN, WMS_* -> WMS)."""
+    for prefix, system in CONNECTED_SYSTEMS.items():
+        if table.upper().startswith(prefix):
+            return system
+    return MAIN_SYSTEM
 
 
 @dataclass

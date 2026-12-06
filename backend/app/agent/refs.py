@@ -22,7 +22,7 @@ _EVIDENCE_REF = re.compile(r"\[\s*E(\d+)\s*\]", re.IGNORECASE)
 def evidence_object(evidence_id: str) -> str | None:
     """The object an evidence ID points at (``config:T001K/BWKEY=1100#absent`` -> ``T001K/BWKEY=1100``)."""
     prefix, _, rest = evidence_id.partition(":")
-    if prefix not in ("config", "auth", "md") or rest.startswith("SU53/"):
+    if prefix not in ("config", "auth", "md", "plan", "wms") or rest.startswith("SU53/"):
         return None
     return rest.removesuffix("#absent")
 

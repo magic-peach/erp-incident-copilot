@@ -128,7 +128,7 @@ class Investigator:
         for attempt in (1, 2):
             prompt = Prompt(
                 "plan",
-                plan_prompt(ticket, shown, notes, budget, feedback),
+                plan_prompt(ticket, shown, notes, budget, feedback, self.tools.specs),
                 context={
                     "ticket": ticket.model_dump(),
                     "evidence": [r.model_dump() for r in records],

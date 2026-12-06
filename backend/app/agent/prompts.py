@@ -12,7 +12,7 @@ import re
 from typing import Any
 
 from app.agent.refs import References
-from app.agent.tools import TOOL_SPECS
+from app.agent.tools import TOOL_SPECS, ToolSpec
 from app.fixes.context import FixContext
 from app.landscape import TableSchema
 from app.models import DiagnosisDraft, EvidenceRecord, Ticket
@@ -23,6 +23,21 @@ LANDSCAPE_NOTE = (
     "It holds config tables, user authorizations, master data, IDocs, SM37 job logs, the SM21 "
     "system log and ST22 short dumps. There is no performance data (no ST03/STAD) and no source code."
 )
+
+# Added to the landscape note only when the snapshot also holds the connected systems.
+CROSS_NOTE = (
+    " The snapshot also holds two connected systems: the planning system PLAN (tables PLAN_*, "
+    "evidence IDs plan:...) and the warehouse system WMS (tables WMS_*, IDs wms:...). A ticket "
+    "can show a symptom in one system while the cause is in another: follow the interface to "
+    "the system where the data is wrong. The root cause and the fix are in that one system; "
+    "a fix never changes two systems."
+)
+CROSS_SYSTEMS = f"{LANDSCAPE_SYSTEM}, PLAN or WMS"
+
+
+def _is_cross(writable: list[str]) -> bool:
+    return any(t.startswith(("PLAN_", "WMS_")) for t in writable)
+
 
 # One short investigation path per category: what to look at, in order.
 PLAYBOOKS: dict[str, str] = {
@@ -174,20 +189,23 @@ def plan_prompt(
     notes: list[str],
     budget_left: int,
     feedback: str | None = None,
+    tools: list[ToolSpec] | None = None,
 ) -> str:
     """Ask the model which read-only tools to call next (``feedback``: why the last reply failed).
 
     ``evidence`` should already be ranked and trimmed (see ``evidence_rank``).
     """
-    tools = "\n".join(f"- {t.signature}: {t.purpose}" for t in TOOL_SPECS)
+    specs = tools if tools is not None else TOOL_SPECS
+    cross = any(t.name in ("lookup_planning", "lookup_wms") for t in specs)
+    tool_text = "\n".join(f"- {t.signature}: {t.purpose}" for t in specs)
     note_text = "\n".join(f"- {n}" for n in notes) or "(none)"
     return f"""You are an SAP application-management L2 consultant investigating a support ticket.
-{LANDSCAPE_NOTE}
+{LANDSCAPE_NOTE}{CROSS_NOTE if cross else ""}
 
 {_ticket_block(ticket)}
 
 Read-only tools you can call:
-{tools}
+{tool_text}
 
 Most relevant evidence collected so far:
 {format_evidence(evidence)}
@@ -300,8 +318,9 @@ def diagnose_prompt(
         else ""
     )
     schema_text = "\n".join(f"- {s.render()}" for s in schemas) or "(no tables in the evidence)"
+    cross = _is_cross(writable)
     return f"""You are an SAP application-management L2 consultant. Diagnose this ticket using ONLY
-the evidence below. {LANDSCAPE_NOTE}
+the evidence below. {LANDSCAPE_NOTE}{CROSS_NOTE if cross else ""}
 
 {_ticket_block(ticket)}
 
@@ -333,7 +352,7 @@ Rules:
 4. evidence lists the numbers of the records that support the root cause, with a short why.
 5. confidence is 0.0-1.0: how sure you are that the root cause and object are right.
 6. If the evidence does not show the cause, or the ticket is about a system other than
-   {LANDSCAPE_SYSTEM}, set "escalate": true, root_cause_object_index null, category "unknown"
+   {CROSS_SYSTEMS if cross else LANDSCAPE_SYSTEM}, set "escalate": true, root_cause_object_index null, category "unknown"
    if unsure, and write escalation_reason as a handover note for a human consultant: what you
    checked, what you found, what to check next.
 {_memory_rule(refs)}Do not propose a fix yet; that is a separate step.

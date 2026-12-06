@@ -133,6 +133,25 @@ TOOL_SPECS: list[ToolSpec] = [
 ]
 
 
+# Tools of the connected systems; offered only when the landscape holds those systems.
+CROSS_TOOL_SPECS: list[ToolSpec] = [
+    ToolSpec(
+        "lookup_planning",
+        "lookup_planning(table: str, filters: {field: value})",
+        "Rows of a table in the planning system PLAN (IDs plan:...): PLAN_LOCMAP (planning "
+        "location -> S4 plant), PLAN_PARAM (run parameters per planning area), PLAN_RUNLOG "
+        "(planning run log: filter on RUNDATE YYYYMMDD or PAREA). #absent as for lookup_config.",
+    ),
+    ToolSpec(
+        "lookup_wms",
+        "lookup_wms(table: str, filters: {field: value})",
+        "Rows of a table in the warehouse system WMS (IDs wms:...): WMS_WHSE (warehouse -> S4 "
+        "plant), WMS_QUEUE (outbound message queues to S4), WMS_MSGLOG (WMS message log: filter "
+        "on MSGDATE YYYYMMDD, QNAME or REF). #absent as for lookup_config.",
+    ),
+]
+
+
 class ToolBox:
     """The read-only tools, bound to one landscape directory."""
 
@@ -149,6 +168,15 @@ class ToolBox:
             "get_master_data": self.get_master_data,
             "search_logs": self.search_logs,
         }
+        if self.ls.tables_in("planning"):
+            self._dispatch["lookup_planning"] = self.lookup_planning
+        if self.ls.tables_in("wms"):
+            self._dispatch["lookup_wms"] = self.lookup_wms
+
+    @property
+    def specs(self) -> list[ToolSpec]:
+        """The tools this landscape offers, for the planner prompt."""
+        return [s for s in TOOL_SPECS + CROSS_TOOL_SPECS if s.name in self._dispatch]
 
     @property
     def names(self) -> list[str]:
@@ -219,14 +247,27 @@ class ToolBox:
 
     def lookup_config(self, table: str, filters: dict[str, str] | None = None) -> ToolResult:
         """Rows of a config table that match all filters, or an #absent record."""
+        return self._lookup("config", "lookup_config", table, filters)
+
+    def lookup_planning(self, table: str, filters: dict[str, str] | None = None) -> ToolResult:
+        """Rows of a planning-system table (PLAN), like ``lookup_config``."""
+        return self._lookup("planning", "lookup_planning", table, filters)
+
+    def lookup_wms(self, table: str, filters: dict[str, str] | None = None) -> ToolResult:
+        """Rows of a warehouse-system table (WMS), like ``lookup_config``."""
+        return self._lookup("wms", "lookup_wms", table, filters)
+
+    def _lookup(
+        self, folder: str, tool: str, table: str, filters: dict[str, str] | None
+    ) -> ToolResult:
         filters = {k.upper(): str(v) for k, v in (filters or {}).items()}
         args = {"table": table, "filters": filters}
         name = table.strip().upper()
-        if name not in self.ls.tables_in("config"):
+        if name not in self.ls.tables_in(folder):
             return ToolResult(
-                tool="lookup_config",
+                tool=tool,
                 args=args,
-                note=f"unknown config table; available: {', '.join(self.ls.tables_in('config'))}",
+                note=f"unknown {folder} table; available: {', '.join(self.ls.tables_in(folder))}",
             )
         t = self.ls.load_table(name)
         hits = [r for r in t.rows if _matches(r, filters)]
@@ -235,7 +276,7 @@ class ToolBox:
             hint = hints.table_hint(t, exact) if self.hints else None
             if set(exact) == set(t.key):
                 return ToolResult(
-                    tool="lookup_config", args=args, records=[_absent_record(t, exact)], note=hint
+                    tool=tool, args=args, records=[_absent_record(t, exact)], note=hint
                 )
             # Only a lookup by the full key proves a row is missing; a filter search that finds
             # nothing names no row, so it is not citable as a missing object.
@@ -243,12 +284,10 @@ class ToolBox:
                 f"no {name} rows match these filters. To show that a row is missing, look it "
                 f"up by the full key of {name}: {', '.join(t.key)}."
             )
-            return ToolResult(
-                tool="lookup_config", args=args, note=miss + (f" {hint}" if hint else "")
-            )
+            return ToolResult(tool=tool, args=args, note=miss + (f" {hint}" if hint else ""))
         note = f"{len(hits)} rows, showing {MAX_RECORDS}" if len(hits) > MAX_RECORDS else None
         return ToolResult(
-            tool="lookup_config",
+            tool=tool,
             args=args,
             records=[_row_record(t, r) for r in hits[:MAX_RECORDS]],
             note=note,
@@ -442,7 +481,7 @@ class ToolBox:
 
     def _resolve(self, evidence_id: str) -> EvidenceRecord | None:
         prefix, _, rest = evidence_id.partition(":")
-        if prefix in ("config", "auth", "md") and not rest.startswith("SU53/"):
+        if prefix in ("config", "auth", "md", "plan", "wms") and not rest.startswith("SU53/"):
             obj, _, frag = rest.partition("#")
             table_name, key = parse_object_key(obj)
             table = self.ls.load_table(table_name)

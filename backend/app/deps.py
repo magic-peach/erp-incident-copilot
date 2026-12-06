@@ -22,7 +22,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from app.config import REPO_ROOT
-from app.landscape import Landscape, object_key
+from app.landscape import Landscape, object_key, system_of
 from app.models import AddAuthValue, ChangeOp, InsertRow, UpdateRow
 
 Level = Literal["low", "medium", "high"]
@@ -89,12 +89,6 @@ def _rows(ls: Landscape, table: str) -> list[dict[str, Any]]:
         return ls.load_table(table).rows
     except KeyError:
         return []
-
-
-def _system_of(ls: Landscape, table: str) -> str:
-    path = ls.table_path(table)
-    folder = path.parent.name if path else ""
-    return {"planning": "PLAN", "wms": "WMS"}.get(folder, "S4-PRD")
 
 
 class _Acc:
@@ -201,7 +195,7 @@ def _row_op(
     table, key = op.table, {k: str(v) for k, v in op.key.items()}
     obj = object_key(table, key)
     acc.objects[obj] = None
-    acc.systems[_system_of(ls, table)] = None
+    acc.systems[system_of(table)] = None
     current = ls.load_table(table).find(key) if ls.table_path(table) else None
     values: dict[str, Any] = {**(current or {}), **key}
     if isinstance(op, InsertRow):
