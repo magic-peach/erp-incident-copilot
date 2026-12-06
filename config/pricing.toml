@@ -27,6 +27,11 @@ input = 0.0
 output = 0.0
 source = "runs locally on Ollama: no per-token price"
 
+[models."qwen2.5:7b"]
+input = 0.0
+output = 0.0
+source = "runs locally on Ollama: no per-token price"
+
 [models."rules-v1"]
 input = 0.0
 output = 0.0

@@ -33,6 +33,7 @@ sys.path.insert(0, str(REPO / "backend"))
 sys.path.insert(0, str(EVAL))
 
 from metrics import METRICS, STAGES, Summary, by_run, summarize  # noqa: E402
+from report import VERIFIER_DESIGN_TICKETS, _verifier_row  # noqa: E402
 from scoring import Score  # noqa: E402
 
 REPORTS = Path(os.environ.get("EVAL_REPORTS_DIR", REPO / "eval" / "reports"))
@@ -153,11 +154,13 @@ def render(entries: list[tuple[str, dict[str, Any], list[Score]] | tuple[str, No
     cost_cells = ["Model calls per ticket (mean)"]
     tok_cells = ["Tokens per ticket (mean)"]
     sec_cells = ["Seconds per ticket (mean)"]
+    usd_cells = ["Cost per ticket (USD, mean)"]
     for _name, meta, scores in entries:
         if meta is None:
             cost_cells.append("N/A")
             tok_cells.append("N/A")
             sec_cells.append("N/A")
+            usd_cells.append("N/A")
             continue
         assert isinstance(scores, list)
         answered = [s for s in scores if s.provider_error is None] or scores
@@ -165,7 +168,40 @@ def render(entries: list[tuple[str, dict[str, Any], list[Score]] | tuple[str, No
         cost_cells.append(f"{sum(s.llm_calls for s in answered) / n:.1f}")
         tok_cells.append(f"{sum(s.prompt_tokens + s.completion_tokens for s in answered) / n:.0f}")
         sec_cells.append(f"{sum(s.seconds for s in answered) / n:.1f}")
-    out += ["| " + " | ".join(c) + " |" for c in (cost_cells, tok_cells, sec_cells)]
+        usd = [s.cost_usd for s in answered]
+        usd_cells.append(
+            f"{sum(u for u in usd if u is not None) / n:.4f}"
+            if all(u is not None for u in usd)
+            else "unknown (not priced)"
+        )
+    out += ["| " + " | ".join(c) + " |" for c in (cost_cells, tok_cells, sec_cells, usd_cells)]
+    with_verifier = [
+        (name, meta, scores)
+        for name, meta, scores in entries
+        if meta is not None and (meta.get("features") or {}).get("verifier")
+    ]
+    if with_verifier:
+        out += [
+            "",
+            "## Verifier",
+            "",
+            "Reviews of dry-run-valid fixes, scored against the labels. Verifier v2 was designed "
+            "by reading the fixes v1 reviewed on dev tickets "
+            f"{', '.join(sorted(VERIFIER_DESIGN_TICKETS))}; only the **unseen** rows measure "
+            "it.",
+            "",
+            "| Run | Tickets | Accepted correct | Accepted wrong (missed) | Rejected correct "
+            "(false rejection) | Rejected wrong (caught) | Catch rate | False-rejection rate |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        for name, meta, scores in with_verifier:
+            assert isinstance(scores, list) and meta is not None
+            run = f"{LABELS.get(name, name)}, `{meta['commit']}`"
+            unseen = [s for s in scores if s.ticket_id not in VERIFIER_DESIGN_TICKETS]
+            design = [s for s in scores if s.ticket_id in VERIFIER_DESIGN_TICKETS]
+            out.append(f"| {run} " + _verifier_row("Unseen", unseen))
+            if design:
+                out.append(f"| {run} " + _verifier_row("Used during design", design))
     out += ["", "## Runs", ""]
     for name, meta, scores in entries:
         if meta is None:
