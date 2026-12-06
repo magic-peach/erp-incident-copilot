@@ -128,6 +128,28 @@ def _examples() -> str:
 # --------------------------------------------------------------------------- plan
 
 
+_STR: dict[str, Any] = {"type": "string"}
+_MAP: dict[str, Any] = {"type": "object", "additionalProperties": {"type": "string"}}
+# Every tool argument, all optional. A bare {"type": "object"} reads as "no fields" to
+# Gemini's structured output, which then always returns "args": {}.
+TOOL_ARGS_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "job_name": _STR,
+        "date": _STR,
+        "date_range": _STR,
+        "program": _STR,
+        "table": _STR,
+        "filters": _MAP,
+        "user": _STR,
+        "idoc_number": _STR,
+        "object_type": _STR,
+        "key": _STR,
+        "org": _MAP,
+        "query": _STR,
+    },
+}
+
 PLAN_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
@@ -136,7 +158,7 @@ PLAN_SCHEMA: dict[str, Any] = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"tool": {"type": "string"}, "args": {"type": "object"}},
+                "properties": {"tool": {"type": "string"}, "args": TOOL_ARGS_SCHEMA},
                 "required": ["tool", "args"],
             },
         },

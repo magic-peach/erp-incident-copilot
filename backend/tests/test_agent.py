@@ -598,3 +598,22 @@ def test_provider_errors_name_the_exception_type() -> None:
 
     assert _describe(httpx.ReadTimeout("")) == "ReadTimeout"
     assert _describe(ValueError("bad")) == "ValueError: bad"
+
+
+def test_plan_schema_declares_every_tool_argument() -> None:
+    import inspect
+
+    from app.agent.prompts import TOOL_ARGS_SCHEMA
+
+    declared = set(TOOL_ARGS_SCHEMA["properties"])
+    for name in (
+        "get_job_log",
+        "get_short_dumps",
+        "lookup_config",
+        "get_user_authorizations",
+        "get_idoc_status",
+        "get_master_data",
+        "search_logs",
+    ):
+        params = set(inspect.signature(getattr(ToolBox, name)).parameters) - {"self"}
+        assert params <= declared, (name, params - declared)
